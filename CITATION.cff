@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "To cite this research edition, use the paper by Saarang Panth and specify the version."
+title: "Diffraction twins. Equal Fourier intensities, different electrical paths"
+type: software
+authors:
+  - family-names: Panth
+    given-names: Saarang
+version: "1.0.0"
+date-released: 2026-12-13
+repository-code: "https://github.com/academiccomeback/diffraction-twins"
+preferred-citation:
+  type: report
+  authors:
+    - family-names: Panth
+      given-names: Saarang
+  title: "Diffraction twins. Equal Fourier intensities, different electrical paths"
+  publisher:
+    name: "Saarang Panth"
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/academiccomeback/diffraction-twins/releases/tag/v1.0.0"
+  notes: "AI-assisted computational preprint. Independent review remains open."

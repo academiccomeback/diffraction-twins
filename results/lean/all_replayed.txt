@@ -1,0 +1,15 @@
+replaying Diffraction
+replaying Diffraction.Return
+replaying Diffraction.Repeater
+replaying Diffraction.Packing
+replaying Diffraction.Optics
+replaying Diffraction.HalfWord
+replaying Diffraction.Geometry
+replaying Diffraction.Fault
+replaying Diffraction.Examples
+replaying Diffraction.Decoder
+replaying Diffraction.Counts
+replaying Diffraction.Concrete
+replaying Diffraction.Coding
+replaying Diffraction.Barrier
+replaying Diffraction.Algebra

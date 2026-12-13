@@ -1,0 +1,145 @@
+\topic{What can a diffraction pattern certify?}
+
+Imagine two flat circuits tested between long electrodes. The material touches both electrodes at precisely the same places in the two circuits. Each contains 27 conducting squares. A detector that measures every Fourier intensity of the clean patterns gives the same data for both. Is there necessarily a path across both circuits?
+
+The answer is no. Even allowing either design one arbitrary fabrication error does not make their electrical outcomes agree. Curiously, that very error can reveal the circuit's identity to a detector that previously had no way to tell.
+
+\minor{Two measurements on one finite set}
+Write $M$ for the occupied sites in a rectangular box with integer coordinates starting at zero. The width $w$ is the number of $x$ coordinates. Heights and depths are $h,d$, with $d=1$ in the plane. Contact sets are the occupied sites on $x=0$ and $x=w-1$. Matching means equality site by site on each of these two faces. An electrical path joins them by unit axis steps, stays in the box and uses only occupied sites. The leads touch the whole boundary faces. They are excluded from the optical measurement.
+
+For a spatial frequency $k$ in cycles per lattice spacing, divide out the common single-cell form factor wherever it is nonzero. In the scalar, coherent, single-scattering model with zero background amplitude the remaining data are
+\[
+ F_M(k)=\sum_{p\in M} e^{2\pi i k\cdot p},\qquad
+ I_M(k)=|F_M(k)|^2=\sum_u C_M(u)e^{2\pi i k\cdot u},\qquad
+ C_M(u)=\#\{(p,q)\in M^2:p-q=u\}.
+\]
+There is no wraparound or angular averaging. Equality of $C$ is equivalent to equality of $I$ at all frequencies by orthogonality on the frequency torus. Such sets are called \emph{homometric} [1,2]. The phase of $F$ can differ. For three-dimensional objects, all frequencies describe an ideal data set and can exceed what a single detector plane samples.
+
+\minor{The extremal question}
+Let $\wire(A)$ be the fewest occupied vertices whose deletion stops a crossing. Let $\gap(B)$ be the fewest empty vertices whose addition creates one. By monotonicity, mixed changes cannot do better. Call a pair \emph{robust} if $C_A=C_B$, both contact sets match, and $\wire(A),\gap(B)\ge2$. In particular, one cell may flip at either electrode. Optical equality is required for the pristine pair only.
+
+\name{Result 1}The minimum planar area found by complete enumeration is 54. The corresponding minimum box volume with both transverse extents at least two is 60. If every crossing of $A$ must move in all three directions, the minimum is 64, rising to 70 when this requirement must survive every one-site change.
+
+\minor{How the evidence fits together}
+The 54-site example in Figure 1 resolves the existence question. The parametric construction in Figure 3 shows that both edit distances can grow without limit. The continuum comparison on pages 9--10 makes the transport question quantitative even when the less conductive phase leaks. Pages 13--14 use a reference. Pages 19--24 examine recovery of many defects from intensity alone.
+
+\aside{These are computer-assisted minima in this specific model. Pages 15--17 give the reduction and the audit. Homometry, factor reversal and the failure of two-point statistics to determine transport are established topics [1--5]. The finite contact and error constraints are central to this study.}
+\newpage
+
+\topic{The 54-site pair needs cancellation}
+
+\pic{finite}
+\descr{Figure 1.}{Both 6 by 9 masks have 27 active sites. White marks one crossing. A second path, two rows lower, shares no site with it. The integer labels encode the masks without relying on color.}
+
+\minor{Checking it by hand}
+In $A$ the first and third rows are full. Removing their two leftmost squares kills both paths and leaves every other left contact stranded. In $B$, draw the two sets of sites reachable from the left and right. Include in each set every empty site that could touch it in one step, and every site on its own electrode. Those expanded sets are disjoint. Thus no single addition can bridge the gap. Adding $(2,0)$ and $(3,0)$ fills the top row. Both edit distances are exactly two. Of the $\binom{54}{2}=1,431$ unordered two-change sets, 18 stop $A$ and 27 start $B$.
+
+Represent each cell by $x^iy^j$ and add. With $J_n(t)=1+t+\cdots+t^{n-1}$ put
+\[
+ U=J_5(y)+xJ_4(y),\quad H=(1+x^4)(1-y+y^2-y^3+y^4),\quad
+ V=H+x^2,\quad V'=H+x^2y^4.
+\]
+The row integers in Figure 1 expand to $A=UV$, $B=UV'$. Here $V'=x^4y^4 V(x^{-1},y^{-1})$. On the unit torus the multiplier has modulus one and inversion conjugates the value. Therefore the two masks agree in intensity everywhere. The histogram check covers all 729 ordered pairs in each mask, with 173 nonzero bins out of 187 possible displacements.
+
+\minor{Why a search using only disjoint copies misses it}
+A direct sum $S+T$ means that every occupied point has a unique representation $s+t$. Its partner $S-T$ uses the reflected tile [11]. This forces a common factor with nonnegative coefficients, and both residual factors must also be nonnegative.
+
+The difference $V'-V=x^2(y^4-1)$ has no irreducible factor in common with $V$. The constant term in $x$ excludes $x$ as a divisor, and the coefficient of $x^2$ is one. Thus $\gcd(A,B)=U$ up to units. The polynomial $U$ is primitive and linear in $x$ because $J_5-yJ_4=1$, so it is irreducible. Any common factor in a disjoint-copy construction is either a unit or an associate of $U$. A unit leaves only inversion, which preserves crossing. The other choice leaves the signed factor $V$, which has both positive and negative coefficients.
+
+\name{Corollary}The minimum area for the aligned direct-sum construction $S+T,\ S-T$ with unique representations is 55. The unique area-54 class fails the preceding test. At $5\times11$, multiply $(1+y^5)(1+y+x^2+x^2y^2)$ by $1+xy+x^2y^3$ or $1+xy^2+x^2y^3$. The 24 monomials in each product are distinct. Both edit distances are two.
+\newpage
+
+\topic{One changed site gives the game away}
+
+\name{Theorem 2}Suppose two finite binary masks have the same clean intensity. Toggle one site in each, at arbitrary, possibly different locations. If the changed intensities still agree everywhere, the original masks are translates of one another, possibly after central inversion.
+
+\name{Proof}The original populations are equal. The zero-displacement count after editing forces the same sign of change, $t=1$ or $-1$. Translate each mask so that its edited site is at the origin. Write $a,b$ for the resulting Laurent polynomials and use $^*$ for inversion of every variable. We have
+\[
+ aa^*=bb^*,\qquad (a+t)(a^*+t)=(b+t)(b^*+t).
+\]
+Subtract the first identity from the second and cancel $t$. This yields $a+a^*=b+b^*$. These two equations give $(a-b)(a-b^*)=0$. The Laurent ring has no zero divisors, so $a=b$ or $a=b^*$. Undo the translations.\proofend
+
+A pair with opposite crossing states and matching contacts cannot satisfy either conclusion. Both masks already span the full width, and a transverse translation preserves all intrinsic paths. Thus \emph{any} two single edits distinguish the outcomes somewhere in the diffraction data. Finding one frequency that works well for every edit is a separate question.
+
+\minor{A single practical test in the ideal model}
+For Figure 1 use $k=(0,1/6)$ and $\zeta=e^{i\pi/3}$. The row populations give clean amplitudes $7\zeta$ and $5+3\zeta$. Since $|u+v\zeta|^2=u^2+uv+v^2$, both powers are 49. An edit in row $j$ adds $\pm\zeta^j$ to the amplitude. The sign is fixed by the old bit. The following exact levels cover all 54 positions on either side.
+
+\pic{detector}
+\descr{Figure 2.}{A dot marks a possible power. The smaller number beside it counts sites giving that outcome. The two level sets are disjoint, so one reading separates all $54^2=2,916$ pairs of one-site changes.}
+
+The detector identifies the source mask when exactly one site has changed. Its location is usually ambiguous. Two changes need not give distinct results. In either clean mask, moving one square to an empty site in the same partially filled row leaves this detector at 49. A complete spectrum can still change. At $k_x=0$ the detector simply sums each row before applying its phase.
+
+\minor{One frequency that always works in exact arithmetic}
+Encode a displacement as $j=u_x+(2w-1)(u_y+(2h-1)u_z)$. These balanced digits are injective (page 18). Set the frequency components so the phase at $u$ is $j\theta$, with $\cos\theta=1/16$. After one edit per mask, each difference $c_j$ of correlation counts satisfies $|c_j|\le4$ because each changed cell affects at most two ordered pairs at a fixed nonzero lag. By symmetry the intensity difference is $c_0+\sum_{j>0}c_j\,2\cos(j\theta)$. If $D>0$ is its last nonzero index, multiply by $8^D$. Every earlier term vanishes modulo eight, while $8^D2\cos(D\theta)\equiv1\pmod8$ by the recurrence on page 14. Thus the result is nonzero. A nonzero constant difference is immediate. The guarantee can demand extreme precision.
+\newpage
+
+\topic{A family with independent defect budgets}
+
+\name{Theorem 3}For all integers $r,s\ge1$, there is a pair of width $7s+5$ and height $3r$ with equal diffraction, identical contacts, $\wire(A)=r$ and $\gap(B)=s$. The same distances hold if all corner contacts are allowed.
+
+\pic{three-gaps}
+\descr{Figure 3.}{The case $r=s=3$. The marks are column numbers, starting at zero. Every left-right path in $B$ must enter each of the three empty columns, even if it moves diagonally.}
+
+\minor{A three-row recipe}
+Set $G=\sum_{j=0}^{s-1}x^{7j}$, $T=x^{7s}$, $P=(1+x)(G+T)+x^4G$ and $Q=1+x^6G$. The primitive masks are
+\[
+ A_0=(P+yQ)\bigl(1+y(x+x^3)\bigr),\qquad
+ B_0=(P+yQ)\bigl(1+x^2+yx^3\bigr).
+\]
+The final factors are reciprocal in a $4\times2$ box. For direct verification the three row polynomials, from top to bottom, are
+\[
+\begin{array}{cl}
+A_0 & P,\quad J_{7s+5}(x),\quad x+x^3+(x^7+x^9)G,\\[2pt]
+B_0 & (1+x+x^2+x^3)(G+T)+(x^4+x^6)G,\\
+    & 1+x^2+(x^3+x^4)(G+T)+(x^6+x^7+x^8)G,\quad x^3+x^9G .
+\end{array}
+\]
+For instance the middle row of $A_0$ is $1+(x+x^2+x^3+x^4)(G+T)+(x^5+x^6+x^7)G$. Its exponents cover the interval exactly once. The displayed residue classes and endpoints also give binary coefficients in the other rows. At both left contacts the row pattern is $(1,1,0)$, and on the right it is $(0,1,0)$.
+
+Replace $y$ by $y^r$ and multiply both masks by $J_r(y)$. This repeats each row $r$ times without overlap. There are $r(12s+9)$ occupied cells per mask. In $A$, the middle band gives $r$ disjoint paths and column 2 has exactly $r$ sites. In $B$ each column $7j+5$, $0\le j<s$, is empty. Fill just those positions in row $r-1$. Walk along this row to $x=7s+3$, down one step, then right once. These cuts and paths prove sharpness for either contact rule.\proofend
+
+\minor{The area has the right order}
+For any planar design with these face-contact budgets, each column in $A$ has at least $r$ sites and each row in $B$ has at most $w-s$. Equal population gives $rw\le(w-s)h$ and hence $wh\ge4rs$. There is a stronger count. At least $r$ horizontal bonds cross each seam in $A$, since deleting all their left endpoints stops the current. In $B$ each row has at most $w-s-1$ such bonds. The common displacement count forces $w\ge s+2$ and
+\[
+ wh\ \ge\ r\,\frac{w(w-1)}{w-s-1}
+ \ \ge\ r\bigl(2s+1+2\sqrt{s(s+1)}\bigr).
+\]
+The second step applies AM--GM to $w-s-1$ and $s(s+1)/(w-s-1)$. The construction uses $3r(7s+5)$ sites of box area. This proves order $rs$ without assuming the optimal shapes contain a full row.
+\newpage
+
+\topic{A detector for the entire odd-height family}
+
+The long band has a second use. At $k=(0,1/4)$ the phase changes by a quarter turn per row. For $r$ odd, the contributions from a block of $r$ equal rows sum to a unit complex number, since $J_r(i)$ is $1$ or $i$. Successive blocks are rotated by $i^r=\pm i$. Up to a quarter turn and conjugation, the clean amplitudes are
+\[
+ F_A=s+i(7s+5),\qquad F_B=(5s+3)+i(5s+4).
+\]
+Indeed the three populations before repetition are $(3s+2,7s+5,2s+2)$ and $(6s+4,5s+4,s+1)$. The common clean power is $P=s^2+(7s+5)^2$.
+
+\name{Theorem 4}For every odd $r$ and positive $s$, one reading at this frequency identifies the originating mask after one arbitrary toggle. The separation between the two sets of possible powers is at least $4s+2$.
+
+\name{Proof}An edit adds one of $1,-1,i,-i$. Subtract $P+1$ from the measured power. In $A$ the remaining value belongs to $\{\pm 2s,\pm 2(7s+5)\}$. In $B$ it belongs to $\{\pm 2(5s+3),\pm 2(5s+4)\}$. The closest values in these two supersets differ by $2[(7s+5)-(5s+4)]$. A missing sign can only increase the separation.\proofend
+
+For $r=s=3$ the clean reading is 685. The sets become $\{634,680,692,738\}$ and $\{648,650,722,724\}$. Error strictly below seven reduced power units preserves this classification. For even $r$ the same test can fail. With $r=s=2$, the amplitudes are negatives of one another and some edited powers coincide.
+
+\minor{A shot-noise stress test}
+Suppose the count $Y$ has a Poisson distribution with mean $tI$, where $t$ is a known gain. Classify by the nearest admissible level to $Y/t$, resolving midpoint ties toward the lower level. For consecutive levels $a<b$, the last count assigned across that boundary to the lower level is $\lfloor t(a+b)/2\rfloor$. Sum the wrong-class Poisson intervals, then maximize over single-edit levels. Entries below are probabilities.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Pair and detector & $t=16$ & $t=64$ & $t=128$ & $t=2048$\\
+\midrule
+$6\times9$, sixth turn & 0.4145 & 0.3120 & 0.2418 & 0.00233\\
+$7\times5\times2$, quarter turn & 0.1694 & 0.0236 & 0.00245 & $<10^{-12}$\\
+$26\times9$, quarter turn & 0.1537 & 0.0196 & 0.00176 & $<10^{-12}$\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+\minor{What the margin buys}
+For bounded errors the classification rule has a deterministic guarantee up to half the separation, with strict inequality to avoid ties. For a Poisson count at intensity $I$ the reduced measurement $Y/t$ has standard deviation $\sqrt{I/t}$. The clean power grows quadratically in $s$, while the gap grows linearly. The resulting ratio of margin to typical counting noise stays of constant order at fixed gain. A fixed total photon budget is different. In that case $t$ must fall as the mask gets larger.
+
+The odd-height assumption does not constrain the electrical tolerances. Both can be increased by choosing any larger odd $r$ and any larger $s$. The electrical test can therefore remain stable even though the optical test deliberately responds to a single local change.
+
+\aside{Equal gains need not give equal photon budgets. At $t=128$ the last row has 87,680 expected clean counts. The simulation assumes exact alignment, a known background, one defect, identical site amplitudes and no read noise. A laboratory would need calibration and controls for partial area and shape changes.}
+\newpage

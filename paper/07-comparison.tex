@@ -1,0 +1,54 @@
+\topic{Returns that preserve circuit function}
+
+A diffraction match between two edited objects can be misleading. Some changes turn both circuits on. Others produce two copies of the same shape. We therefore measured two radii for every representative in the atlas. Both minimize the larger of the two edit counts. Each side can be changed independently, and the clean/clean comparison is always excluded.
+
+\minor{Two ways to count a return}
+The \emph{optical radius} requires only equality of the new intensities. The \emph{constrained radius} also requires the changed contact sets to agree with each other, the first circuit to conduct, and the second to stay open. The new contacts may differ from the old ones. No further robustness is required after editing.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Optical radius & Classes & First matches & Retain both tests & Classes with one\\
+\midrule
+3 & 241 & 3,480 & 3,118 & 241\\
+4 & 16 & 215 & 112 & 16\\
+6 & 5 & 951 & 6 & 3\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+Every first match uses the indicated number of edits on each side. Among the 951 matches in the last row, 939 differ only by translation or central inversion. These fail the crossing test. The constrained radii across the 262 representatives are therefore $3,4,6,9,10$ with respective multiplicities $241,16,3,1,1$.
+
+\minor{Why the last two distances are larger}
+For atlas numbers 82 and 146 the boxes have dimensions $6\times4\times3$ and $6\times6\times2$. The 24 electrode positions must be toggled identically on the two sides. Fix this common subset, then compare the two lists of all allowed changes to the 48 interior cells. Through eight edits there are $13\,613\,447\,560$ inputs per side per box. The respective $264\,144$ and $208\,494$ exact matches contain no pair with the required different crossing states.
+
+For an independent calculation, remove the one-edit requirement in the section enumeration on page 16. Now one contact on each end and a single bond across each seam suffice. Retain the exact contact, crossing and histogram tests. Any result fits in a tight subbox of full width. Include every transverse subbox, allowing just one layer along an axis. A single line cannot give opposite states. Test every placement, reflection and transverse order in the original boxes. There are 12 shapes and 208 jobs. If a target has $m$ sites and a candidate $p$, their edit distance is $m+p-2j$, where $j$ is the overlap after placement. Exclude the original pair.
+
+The minima are nine and ten, respectively. For number 82 simply erase layer $z=2$ in both circuits. For number 146 use the following changes in zero-based order $x+6(y+6z)$.
+\[
+ \begin{aligned}
+ A &: 1,6,7,13,15,18,19,25,44,62,\\
+ B &: 2,6,8,14,15,18,20,26,44,62 .
+ \end{aligned}
+\]
+\aside{The first comparison uses unsigned arithmetic modulo $2^{64}$ as an equality filter with odd bases and their inverses. Each surviving pair is checked exactly. A direct identity or inversion can be dismissed by symmetry. The independent calculation uses no edit-radius cutoff.}
+\newpage
+
+\topic{What is specific to this experiment?}
+
+\minor{Homometry and two-point statistics}
+Rosenblatt and Seymour [1] developed the factorization description of homometric sets. Grimm and Baake [2] describe the inverse problem and how equality of autocorrelations can leave distinct structures. Averkov and Langfeld [11] analyze direct sums in lattice geometry. These precedents underlie the constructions and search reduction. The 54-site example shows how imposing matched contacts and tolerating a fabrication error can make the distinction between signed and positive factors matter at the minimum size.
+
+Jiao, Stillinger and Torquato [3] examine the nonuniqueness of heterogeneous media described by pair statistics. Fernández and Fritzen [4] construct periodic structures with the same two-point correlation and report a 16 percent difference in an effective conductivity matrix. Cluff and coauthors [5] quantify degeneracy in small periodic binary composites. Electrode conductance on a finite rectangle is a different observable. A ratio between conductances here should not be interpreted as an improvement factor over a periodic conductivity comparison.
+
+\minor{Why the boundary convention changes the question}
+Periodizing a finite mask folds its correlation counts together. At a periodic displacement $u$, the count is $\sum_v C(u+v)$ over translations $v$ by period vectors. Thus equality of finite histograms implies equality of periodic histograms for the same box. The converse can fail. Boundary contacts and the rule that paths cannot wrap around also matter for the graph. Two pieces disconnected in the box can meet immediately when its edges are identified.
+
+\minor{Recovery with and without a reference}
+Reference-assisted phase retrieval has a substantial literature, including the reference-design analysis of Barmherzig and coauthors [6]. Work by Levinson and collaborators [7--9] investigates recovery from selected discrete Fourier data using binary and integer constraints. Sparse phase retrieval asks, among other questions, when a sparse object is determined by its Fourier magnitude [12]. Our sparse variable is a change relative to one of two known, optically indistinguishable objects. The full-grid guarantee on pages 21--24 does not require a second exposure or a reference point.
+
+\minor{Limits on the claims}
+This study makes no priority claim. The exact minima concern the stated box conventions and finite computer searches. The continuum enclosures concern the specified two-phase equation. The guarantees for light use ideal scalar intensities. A direct experimental test would need a calibrated optical contrast, controlled background, independent contact measurement and a noise analysis in physical units. No device was fabricated for this study.
+
+\aside{Reproducibility package. The standalone experiment presents the underlying masks and their measurements. The source archive includes the complete job manifests recovered from the logs, exact field certificates, the Lean project, the numerical scripts and the checks for the atlas and the decoder.}
+\newpage

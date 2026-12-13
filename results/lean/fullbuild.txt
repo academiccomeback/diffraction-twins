@@ -1,0 +1,67 @@
+ℹ [1/374] Replayed Diffraction.Concrete
+info: Diffraction/Concrete.lean:159:0: 'Diffraction.planar_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:160:0: 'Diffraction.slim_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:161:0: 'Diffraction.volume_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:162:0: 'Diffraction.spatial_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:163:0: 'Diffraction.needs_both_axes' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:164:0: 'Diffraction.forced_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:165:0: 'Diffraction.still_needs_both_axes' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:166:0: 'Diffraction.corner_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:167:0: 'Diffraction.still_off_with_corners' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:168:0: 'Diffraction.strip_optics' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:169:0: 'Diffraction.planar_two' depends on axioms: [propext]
+ℹ [997/1121] Replayed Diffraction.Algebra
+info: Diffraction/Algebra.lean:58:0: 'Diffraction.flip_factor' depends on axioms: [propext]
+info: Diffraction/Algebra.lean:59:0: 'Diffraction.factor_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Algebra.lean:60:0: 'Diffraction.reference_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Algebra.lean:61:0: 'Diffraction.complement_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Algebra.lean:62:0: 'Diffraction.two_references' depends on axioms: [propext, Quot.sound]
+ℹ [1040/1121] Replayed Diffraction.Optics
+info: Diffraction/Optics.lean:76:0: 'Diffraction.Optics.wire_factor' depends on axioms: [propext]
+info: Diffraction/Optics.lean:77:0: 'Diffraction.Optics.gap_factor' depends on axioms: [propext]
+info: Diffraction/Optics.lean:78:0: 'Diffraction.Optics.stretched' depends on axioms: [propext]
+info: Diffraction/Optics.lean:79:0: 'Diffraction.Optics.unique_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1049/1121] Replayed Diffraction.Barrier
+info: Diffraction/Barrier.lean:144:0: 'Diffraction.Barrier.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:145:0: 'Diffraction.Barrier.wire_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:146:0: 'Diffraction.Barrier.gap_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:147:0: 'Diffraction.Barrier.wire_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:148:0: 'Diffraction.Barrier.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:149:0: 'Diffraction.Barrier.area_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1050/1121] Replayed Diffraction.Decoder
+info: Diffraction/Decoder.lean:84:0: 'Diffraction.Decoder.decode' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Decoder.lean:85:0: 'Diffraction.Decoder.injective_at_length' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Decoder.lean:86:0: 'Diffraction.Decoder.from_intensities' depends on axioms: [propext, Quot.sound]
+ℹ [1051/1121] Replayed Diffraction.Counts
+info: Diffraction/Counts.lean:67:0: 'Diffraction.Counts.full_row_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Counts.lean:68:0: 'Diffraction.Counts.projected_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Counts.lean:69:0: 'Diffraction.Counts.column_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Counts.lean:70:0: 'Diffraction.Counts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1052/1121] Replayed Diffraction.Fault
+info: Diffraction/Fault.lean:92:0: 'Diffraction.Fault.sixth_readings' depends on axioms: [propext]
+info: Diffraction/Fault.lean:93:0: 'Diffraction.Fault.quarter_readings' depends on axioms: [propext]
+info: Diffraction/Fault.lean:94:0: 'Diffraction.Fault.quarter_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Fault.lean:95:0: 'Diffraction.Fault.clean_equal' depends on axioms: [propext]
+info: Diffraction/Fault.lean:96:0: 'Diffraction.Fault.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Fault.lean:97:0: 'Diffraction.Fault.single_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1053/1121] Replayed Diffraction.Geometry
+info: Diffraction/Geometry.lean:36:0: 'Diffraction.Geometry.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Geometry.lean:37:0: 'Diffraction.Geometry.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Geometry.lean:38:0: 'Diffraction.Geometry.pullback' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Geometry.lean:39:0: 'Diffraction.Geometry.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1054/1121] Replayed Diffraction.Examples
+info: Diffraction/Examples.lean:27:0: 'Diffraction.Examples.minimum_A' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Examples.lean:41:0: 'Diffraction.Examples.minimum_B' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Examples.lean:59:0: 'Diffraction.Examples.positive_A' depends on axioms: [propext]
+info: Diffraction/Examples.lean:77:0: 'Diffraction.Examples.positive_B' depends on axioms: [propext]
+ℹ [1055/1121] Replayed Diffraction.Repeater
+info: Diffraction/Repeater.lean:128:0: 'Diffraction.Repeater.equal_power' depends on axioms: [propext]
+info: Diffraction/Repeater.lean:129:0: 'Diffraction.Repeater.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Repeater.lean:130:0: 'Diffraction.Repeater.resilient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Repeater.lean:131:0: 'Diffraction.Repeater.interrupted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Repeater.lean:132:0: 'Diffraction.Repeater.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Repeater.lean:133:0: 'Diffraction.Repeater.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1302/1305] Built Diffraction.Return (796ms)
+✔ [1303/1305] Built Diffraction.Coding (6.7s)
+✔ [1304/1305] Built Diffraction (5.2s)
+Build completed successfully (1305 jobs).

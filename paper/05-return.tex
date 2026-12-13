@@ -1,0 +1,58 @@
+\topic{How many edits can hide each other?}
+
+Consider a blind test. Someone chooses one of the two masks, flips up to $k$ distinct sites and gives us the full power data. We know the two designs, the box and the upper bound on the number of changes. The side, locations and actual number of changes are hidden. We always exclude the unavoidable ambiguity between the two pristine masks.
+
+\name{Result 10}For Figure 1 and $k=3$, the data identify the side and the exact edit set in every changed case. This fails at four. There are exactly twelve cross-mask coincidences through radius four. Every one uses four changes on each side. Two keep the contacts matched and the crossing states opposite.
+
+\pic{return}
+\descr{Figure 9.}{A four-edit return. A ring marks each change. The two changed masks have identical powers to each other. Their new common pattern differs from the original.}
+
+\minor{Building the return by hand}
+Use the factors on page 3. Change $V$ by $-x^2(1-y)$ and $V'$ by the corresponding reversed term $x^2y^3(1-y)$. Multiplication by the common factor gives only four terms per change because
+\[
+                       (1-y)U=1+x-y^5-xy^4.
+\]
+The first mask loses cells numbered $2,3$ and gains $27,32$. The second gains $20,21$ and loses $45,50$. Here the number is $x+6y$, starting at zero. All eight changes are legal. The product identity proves equality at every frequency.
+
+\minor{Checking that nothing smaller works}
+Generate every edit set independently for each source, including the empty set. In a box of $n$ cells this gives $\sum_{j=0}^k\binom{n}{j}$ inputs per side. Compare products $MM^*$ at a fixed invertible substitution modulo $2^{61}-1$. A genuine equality always produces the same key. Compare \emph{every} pair in matching buckets by the complete integer displacement counts. There is no assumption that the keys are unique.
+
+As a second check, serialize the sites using the padded displacement map on page 18. Write the forward and reversed masks as integers in radix $2^b>n$. Their product has the entire histogram as its digits, since no coefficient exceeds $n$. This exact comparison gives the same twelve returns. Page 20 checks within-source ambiguity as well.
+
+\aside{The atlas is a warning against generalizing the number four. For the 55-site example, deleting one three-cell tile from both direct sums already restores equality. The pair itself is initially ambiguous at zero edits in every example.}
+\newpage
+
+\topic{Recovering a defect from noisy data}
+
+The entire continuous pattern is unnecessary for this test. Measure the reduced intensity on a rectangular frequency grid of $2w-1$ by $2h-1$ equally spaced samples over one period. The signed displacement ranges occupy exactly one representative of each residue. Discrete Fourier orthogonality gives
+\[
+ d(M,N)^2\ \eqd\ \frac1{(2w-1)(2h-1)}\sum_{\rm grid}|I_M-I_N|^2
+                  \ =\ \sum_u|C_M(u)-C_N(u)|^2.
+\]
+Thus the squared root-mean-square (RMS) distance between ideal observations is an integer. The same equality holds with the normalized integral over all frequencies.
+
+\minor{The exact decision boundary for Figure 1}
+For each source enumerate the $26\,290$ edit sets of sizes zero through three. Apart from the clean pair there are $1\,382\,301\,909$ unordered comparisons. The table shows the smallest $d^2$ by group, with both edit counts at most the stated radius. Within a source compare different edit sets. Between sources skip only the clean pair.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Radius & Both from $A$ & Both from $B$ & Across sources & Guaranteed RMS radius\\
+\midrule
+One & 28 & 24 & 16 & $2$\\
+Two & 20 & 20 & 8 & $\sqrt{2}$\\
+Three & 20 & 20 & 8 & $\sqrt{2}$\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+For example, remove sites $0,47$ in each mask. The difference $C_A-C_B$ after the changes is one at $(-3,1),(2,8)$, minus one at $(2,4),(3,3)$, and the same at the opposite lags. Every other entry vanishes. These eight entries realize the distance $\sqrt8$.
+
+\pic{margin}
+\descr{Figure 10.}{From left to right, interpolate between these two measured spectra. The nearest candidate switches at the midpoint. The horizontal scale is RMS error from the first spectrum.}
+
+\minor{A guarantee against arbitrary errors}
+Use the nearest allowed spectrum, treating the two clean inputs as one outcome. A perturbation of RMS norm strictly below half the minimum distance cannot cross a decision boundary by the triangle inequality. Equality is a real obstruction. The midpoint in Figure 10 is compatible with either source at the same error. This is an adversarial bound in reduced power units. It does not assert that a particular camera attains this precision.
+
+\aside{The distance audit uses one entry per opposite pair of lags, counted twice except at zero. It stops a comparison only after its partial sum exceeds every relevant best value. A second implementation enumerates all signed bins, checks nearby pairs with a Euclidean search tree and recomputes the distances with integers.}
+\newpage

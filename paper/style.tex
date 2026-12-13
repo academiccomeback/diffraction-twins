@@ -1,0 +1,52 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[paperwidth=612bp,paperheight=792bp,left=55bp,right=55bp,top=66bp,bottom=60bp,noheadfoot]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,array,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf]
+\setmonofont{lmmono10-regular.otf}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{132634}
+\definecolor{teal}{HTML}{006D66}
+\definecolor{soft}{HTML}{506978}
+\definecolor{umber}{HTML}{9F491B}
+\definecolor{rule}{HTML}{B4C5CA}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3bp plus 1bp minus .3bp}
+\setlength{\abovedisplayskip}{6bp}
+\setlength{\belowdisplayskip}{5bp}
+\setlength{\abovedisplayshortskip}{3bp}
+\setlength{\belowdisplayshortskip}{3bp}
+\setlength{\jot}{2.8bp}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\topic}[1]{\par\noindent{\fontsize{22.6bp}{26.6bp}\selectfont\bfseries #1\par}\vspace{1bp}}
+\newcommand{\minor}[1]{\par\vspace{4bp}\noindent{\color{teal}\sffamily\fontsize{11.4bp}{14bp}\selectfont\bfseries #1}\par\nobreak\vspace{-2.2bp}}
+\newcommand{\name}[1]{{\color{teal}\sffamily\fontsize{10.45bp}{12bp}\selectfont\bfseries #1}\enspace}
+\newcommand{\aside}[1]{\par\vspace{2bp}{\sffamily\color{soft}\fontsize{9.4bp}{12.8bp}\selectfont #1\par}}
+\newcommand{\pic}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\descr}[2]{\vspace{-5bp}\aside{\textbf{#1}\enspace #2}}
+\newcommand{\proofend}{\unskip\nobreak\hfill{\color{teal}$\square$}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\p}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\gap}{\lambda}
+\newcommand{\wire}{\kappa}
+\newcommand{\eqd}{\mathrel{:=}}
+\newcommand{\X}{\mathsf X}
+\newcommand{\Y}{\mathsf Y}
+\newcommand{\K}{\mathcal K}
+\newcommand{\pathcount}{\mathcal P}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\boxrows}[1]{\langle #1\rangle}
+\newcommand{\scriptfile}[1]{\textcolor{teal}{\texttt{\small #1}}}
+\newcommand{\tabhead}{\sffamily\bfseries\color{teal}}
+\newcommand{\tabopen}{\par\begingroup\small\renewcommand{\arraystretch}{1.23}\setlength{\tabcolsep}{6pt}}
+\newcommand{\tabclose}{\par\endgroup}
+\newcommand{\overlinebar}{\noindent\textcolor{rule}{\rule{\linewidth}{.5pt}}}
+\begin{document}
+\color{ink}
+\fontsize{10.95bp}{14.45bp}\selectfont

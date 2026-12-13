@@ -1,0 +1,5 @@
+# Preserve the bytes covered by the distributed SHA-256 manifest on all platforms.
+* -text
+*.pdf binary
+*.png binary
+*.zip binary

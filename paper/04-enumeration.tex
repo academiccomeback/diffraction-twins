@@ -1,0 +1,113 @@
+\topic{From signed factors to a finite search}
+
+This section justifies completeness of the search space. It is important that a search never presume a representation by disjoint copies. Page 3 gives a case that would be lost.
+
+\minor{Normalizing the box}
+Use the smallest axis-aligned box containing the union. Outside empty layers can be deleted without creating paths or introducing new allowed edits. Both masks already span $x$ because they have the same contacts. In three dimensions require both transverse extents of the joint box to be at least two. Interchanging the transverse axes allows $h\ge d$.
+
+The projection of the difference support onto each coordinate determines that coordinate's span. The two masks therefore have equal individual spans, although their lower corners can differ. Translate each separately to lower corner zero, obtaining polynomials $A_0,B_0$. For a tight polynomial $P$ define $P^*=\mathbf x^{\deg P}P(\mathbf x^{-1})$, using coordinatewise degrees. This reversal is multiplicative since degrees add in an integral domain.
+
+\minor{Reversal of one factor}
+The classical factorization principle [1] gives the following reduction. In $\Z[\mathbf x]$ remove a greatest common divisor $U$, writing $A_0=UV,\ B_0=UW$. Equality of $A_0 A_0^*$ and $B_0 B_0^*$ gives $VV^*=WW^*$. The factors $V,W$ are relatively prime, so $V$ divides $W^*$. They have equal multidegrees, leaving a constant quotient. Evaluation at all ones and equal positive populations make the constant one. All factors are primitive because a binary polynomial with a one is primitive.
+
+Let the removed lower corners be $\alpha,\beta$. Their coordinatewise minimum is zero. Enlarge the box of $V$ by $\alpha+\beta$ in its spans and shift it by $\alpha$. Reversing within this enlarged box shifts $V^*$ by $\beta$. Consequently the original pair has the form $UV,\ UV^{\mathrm{rev}}$, with $U$ tight and $V$ allowed to meet only one of the two extreme transverse faces. The factor lengths on any axis sum to the output length plus one.
+
+\minor{Matching contacts and the binary reduction}
+The first $x$ slice of the product is the product of the first slices. Cancel the nonzero first slice of $U$ from the contact equation. The first face of $V$ equals the transverse reversal of its last. If its width were one or two, the entire factor would equal its reversal and both masks would coincide. Thus its width is at least three.
+
+Reduce the factor coefficients modulo two. The original mask coefficients are already bits, so the parity products determine the exact candidate masks. Every required outer face of a factor survives reduction because its extreme slice contributes a nonzero binary product on the corresponding extreme face. A self-reversing reduced $V$ gives equal masks. A self-reversing reduced $U$ gives a full inversion. Both are excluded. The remaining bit arrays form a finite superset. Every accepted pair must still pass the complete \emph{integer} correlation and graph tests.
+\newpage
+
+\topic{How the two enumerations work}
+
+\minor{Factors confined to one axis}
+A nonconstant tight univariate factor must have length at least four. Shorter binary factors with both ends one are palindromes. A univariate reversed factor $V$ runs along $x$ because its width is at least three. If $U$ is univariate, centrally invert the second output instead. Each corresponding pair of nonempty lines along that axis then has the form $P_i=F_i H,\ Q_i=F_i H^*$ with $H$ independent of $i$. They have the same integer autocorrelation, first and last occupied positions and population. Zero lines are paired.
+
+Evaluate the binary lines at radix $b=2$ in one implementation and $b=3$ in the other. The reduced fraction $P_i(b)/Q_i(b)$ is independent of $i$. No denominator vanishes on a nonempty binary line. The ratio cannot be one since evaluation is injective on binary strings and the output cannot equal its partner or its inversion. Group line pairs by this necessary condition, enumerate products of the groups with optional empty lines, and allow either relative orientation of the outputs. A collision in a grouping key only adds work. Full integer testing is still required.
+
+\minor{Several varying axes}
+When both factors vary in at least two axes, enumerate the lengths of $V$, inferring those of $U$. Assign one bit per position of $U$ and per position outside the last $x$ face of $V$. The last face is determined. In row-major order there is no carry between coordinate digits when adding two factor indices: their maximum coordinate sums fit the output box. Carryless bit multiplication therefore gives precisely the required XOR convolution.
+
+The first planar implementation assigns outer bands before the interior. If both factors are known through $k$ layers from each end of an axis of length $L$ in the output, then both output end bands of thickness $k$ are fixed. Correlations at absolute lag at least $L-k$ on that axis cannot change. Any disagreement prunes the branch. Reversing either whole factor merely exchanges and/or centrally inverts the outputs. An orientation can be selected at the first unequal reversal-related band. Tied bands leave their inner choices free.
+
+\minor{Independent checks in three dimensions}
+One engine assigns opposite layers recursively and checks newly fixed lags. Its final graph test toggles vertices individually. Its final correlation test counts every ordered pair by signed displacement.
+
+For three large depth-two jobs it instead lists planes. One factor is flat. With $V$ flat, $A_i=U_iV$ and $B_i=U_iV^*$ have equal planar correlations. With $U$ flat, compare $A_i=UV_i$ to $B_{1-i}=UV_i^*$. These identities hold over the integers before parity reduction, so we can test the resulting binary planes directly. Join contact-compatible planes. Test the cross-layer lag by evaluating its Laurent polynomial at $(t,t^w)$ for an odd $t$ modulo $2^{64}$. Equality is necessary. A collision only adds work to the final tests.
+
+The other engine uses section quotients. When one factor has thickness one along some axis, invert the second output if needed, as for lines. Group corresponding sections by their radix-two ratio. Equality of planar autocorrelations implies equality after linear projection. Serialized sections can have different first occupied positions, so there is no equal-position filter here. When both factors vary on every axis, enumerate the parity products directly. Count each displacement by intersecting the original and shifted masks with the valid source sites to prevent false edges at row boundaries.
+\newpage
+
+\topic{Accounting for every case}
+
+The two margins imply $2w\le |A|=|B|\le(w-2)hd$. Each seam in $A$ has at least two horizontal bonds. The same total must occur in $B$. Width at most three would leave at most one occupied site in each row of $B$, so the search starts at four. In two dimensions the population inequality excludes heights one and two.
+
+\minor{Search coverage}
+A job is either a box and a candidate univariate axis, or a box and a vector of reversed-factor lengths with both factors varying on at least two axes. A job can have no surviving candidate. Independently generating this manifest detects a missing or repeated job. It does not by itself certify correct pruning.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Region & Shapes & Axis jobs & Factor jobs & Total & Classes\\
+\midrule
+Planar, area through 55 &53&93&619&712&2\\
+Spatial, volume through 63 &36&49&597&646&4\\
+Spatial, volume 64 to 72 &16&27&485&512&256\\
+\bottomrule
+\end{tabular*}
+\tabclose
+Each independent planar implementation returned exactly the same two classes. The band search visited $49\,856\,283\,444$ interior candidates and the companion line search visited $506\,772\,884$ leaves. These counts include multiplicities. Neither number measures distinct binary images. The spatial search used 1,044 thin-factor jobs, 38 full-dimensional jobs and 76 axis jobs. The independent implementations agreed on the classes in each of the 1,158 jobs. The depth-two shortcut also reproduced five recursive jobs, including two with solutions.
+
+\minor{Complete list of nonempty sizes in these ranges}
+The masks are labeled by electrical role. Quotient by simultaneous coordinate reflections and, for equal transverse dimensions, their interchange. The choice $h\ge d$ already removes the redundant order for unequal dimensions. Do not rotate a planar mask to change the prescribed electrode axis.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Size & Classes & Oriented pairs & All axes & Still all axes & Corner robust\\
+\midrule
+54, plane &1&4& & &0\\
+55, plane &1&4& & &0\\
+60 &4&16&0&0&0\\
+64 &8&46&1&0&0\\
+66 &1&4&0&0&0\\
+70 &66&508&47&1&0\\
+72 &181&1,324&44&0&1\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+The all-axes columns refer to $A$ before and after allowing one edit. The last column tests $B$ with all diagonal contacts and every one-site change, with $A$ still required to pass its face-only test. Without an edit, one class of size 66 and three of size 72 keep $B$ open with these extra contacts. Thus a gap in the face-only graph need not represent a geometric separation.
+
+\aside{All 262 representatives were independently checked by explicit ordered differences, paths, toggles, a vertex-capacitated flow and a minimum-cost addition path. The latter two computations also supply a cut and a repair for each entry in the atlas.}
+\newpage
+
+\topic{What was checked, and how to repeat it}
+
+\minor{What the proof assistant certifies}
+The accompanying Lean 4.33.1 project contains 85 named theorems. The concrete masks, counts, face tests and single-site tests use kernel reduction. They do not import results from the C++ searches. The abstract proofs use a pinned Mathlib revision. The complete development was replayed in a fresh kernel environment, including imported declarations [10].
+
+The concrete checker maps $(x,y,z)$ to $x+(2w-1)(y+(2h-1)z)$ before counting bit overlaps. No two displacement triples collide. Indeed the difference of two $x$ lags has absolute value strictly less than $2w-1$. If it is a multiple of that base it must vanish. Cancel the equal digits and repeat for $y$. Negative lags follow by symmetry. Reachability starts on occupied left contacts and repeatedly adjoins occupied face neighbors. A finite graph of $N$ vertices needs at most $N$ such rounds. The code masks out false neighbors at row and layer boundaries.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{108bp}p{360bp}@{}}
+\toprule
+Module & Scope of the formal result\\
+\midrule
+\texttt{Concrete} & Six finite robust pairs, direction restrictions, corner stress test, a two-edit example, and the small strip's optics.\\
+\texttt{Examples}, \texttt{Optics} & The 54- and 55-site polynomial products, the $12\times3$ construction, its scaling identity and the padded lag encoding.\\
+\texttt{Algebra}, \texttt{Fault} & Factor reversal up to associates, reference rigidity, the one-edit theorem, exact level membership for two mask pairs and the quarter-turn separation inequality.\\
+\texttt{Barrier}, \texttt{Repeater} & Explicit interval and residue predicates for the two families, electrode equality, tolerance of arbitrary finite edit sets below the thresholds and matching upper witnesses.\\
+\texttt{Counts}, \texttt{Geometry} & The integer deductions from projected counts and the arithmetic estimates used to convert fine path lengths to coarse ones.\\
+\texttt{Decoder}, \texttt{Return} & Cosine recurrence in reciprocal variables, parity decoding and injectivity at fixed length. Concrete four-edit return and the pair attaining squared distance eight.\\
+\texttt{HalfWord}, \texttt{Packing} & Bounds on solutions of a binary word equation and on the number of sorted address lists. Exact budgets for both counting arguments on pages 23--24.\\
+\texttt{Coding} & Union bound for a family of such equations, existence given a cardinality gap, autocorrelation expansion and the final integer energy estimate.\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+\minor{Limits of the checks}
+The identification of the code's bit operations with the stated graph model, the passage from the symbolic polynomial expansions to tiled arrays, the specialization of the horizontal matrix, the geometric routing and the functional analysis are explained in the text. The search engines, their coverage arguments, finite-element bounds and Poisson estimates are outside the Lean proof. No assertion of global minimality is imported as an axiom. The formal audit lists only propositional extensionality, classical choice and quotient soundness.
+
+\aside{The package README gives commands for a short verification, a full rerun of both search engines, a fresh Lean replay and a check of the continuum certificates using only the Python standard library. The study is computational and mathematical. Independent peer review and physical replication remain open.}
+\newpage

@@ -1,0 +1,182 @@
+[
+ {
+  "case": 82,
+  "contact_edits": 0,
+  "each": 465174935,
+  "filtered": 12871,
+  "confirmed": 12871,
+  "identical_or_inverted": 12870,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "ab8ced650760c76dc7902b539788f92b9d7df6bd550d82793462cd6e10151e0d"
+ },
+ {
+  "case": 82,
+  "contact_edits": 1,
+  "each": 2107822584,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 82,
+  "contact_edits": 2,
+  "each": 3918335844,
+  "filtered": 248473,
+  "confirmed": 248473,
+  "identical_or_inverted": 248472,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "2940af1ed15a438ad3ca23eaeadd692072fb59ddea08edf65896c759bb89ada6"
+ },
+ {
+  "case": 82,
+  "contact_edits": 3,
+  "each": 3896922568,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 82,
+  "contact_edits": 4,
+  "each": 2263901178,
+  "filtered": 2800,
+  "confirmed": 2800,
+  "identical_or_inverted": 2800,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "300e4c8276736e399be220096cb1fd6cff1b9fafa13f560b87a0d3ffbe2de0d7"
+ },
+ {
+  "case": 82,
+  "contact_edits": 5,
+  "each": 785176392,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 82,
+  "contact_edits": 6,
+  "each": 158419492,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 82,
+  "contact_edits": 7,
+  "each": 16959096,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 82,
+  "contact_edits": 8,
+  "each": 735471,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 146,
+  "contact_edits": 0,
+  "each": 465174935,
+  "filtered": 126126,
+  "confirmed": 126126,
+  "identical_or_inverted": 126126,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "c0c0337df8941fd6467eace37650e9785b37efcc7426e97fa26e6906e6479e4a"
+ },
+ {
+  "case": 146,
+  "contact_edits": 1,
+  "each": 2107822584,
+  "filtered": 82368,
+  "confirmed": 82368,
+  "identical_or_inverted": 82368,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "4bceb50248abbabd0813670de05daf933b7ac9ae0ebebd7ac358caffddc2004f"
+ },
+ {
+  "case": 146,
+  "contact_edits": 2,
+  "each": 3918335844,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 146,
+  "contact_edits": 3,
+  "each": 3896922568,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 146,
+  "contact_edits": 4,
+  "each": 2263901178,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 146,
+  "contact_edits": 5,
+  "each": 785176392,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 146,
+  "contact_edits": 6,
+  "each": 158419492,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 146,
+  "contact_edits": 7,
+  "each": 16959096,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "case": 146,
+  "contact_edits": 8,
+  "each": 735471,
+  "filtered": 0,
+  "confirmed": 0,
+  "identical_or_inverted": 0,
+  "retained": 0,
+  "sum_sha256_mod_2_256": "0000000000000000000000000000000000000000000000000000000000000000"
+ }
+]

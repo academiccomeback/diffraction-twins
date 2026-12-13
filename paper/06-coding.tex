@@ -1,0 +1,120 @@
+\topic{Any number of defects}
+
+The small pair can identify more defects than it can electrically tolerate. Can both guarantees grow together? Here is a positive answer in the same two-dimensional model. Both growth rates below are optimal in order. The constants are deliberately generous.
+
+\name{Theorem 11}For every integer $k\ge1$ there is a pair of planar binary masks in a box of area $108(1024k)^2$, with identical electrode contacts and identical clean diffraction, with the following properties.
+\begin{itemize}\setlength{\itemsep}{1.4bp}\setlength{\parskip}{0bp}
+\item After any $k$ or fewer changes, $A$ still has a face crossing and $B$ has no crossing even with diagonal steps.
+\item Label a candidate by its source and any edit set of size at most $k$. For any two different labels except the two pristine labels, the RMS distance on the grid of page 20 is greater than $\sqrt{2}\,k$.
+\end{itemize}
+Consequently one full intensity observation determines every changed label under RMS error at most $k/\sqrt2$. An unchanged mask is reported simply as clean. The theorem gives a finite nearest-candidate decoder. It makes no promise about the running time of that decoder.
+
+\minor{The layout}
+Put $n=1024k$. Take the $12\times3$ seed $a,b$ of Theorem 3 with $r=s=1$. It has a full middle row in $a$ and an empty column at $x=5$ in $b$. A star below means Laurent inversion in all variables. Choose two binary strings $d_i,s_j$ of length $n$, with the two end bits of $d$ zero and those of $s$ one. Define
+\[
+ Q=\sum_{i=0}^{n-1}x^{12i}(1+d_i y^3),\qquad
+ P=\sum_{j=0}^{n-1}s_j y^{9j+3},\qquad
+ A=P\,a Q,\qquad B=P\,b\,x^{12(n-1)}Q^* .
+\]
+\pic{coding}
+\descr{Figure 11.}{Schematic using shorter strings. Each colored block is a whole seed. The common row of blocks carries the contacts. Reversing the extra blocks turns downward offsets into upward offsets. The illustration only shows the layout.}
+
+All copies fit disjointly inside $12n$ columns and $9n$ rows. The empty end bits of $d$ keep extra copies off both electrodes. Magnitudes agree by multiplication. Each selected band contains an intact horizontal row in $A$. The same $n$ columns of $B$ stay empty in all bands. We will choose $s$ with more than $4k$ ones. This proves the electrical and contact claims.
+\newpage
+
+\topic{Why the two strings suffice}
+
+For a Laurent polynomial $T$ let $\|T\|_1$ denote the sum of the absolute values of its coefficients. Let $c(T)$ be the number of distinct $x$ exponents with a nonzero coefficient in the field $\mathbb Q(y)$. We use two properties, proved on the next two pages.
+
+\minor{The horizontal property}
+Write $Q^\dagger=x^{12(n-1)}Q^*$. For any $u,v$ over $\mathbb Q(y)$ with $x$ exponents in $[-11,12n-1]$, require
+\[
+     0<c(u)+c(v)\le24k \quad\Longrightarrow\quad c(Q^\dagger u+Qv)>k .
+\]
+Thus even if two short inputs try to cancel, their sum after multiplication still occupies many columns of coefficients.
+
+\minor{The vertical property}
+For integer Laurent polynomials $f,g$ in $y$ with exponents in $[-10n,10n]$, require
+\[
+   0<\|f\|_1+\|g\|_1\le24k \quad\Longrightarrow\quad \|P^* f+P g\|_1>4k .
+\]
+Taking $f=1,g=0$ gives the promised number of selected bands.
+
+\minor{Proof of Theorem 11 given these properties}
+Write the two clean candidates as $PM,PN$, where each of $M,N$ is $aQ$ or $bQ^\dagger$. Write the signed changes as $X,Y$, so $\|X\|_1,\|Y\|_1\le k$. The difference of autocorrelations expands exactly as
+\[
+  P^* F+P F^*+XX^*-YY^*, \qquad F=M^*X-N^*Y.
+\]
+If the sources differ, take the first to be $A$. Then $x^{12(n-1)}F=Q^\dagger a^* X-Q b^* Y$. For equal sources the analogous expression has just one term, using $X-Y$ in place of a single edit. The inputs $a^*X,-b^*Y$ use at most $24k$ columns in total, as does either single input in the equal-source case. Their $x$ range is as specified. At least one input is nonzero because we excluded identical labels and the two clean labels. Thus $c(F)>k$.
+
+In any column $t$ with $F_t\ne0$ take $f=F_t$ and $g=(F_{-t})^*$, where subscripts select $x$ coefficients. Each column of $M,N$ contains at most six occupied sites, all with $y$ between $-3$ and $5$. Hence each edit contributes at most six terms to each of $f,g$, whose exponents are in the required range. The vertical property gives more than $4k$ in coefficient norm in each of more than $k$ columns. Indeed the $t$-th column of $P^* F+P F^*$ equals $P^* f+P g$ because $P$ contains no $x$ powers.
+
+The quadratic terms have norm at most $2k^2$ by submultiplicativity. The full difference therefore has norm greater than $2k^2$. Every integer has square at least its absolute value. Page 20 now gives $d^2>2k^2$.\proofend
+
+\minor{Why we treat pairs from the same source separately}
+Distinguishing the source alone would permit two edits of the same circuit to have identical data. When the source is fixed, the term $F$ instead factors as $M^*(X-Y)$. The nonzero difference of the two edit sets is the input to a single horizontal multiplier. The same estimates still apply, which is why the result includes the edit locations.
+
+\aside{Each part has a different job. The horizontal property forces the linear difference to appear at many lags in the electrode direction. The vertical property prevents one of those columns from nearly cancelling its reversed counterpart. The quadratic terms depend only on the few changed cells.}
+\newpage
+
+\topic{Forcing many nonzero columns}
+
+We count strings that fail. This observation also works in characteristic two.
+
+\minor{A bound on the number of solutions}
+Let a variable Laurent polynomial $R$ have coefficients zero or one in $n$ equally spaced positions, beginning at exponent $a$ with positive step $b$. Write $R^*$ for inversion. For fixed Laurent polynomials $\alpha,\beta,\gamma$ over a field, with $\alpha,\beta$ not both zero, the equation
+\[
+                           \alpha R+\beta R^*=\gamma
+\]
+has at most $2^{n/2}$ binary solutions for even $n$.
+
+Indeed, if one multiplier is zero there is at most one solution. Otherwise let $H$ be the nonzero difference of two solutions. Equality of highest exponents in $\alpha H=-\beta H^*$ forces
+\[
+                \min\deg H+\max\deg H=\max\deg\beta-\max\deg\alpha .
+\]
+The sum of the first and last differing \emph{indices} is therefore a constant independent of the chosen solutions. If this sum is at most $n-1$, the first difference is in the first half. Otherwise the last difference is in the second half. Projection onto the indicated half distinguishes every solution.\proofend
+
+\minor{Applying the bound to the horizontal string}
+Suppose the horizontal property fails. Put $w'=Q^\dagger u+Qv$. Make a matrix of shifts of $Q^\dagger,Q,-1$ indexed by the supports of $u,v,w'$, one row per output exponent. There is a nonzero kernel vector over $\mathbb Q(y)$. All minors of full column size vanish, or there are fewer rows than columns.
+
+The matrix entries are integer Laurent polynomials in $y$. Set $y=1$ and reduce modulo two. Full column rank remains impossible. Thus there is a nonzero \emph{binary} triple $u',v',w''$ supported within the same index sets satisfying
+\[
+                 x^{12(n-1)}R^*u'+Rv'=w'',\qquad R=\sum_i(1+d_i)x^{12i}\pmod2 .
+\]
+At least one of $u',v'$ is nonzero. This argument specializes the matrix only. Specializing a particular rational-function kernel vector could lose information.
+
+The two input ranges each have $12n+11$ positions. The output has $24n-1$. At most $25k$ of these $48n+21$ positions are used.
+
+\minor{An elementary packing estimate}
+Consider sorted lists of at most $m$ entries, with repeats, from fewer than $m2^b$ positions. Pad to length $m$ with a reserved symbol and split the sorted indices into their low $b$ bits and quotients by $2^b$. The quotients are nondecreasing and less than $m$. Add the zero-based rank to each quotient. These strictly increasing numbers fit in a subset of $2m$ positions. Store the subset and the $bm$ low bits. Subtracting ranks and removing padding recovers the list, so there are at most $2^{(b+2)m}$ lists.
+
+Take $m=25k,b=11$ since $48n+21<25k\cdot2^{11}$. This bounds the number of triples by $2^{325k}$. Each allows at most $2^{n/2}$ strings. The $n-2$ free bits of $d$ map injectively to $R$. Thus at most a fraction $2^{2-187k}$ of the strings fail.
+\newpage
+
+\topic{Making every surviving column count}
+
+\minor{Counting vertical obstructions}
+Failure of the vertical property gives three integer sequences $f,g,h$ with $f,g$ not both zero,
+\[
+                P^*f+Pg=h,\qquad
+                \|f\|_1+\|g\|_1\le24k,\qquad \|h\|_1\le4k .
+\]
+The first two sequences lie in $[-10n,10n]$. Multiplication by $P$ or $P^*$ can move an exponent by up to $9n-6$. We must count the possible right sides on the larger interval $[-19n,19n]$. These three intervals together contain at most $78n+3$ positions.
+
+Give each position two symbols, one for each sign. Record one copy of the appropriate symbol per unit of absolute value. This is a sorted list of at most $28k$ entries from $156n+6$ symbols. Because $156n+6<28k\cdot 2^{13}$, the packing estimate of page 23 gives at most $2^{420k}$ lists. For each triple, the bound on the number of solutions, with initial exponent three and step nine, permits at most $2^{n/2}$ strings $s$. Among the $2^{n-2}$ choices at most a fraction
+\[
+                2^{420k+512k-(1024k-2)}=2^{2-92k}
+\]
+can fail. This proves existence of both strings and finishes the proof.\proofend
+
+\minor{Sampling a design}
+Choose independent fair bits in every free position of the two strings. The probability of violating either sufficient condition is at most $2^{2-187k}+2^{2-92k}$. No independence among the bad equations is needed. This is a guarantee on the sampling procedure. A particular draw would still require verification before making a deterministic claim about that individual design.
+
+\minor{What is optimal}
+Electrical tolerance alone requires $\wire,\gap\ge k+1$. The area argument of page 5 gives at least $4(k+1)^2$ sites, so the quadratic order is unavoidable. Conversely, a single edit to a mask of area $L$ changes its autocorrelation by $MX^*+M^*X+XX^*$ with $X$ a signed monomial. The Euclidean norm is at most $2\sqrt L+1$. Since comparison with the clean reading is allowed, no family of quadratic area can have minimum RMS separation growing faster than linearly in $k$.
+
+\minor{What remains open}
+The proof uses a box of more than 113 million sites already at $k=1$. It gives a high success probability under random sampling of the two strings and no compact, explicit optimal design. Finding the smallest areas with both guarantees, an efficient decoder, or the best noise bound at a fixed photon budget would each be a distinct problem. The RMS guarantee uses absolute, reduced power and a grid that grows with the area. It is not a fixed-exposure signal-to-noise claim.
+
+\aside{At small scale the $26\times9$ example gives both electrical stability and unique identification through two changes. A direct comparison of all $2(1+234+\binom{234}{2})=54\,992$ labels finds only the common clean reading. This check is independent of the probabilistic argument.}
+\newpage

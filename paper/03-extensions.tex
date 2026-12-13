@@ -1,0 +1,117 @@
+\topic{A crossing that must change layers}
+
+A three-dimensional circuit can contain an ordinary planar wire. A stricter test asks whether \emph{every} crossing uses both transverse directions. Suppress all $y$ bonds and test again, then restore them and suppress all $z$ bonds. If both tests fail, every successful path must use $x,y,z$.
+
+\pic{layers}
+\descr{Figure 6.}{A $7\times5\times2$ pair. The white path visits both layers and changes row. Both members contain 30 occupied sites. Neither electrical state changes under any one of the 70 possible toggles.}
+
+\minor{A second robustness question}
+Let $a_{xy}$ be the fewest additions that permit a crossing in any one $z$ layer. Define $a_{xz}$ similarly by holding $y$ fixed. Each distance is obtained by charging zero to enter an occupied vertex and one to enter an empty vertex, including either endpoint. Then $\min(a_{xy},a_{xz})\ge2$ precisely excludes a planar path after one arbitrary change. A deletion cannot create a new path.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Requirement, in addition to robustness & Minimum & Shape & $a_{xy}$ & $a_{xz}$\\
+\midrule
+Two nontrivial transverse extents &60& $6\times5\times2$ &0&0\\
+All axes used, pristine &64& $8\times4\times2$ &1&2\\
+All axes used after any one edit &70& $7\times5\times2$ &2&2\\
+Open even with corners after any one edit &72& $6\times6\times2$ &0&1\\
+\bottomrule
+\end{tabular*}
+\tabclose
+\aside{The shape and distances are for one representative. The last row imposes a different extra condition from the preceding two. It requires $A$ to conduct using faces and $B$ to stay open even when all 26 neighboring positions count as adjacent.}
+
+\minor{Reproducing the strongest all-axis example}
+Reading layers $z=0,1$ in sequence, the row integers of Figure 6 are
+\[
+\begin{aligned}
+ A&=\boxrows{30,34,46,75,4\mid48,115,116,88,32},\\
+ B&=\boxrows{10,58,6,109,6\mid16,113,118,104,48}.
+\end{aligned}
+\]
+Removing the two left contacts $(0,1,1),(0,3,0)$ disconnects $A$. Adding $(0,0,0),(2,0,0)$ connects $B$. Of the 2,415 unordered pairs of edits, 55 break $A$ and 49 bridge $B$. At $k=(1/4,-1/4,0)$ the amplitudes are $7-i$ and $5-5i$. Both powers are 50. The respective one-edit levels are $\{37,49,53,65\}$ and $\{41,61\}$. Thus one detector separates the two classes with margin four.
+\newpage
+
+\topic{Keeping diagonal corners apart}
+
+Allowing corner contacts immediately turns on the nominally open member of Figure 1. The following replacement makes the construction insensitive to this ambiguity. In dimension $D=2$ or $3$, replace each cell by a block of side $3m$. Inside an occupied block keep the points for which at most one coordinate lies outside $[m,2m-1]$ in block coordinates. Empty blocks remain empty. Write $L_m$ for this operation.
+
+\pic{tiles}
+\descr{Figure 7.}{The open mask in Figure 1, the local contacts and the three slices of a unit three-dimensional tile.}
+
+\name{Theorem 7}The replacement preserves homometry and contact matching. With $\gap_\infty$ allowing steps of sup norm one and $\wire$ using face steps, it satisfies
+\[
+ \wire(L_m A)\ge m^{D-1}\wire(A),\qquad
+ \gap_\infty(L_m B)\ge m\,\gap(B).
+\]
+The addition inequality holds also with a transverse coordinate fixed.
+
+\name{Proof}The mask polynomial now uses variables raised to $3m$ and a common tile factor. Tiles do not overlap. Each occupied electrode site contributes the same centered contact patch. By the vertex version of the max-flow min-cut theorem there are $\wire(A)$ vertex-disjoint coarse paths. Each traversed tile carries $m^{D-1}$ disjoint routes between its two arm faces. Across opposite faces take parallel lines. In a turn, inside the central $m$-square route $(0,j)$ along its row to $(j,j)$ and then to $(j,0)$ for $0\le j<m$. These nested paths are disjoint. Repeat in each slice for $D=3$. Every point of each interface patch is used once, so neighboring bundles join.
+
+For the reverse estimate take consecutive originally occupied fine sites on a path, with $k$ originally empty sites in between. Write $d_i$ for their absolute coarse coordinate differences and $t_i$ for the number of the two endpoints outside the central interval in coordinate $i$. Their fine separation per coordinate is at most $k+1$. The offset within the tiles can save at most $(1+t_i)m-1$, so
+\[
+ 3d_i\le\lfloor k/m\rfloor+1+t_i.
+\]
+Sum over at most three coordinates. Since $\sum_i t_i\le2$, integrality gives $\sum_i d_i\le\lfloor k/m\rfloor+1$. A Manhattan route therefore needs at most $\lfloor k/m\rfloor$ intermediate coarse additions. At either end, reaching a block $p$ columns from an electrode costs at least $3mp$ fine sites. A path containing only new sites costs at least $3mw$. Take a simple path and sum. The same construction respects a fixed coordinate.\proofend
+
+\name{Sharpness}For Figure 6 the two bounds give $2m^2$ and $2m$. The left contact patches realize the first. For the second, add $(2,8,0),(8,5,0)$ to $L_1 B$ to obtain a diagonal crossing. Enlarge each site to a cube of side $m$. Any entry and exit sites in a new cube can be joined in at most $m$ sites by simultaneous coordinate steps. This gives the matching upper bound.
+\newpage
+
+\topic{The missing information is phase}
+
+A detector can lose distinctions that a tiny controlled change restores. Suppose $a,b$ describe two finite masks in a common box and $a',b'$ are their reversals about the box center. For polynomial products the equality of clean powers reads $aa'=bb'$, with the same clearing monomial on each side.
+
+\name{Theorem 8}If the two intensities also agree after adding the same nonzero real centrosymmetric reference $t$ about that center, then $a=b$ or $a=b'$.
+
+\name{Proof}Equality after addition is $(a+t)(a'+t)=(b+t)(b'+t)$. Subtraction gives $t(a+a'-b-b')=0$. In the integral polynomial ring, or over real coefficients, $t$ cancels. Then $(a-b)(a-b')=0$ as in Theorem 2. A reference can vanish at specific frequencies. The cancellation is an identity of polynomials, so no division at these individual zeros is necessary.\proofend
+
+\pic{reference}
+\descr{Figure 8.}{The first panel shows the shared clean intensity of Figure 1. The next two show absolute differences between masks after adding an external point and after taking the complements. The frequency square is one period in each coordinate. Both difference maps share a logarithmic color scale.}
+
+\minor{Why the optical assumptions matter}
+Let $J$ be the full box. The complements $J-a$ and $J-b$ would have equal powers only if the theorem applied with $t=-J$. Since the two circuits differ in crossing status, their complements must have different diffraction somewhere. The same holds for a nonzero uniform coherent pedestal of real amplitude on the box. A point just outside a known support has its own inversion center. Translating it to the origin shows that its residual inversion would put the entire nonempty support on the wrong side of the point.
+
+This distinction matters for a proposed experiment. A common incoherent intensity offset adds equally to both readings. A coherent optical field instead interferes with the masks. Electrodes included in the field, an optically active matrix, unequal cell shapes, or multiple scattering can change the result. The natural test would use background-matched samples or equivalent contrast data and independently characterized contacts.
+
+\minor{Two references}
+For arbitrary known references $s,t$ with reversals $s',t'$, the two residual equality equations are $s'(a-b)+s(a'-b')=0$ and $t'(a-b)+t(a'-b')=0$. If $st'-ts'$ is a nonzero polynomial, elimination forces $a=b$. This is an elementary form of reference-assisted phase retrieval [6].
+\newpage
+
+\topic{One angle can encode a whole binary image}
+
+There is a more extreme idealization. A rectangular binary mask can be recovered from two exact power readings at the same frequency. The price is exponential precision. This example separates mathematical uniqueness from experimental resolution.
+
+\minor{The encoding}
+Number the $N=wh$ sites by $j=1+x+wy$. Put an identical reference at $(-1,0)$, corresponding to index zero. For $\theta$ with $\cos\theta=1/4$, measure at $k=(\theta,w\theta)/(2\pi)$ modulo integer frequency shifts. After a harmless overall phase, the amplitude is $F=\sum_{j=1}^N b_j e^{ij\theta}$. Measure with and without the point, using the same normalization. Then
+\[
+ D=|1+F|^2-|F|^2-1=\sum_{j=1}^N b_j\,2\cos(j\theta).
+\]
+
+\name{Theorem 9}For a known length, $2^N D$ is an integer from which every bit $b_j$ can be recovered by parity and division by two.
+
+\name{Proof}For an integer $B\ge2$ and $2\cos\theta=1/B$, define $q_j=B^j\,2\cos(j\theta)$. The elementary addition formula gives
+\[
+ q_0=2,\qquad q_1=1,\qquad q_{j+2}=q_{j+1}-B^2 q_j .
+\]
+In particular $q_j\equiv1\pmod B$ for $j\ge1$. With $B=2$, set $C_N=2^N D=\sum_{j=1}^N b_j q_j2^{N-j}$. The last bit is $C_N\bmod2$. Subtract $b_N q_N$ and divide by two to obtain $C_{N-1}$. Iterate down to $C_0=0$. Negative integers use Euclidean remainders.\proofend
+
+\minor{Concrete readings for the smallest pair}
+The powers below are given as numerators over $2^{54}=18\,014\,398\,509\,481\,984$.
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity & Circuit $A$ & Circuit $B$\\
+\midrule
+Power without reference & $8\,395\,623\,394\,696\,476$ & $8\,395\,623\,394\,696\,476$\\
+Power with reference & $33\,248\,873\,585\,190\,646$ & $41\,842\,577\,522\,732\,446$\\
+Scaled difference $C_{54}$ & $6\,838\,851\,681\,012\,186$ & $15\,432\,555\,618\,553\,986$\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+The last row is already an integer. Rounding the contrast of $A$ to 49 fractional bits before decoding changes 20 recovered cells and leaves a nonzero remainder. The companion decoder demonstrates this failure using integer arithmetic.
+
+\minor{Why this cannot replace imaging}
+Distinct contrasts are at least $2^{-N}$ apart. Conversely $2^N$ masks give values in $[-2N,2N]$, so some two values are at most $4N/(2^N-1)$ apart. The two estimates agree in exponential order. An exhaustive check at $N=18$ gives minimum spacing exactly $2^{-18}$. Earlier work reconstructs binary or integer signals from limited complex DFT data [7--9]. Here the off-grid cosine and the difference of powers give a direct binary recurrence.
+\newpage

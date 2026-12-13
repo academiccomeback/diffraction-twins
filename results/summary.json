@@ -1,0 +1,557 @@
+{
+  "comparison": {
+    "controls_with_hits": 2,
+    "extra_controls": 5,
+    "matched_jobs": 1158
+  },
+  "counts": {
+    "54": {
+      "classes": 1,
+      "corner_off": 0,
+      "corner_robust": 0,
+      "orientations": 4
+    },
+    "55": {
+      "classes": 1,
+      "corner_off": 0,
+      "corner_robust": 0,
+      "orientations": 4
+    },
+    "60": {
+      "all_axes": 0,
+      "all_axes_one_edit": 0,
+      "classes": 4,
+      "corner_off": 0,
+      "corner_robust": 0,
+      "orientations": 16
+    },
+    "64": {
+      "all_axes": 1,
+      "all_axes_one_edit": 0,
+      "classes": 8,
+      "corner_off": 0,
+      "corner_robust": 0,
+      "orientations": 46
+    },
+    "66": {
+      "all_axes": 0,
+      "all_axes_one_edit": 0,
+      "classes": 1,
+      "corner_off": 1,
+      "corner_robust": 0,
+      "orientations": 4
+    },
+    "70": {
+      "all_axes": 47,
+      "all_axes_one_edit": 1,
+      "classes": 66,
+      "corner_off": 0,
+      "corner_robust": 0,
+      "orientations": 508
+    },
+    "72": {
+      "all_axes": 44,
+      "all_axes_one_edit": 0,
+      "classes": 181,
+      "corner_off": 3,
+      "corner_robust": 1,
+      "orientations": 1324
+    }
+  },
+  "examples": {
+    "corners": {
+      "bridge": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          4,
+          3,
+          0
+        ]
+      ],
+      "changed": 16,
+      "corner_robust": true,
+      "corners": false,
+      "count": 30,
+      "cut": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "kappa": 2,
+      "lags": 255,
+      "lam": 2,
+      "off": "##....##..#......#.###.#.###.#...#..##....##..#......#.###.#.###.#...#..",
+      "on": "#.....##.#...#...#.#...#.#####..##..#.....##.#...#...#.#...#.#####..##..",
+      "orbit": 4,
+      "shape": [
+        6,
+        6,
+        2
+      ],
+      "two_off": 24,
+      "two_on": 23,
+      "xy_cost": 0,
+      "xz_cost": 1
+    },
+    "forced": {
+      "bridge": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "changed": 16,
+      "corner_robust": false,
+      "corners": true,
+      "count": 30,
+      "cut": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ],
+      "kappa": 2,
+      "lags": 237,
+      "lam": 2,
+      "off": ".#.#....#.###..##....#.##.##.##........#..#...###.##.###...#.##....##.",
+      "on": ".####...#...#..###.#.##.#..#..#........##.##..###..#.###...##.#.....#.",
+      "orbit": 8,
+      "shape": [
+        7,
+        5,
+        2
+      ],
+      "two_off": 49,
+      "two_on": 55,
+      "xy_cost": 2,
+      "xz_cost": 2
+    },
+    "pilot": {
+      "bridge": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ]
+      ],
+      "changed": 40,
+      "corner_robust": false,
+      "corners": false,
+      "count": 60,
+      "cut": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0
+        ]
+      ],
+      "kappa": 2,
+      "lags": 357,
+      "lam": 2,
+      "off": "####..##....####..##....####..##....####..######..##...####..##......####..##..####..##..####..##..####..##...",
+      "on": "##..####....##..####....##..####....##..######..####...##..####......##..####..##..####..##..####..##..####...",
+      "orbit": 2,
+      "shape": [
+        11,
+        10,
+        1
+      ],
+      "two_off": 18,
+      "two_on": 105,
+      "xy_cost": 0,
+      "xz_cost": 5
+    },
+    "plane": {
+      "bridge": [
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          5,
+          6,
+          0
+        ]
+      ],
+      "changed": 16,
+      "corner_robust": false,
+      "corners": true,
+      "count": 27,
+      "cut": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "kappa": 2,
+      "lags": 173,
+      "lam": 2,
+      "off": "##..##......##..##......#.###..###.##.###..###.##.#.#.",
+      "on": "######..##..######..##..#.#.#..#...##...#..#...##...#.",
+      "orbit": 4,
+      "shape": [
+        6,
+        9,
+        1
+      ],
+      "two_off": 27,
+      "two_on": 18,
+      "xy_cost": 0,
+      "xz_cost": 0
+    },
+    "repeater": {
+      "bridge": [
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          19,
+          0,
+          0
+        ]
+      ],
+      "changed": 66,
+      "corner_robust": true,
+      "corners": false,
+      "count": 135,
+      "cut": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          5,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "kappa": 3,
+      "lags": 801,
+      "lam": 3,
+      "off": "#####.######.######.#####.#####.######.######.#####.#####.######.######.#####.#.###.###.##.###.##.###.###.###.###.##.###.##.###.###.###.###.##.###.##.###.##...#.....#......#......#.....#.....#......#......#.....#.....#......#......#..",
+      "on": "##..#..##..#..##..#..##...##..#..##..#..##..#..##...##..#..##..#..##..#..##...##############################################################################.#.#...#.#....#.#....#.#...#.#...#.#....#.#....#.#...#.#...#.#....#.#....#.#..",
+      "orbit": 4,
+      "shape": [
+        26,
+        9,
+        1
+      ],
+      "xy_cost": 0,
+      "xz_cost": 0
+    },
+    "slim": {
+      "bridge": [
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          4,
+          2,
+          0
+        ]
+      ],
+      "changed": 12,
+      "corner_robust": false,
+      "corners": true,
+      "count": 24,
+      "cut": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ]
+      ],
+      "kappa": 2,
+      "lags": 143,
+      "lam": 2,
+      "off": "#.#..#.....###..##.#..##.#.#.##.....###..##.#..##.....#",
+      "on": "#.#..##.#..##....###..#..#.#.###.#..##....###..#......#",
+      "orbit": 4,
+      "shape": [
+        5,
+        11,
+        1
+      ],
+      "two_off": 28,
+      "two_on": 49,
+      "xy_cost": 0,
+      "xz_cost": 2
+    },
+    "spatial": {
+      "bridge": [
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          7,
+          1,
+          0
+        ]
+      ],
+      "changed": 18,
+      "corner_robust": false,
+      "corners": true,
+      "count": 30,
+      "cut": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "kappa": 2,
+      "lags": 229,
+      "lam": 2,
+      "off": "####....###.###.###.##.#..#...#.##..........###..###.#.#...#.#..",
+      "on": "#.#.....######..###.#.##.##..##.#........#.#.#...#...###..####..",
+      "orbit": 8,
+      "shape": [
+        8,
+        4,
+        2
+      ],
+      "two_off": 24,
+      "two_on": 45,
+      "xy_cost": 1,
+      "xz_cost": 2
+    },
+    "stacked": {
+      "bridge": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          5,
+          3,
+          1
+        ]
+      ],
+      "changed": 16,
+      "corner_robust": false,
+      "corners": true,
+      "count": 30,
+      "cut": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "kappa": 2,
+      "lags": 273,
+      "lam": 2,
+      "off": "##..##......#.###..###.##.#.#.##..##.......###.##.###..#.#.#",
+      "on": "######..##..#.#.#..#...##...#.######..##...#.#.##...#..#...#",
+      "orbit": 4,
+      "shape": [
+        6,
+        5,
+        2
+      ],
+      "two_off": 38,
+      "two_on": 14,
+      "xy_cost": 0,
+      "xz_cost": 0
+    },
+    "strip": {
+      "bridge": [
+        [
+          6,
+          2,
+          0
+        ]
+      ],
+      "changed": 10,
+      "corner_robust": false,
+      "corners": false,
+      "count": 21,
+      "cut": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "kappa": 1,
+      "lags": 97,
+      "lam": 1,
+      "off": "..#.....#...##.###.###.#.#####.#####",
+      "on": "..#.#...#.#.############...##..#..##",
+      "orbit": 4,
+      "shape": [
+        12,
+        3,
+        1
+      ],
+      "xy_cost": 0,
+      "xz_cost": 0
+    }
+  },
+  "planar": {
+    "stages": {
+      "inner": 49856283444,
+      "line_leaves": 506772884,
+      "outer": 323660392
+    },
+    "stats": {
+      "box_jobs": 619,
+      "classes": 2,
+      "different_outputs": 4,
+      "emitted": 14,
+      "jobs": 712,
+      "line_jobs": 93,
+      "shapes": 53
+    }
+  },
+  "planar_independent": {
+    "stages": {
+      "considered": 9562525811,
+      "generated": 10108305832
+    },
+    "stats": {
+      "box_jobs": 619,
+      "classes": 2,
+      "different_outputs": 4,
+      "emitted": 14,
+      "jobs": 712,
+      "line_jobs": 93,
+      "shapes": 53
+    }
+  },
+  "solid": {
+    "classes": 1,
+    "examined": 38771988,
+    "shapes": 26
+  },
+  "spatial": {
+    "stages": {
+      "considered": 19398204612,
+      "generated": 7901571928,
+      "lines_jobs": 76,
+      "thick_jobs": 38,
+      "thin_jobs": 1044
+    },
+    "stats": {
+      "box_jobs": 1082,
+      "classes": 260,
+      "different_outputs": 1886,
+      "emitted": 2153,
+      "jobs": 1158,
+      "line_jobs": 76,
+      "shapes": 52
+    }
+  },
+  "spatial_extended": {
+    "stages": {
+      "considered": 555167127731,
+      "generated": 566690459090,
+      "paired_jobs": 3
+    },
+    "stats": {
+      "box_jobs": 485,
+      "classes": 256,
+      "different_outputs": 1133,
+      "emitted": 1312,
+      "jobs": 512,
+      "line_jobs": 27,
+      "shapes": 16
+    }
+  },
+  "spatial_independent": {
+    "stages": {
+      "considered": 10999571686,
+      "generated": 11162084519
+    },
+    "stats": {
+      "box_jobs": 597,
+      "classes": 4,
+      "different_outputs": 8,
+      "emitted": 30,
+      "jobs": 646,
+      "line_jobs": 49,
+      "shapes": 36
+    }
+  },
+  "three_rows": {
+    "jobs": 121,
+    "leaves": 52,
+    "max_gaps": 11,
+    "nodes": 159792444017,
+    "profiles": 285,
+    "reported": 22
+  }
+}

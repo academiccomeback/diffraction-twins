@@ -1,0 +1,131 @@
+\topic{How narrow can a three-row pair be?}
+
+Consider the restricted design problem in which one member has a full horizontal row and the other has exactly $g\ge1$ completely empty columns. No one-edit condition is imposed on this three-row seed. We count the columns even if they are separated. Write $W(g)$ for the smallest width under the same matched-contact and homometry requirements.
+
+\name{Theorem 5}For every positive $g$,
+\[
+ 4g+2+\sqrt{8g(g+1)}\ \le\ W(g)\ \le\ 7g+5.
+\]
+Thus the repeating design is within $7/(4+\sqrt 8)-1<2.52\%$ of the optimal width asymptotically in this restricted class. The global optimum for arbitrary height is a different problem.
+
+\minor{Step 1. Project the correlations onto the vertical coordinate}
+Let the row populations be $(a,H,c)$ and $(b,m,e)$. Sum $C$ over horizontal lags to get $ac=be$ and $H(a+c)=m(b+e)$. Equal total mass gives $(m-H)(m-a-c)=0$. Each row in $B$ misses at least $g$ positions. If either exterior row of $A$ were full, $m=a+c$ would be impossible. Then $m=H$, and equal sum and product force $\{a,c\}=\{b,e\}$, counting multiplicity. This too would put a full row in $B$. Hence $H=w$, $m=a+c$ and $b+e=w$. Reflect vertically, if necessary, to take $e\le b$. In particular $g\le e\le w/2$.
+
+\minor{Step 2. Count columns by type}
+\pic{symbols}
+\descr{Figure 4.}{Bit 0 is the top site. Let $n_j$ denote the population of type $j$ in $B$. The repeated letters are forced equalities, not assumptions about which columns occur.}
+
+The vertical lag-one count at zero horizontal shift gives $a+c=n_3+n_6+2n_7$. Counting the middle row instead gives $m=n_2+n_3+n_6+n_7$, so $n_2=n_7=k$. The two outer rows have $w$ sites altogether. The columns with both outer sites balance the columns with neither, giving $n_5+n_7=n_0+n_2$ and $n_5=n_0=g$. Write $l=n_1+n_4$. Then $m=w-2g-l$ and $e\ge g+k$.
+
+\minor{Step 3. A parity obstruction}
+Let each coefficient of a one-variable polynomial count the sites in its column. The two polynomials have equal autocorrelations, even after reduction modulo two. In $B$ there are $l+2k$ odd columns. In $A$ the two outer rows overlap in $g+k$ places by vertical lag two. With its middle row full, $A$ has $w-m+2(g+k)=4g+l+2k$ odd columns. A polynomial with at least two nonzero coefficients has a nonzero correlation at its extreme nonzero lag over $\mathbb F_2$. A zero polynomial or a monomial cannot match this. Therefore $l+2k\ge2$.
+\newpage
+
+\topic{The width bound and a finite test}
+
+\name{Proof of Theorem 5, continued}By the arithmetic-geometric mean inequality,
+\[
+ 4e(w-e)=4ac\le (a+c)^2=(w-2g-l)^2.
+\]
+If $l\ge2$, use $e\ge g$. Otherwise $k\ge1$ and $e\ge g+1$. Since $t(w-t)$ increases up to $w/2$, the two cases respectively give
+\[
+ 4g(w-g)\le (w-2g-2)^2,\qquad
+ 4(g+1)(w-g-1)\le (w-2g)^2.
+\]
+Both expand to $(w-4g-2)^2\ge8g(g+1)$. The smaller branch is excluded by $w\ge2g+2$, which follows in the first case from $m\ge0$ and in the second from $2e\le w$. The upper bound is Theorem 3 with $r=1,s=g$.\proofend
+
+\minor{A second way to search, using only three-site columns}
+For each candidate $w$ start with $g\le e\le w/2$. Choose a positive divisor $a$ of $e(w-e)$, which fixes $c,m,l$. For $k=n_7$ and $j=n_4$ the multiplicities in $B$, in Figure 4 order, are
+\[
+ (g,l-j,k,m-2k-n_6,j,g,n_6,k),\qquad n_6=e-g-k-j.
+\]
+In $A$ the counts of the four outer-site choices (neither, top, bottom, both) are
+\[
+ (w-m+g+k,\ a-g-k,\ c-g-k,\ g+k).
+\]
+Enumerate all nonnegative lists. The program retains even parity-impossible lists at this step. The two boundary symbols must match between masks. Fill columns inwards in pairs. At depth $t$, the horizontal lag $w-1-t$ sees only assigned columns. Test its five vertical offsets jointly. At a central singleton use the same column twice in that choice. Test all remaining lags on every complete candidate.
+
+\minor{Widths obtained by exhaustive enumeration}
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+Empty columns $g$ & 1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+Lower bound, rounded up &10&17&24&31&38&45&52&58&65&72&79\\
+Minimum width &12&19&26&33&40&47&54&61&68&75&82\\
+Classes at minimum &1&1&1&1&1&1&1&1&1&1&1\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+For each $g$ above, every width $6g<w\le7g+5$ was processed. After fixing the smaller outer population of $B$ on the bottom, only the construction and its horizontal reflection survive at the first feasible width. Across 121 widths the recursion visited $159\,792\,444\,017$ nodes from 285 admissible row profiles. Of 52 completed leaves, 22 passed every lag check.
+
+\name{Conjecture}For every $g\ge1$, $W(g)=7g+5$. The finite search proves the identity for $g\le11$. A proof or counterexample for general $g$ remains open.
+
+\aside{The separate parity-product search over all rectangular areas through 36 also found just the $12\times3$ class with one solid row against an empty column. A one-axis factor would preserve either the full row or the missing column up to reversal, which is impossible. Both factors must therefore vary in both axes, forcing $w\ge4,\ h\ge3$ by the contact reduction on page 15.}
+\newpage
+
+\topic{When the insulating phase leaks}
+
+Electrical continuity is an idealized question. A material of small positive conductivity will carry some current. To quantify the contrast, take the rectangle $[0,w]\times[0,h]$ of unit thickness. Fill each occupied square with conductivity one, and give every other square conductivity $0<\ee\le1$. Material interfaces have perfect contact. The vertical ends are ideal electrodes at potentials zero and one. The other two edges are insulated. Denote the scalar conductivity field by $\sigma$.
+
+\minor{A continuum guarantee for every member of the family}
+The effective conductance for unit voltage is the minimum of the Dirichlet energy over $H^1$ potentials with the prescribed traces,
+\[
+ G(\sigma)=\inf_{u(0,y)=0,\ u(w,y)=1}\int_0^h\!\int_0^w
+    \sigma(x,y)|\nabla u(x,y)|^2\,dx\,dy .
+\]
+The insulated edges carry the natural boundary condition. Optical equality here still concerns a single scattering contrast against a zero reference level. The electrical value $\ee$ does not specify a coherent optical background.
+
+\name{Theorem 6}For the family of Theorem 3,
+\[
+ \frac{s}{3(7s+5)\,\ee}\ \le\ \frac{G_A}{G_B}\ \le\ \frac1\ee .
+\]
+To see this, restrict the energy in $A$ to its intact band. Along almost every horizontal line in that band, $1=\int_0^w\partial_xu\,dx$, so Cauchy--Schwarz gives energy at least $1/w$ per line. Hence $G_A\ge r/w$. For $B$ take a trial potential constant between the $s$ empty columns and rising with slope $1/s$ in each. Its energy is $3r\ee/s$. Comparing both materials to homogeneous sheets gives $\ee h/w\le G\le h/w$, proving the upper bound.\proofend
+
+Thus the ratio can diverge at the same order as the material contrast. The elementary lower bound uses no approximation of corner currents. At $r=s=3$ and $\ee=10^{-6}$ it already gives $38,461.53$ as a lower bound. The next page improves this by evaluating two trial fields per mask.
+
+For scale, hold the applied voltage fixed. The ratio $G_A/G_B$ then equals the ratio of the two total currents. Uniformly scaling both conductivities changes the absolute current but leaves that ratio fixed. An experiment would have to check the phase contrast and the electrode boundary conditions separately.
+
+\minor{A numerical cross-check and a negative control}
+Divide each square into an $m$ by $m$ mesh of cell centers. A face between conductivities $a,b$ gets conductance $2ab/(a+b)$ by adding two half-cell resistances. An electrode contact gets $2a$. The discrete minimum energy equals the current at unit voltage. Across 350 solves the maximum node residual was below $1.9\times10^{-14}$ and the largest relative current-to-energy disagreement was below $3.4\times10^{-6}$. Tests on homogeneous sheets and exact series and parallel layers check the convention.
+
+For Figure 3 at $\ee=10^{-6}$ the estimated ratio moves from $52,139.9$ at $m=1$ to $52,711.4$ at $m=32$. For Figure 1 it falls from $66,154.5$ to $24,137.8$ by $m=64$. The latter geometry contains diagonal near-contacts. Its coarse value is a poor guide to the continuum answer.
+\newpage
+
+\topic{Certifying the continuum contrast}
+
+A linear solver can propose fields without being trusted for the answer. Let $u$ meet the left and right boundary values. Let $v$ equal zero on $y=0$ and one on $y=h$. Write $E_\sigma(u)=\int \sigma|\nabla u|^2$. For these functions,
+\[
+ \int_\Omega (u_x v_y-u_y v_x)=\oint_{\partial\Omega}u\,dv=1,\qquad
+ 1\le E_\sigma(u)\,E_{1/\sigma}(v).
+\]
+The right side of the boundary integral contributes one, the other sides zero. First prove this for smooth fields and extend by $H^1$ approximation with fixed traces. The inequality is weighted Cauchy--Schwarz. Holding $v$ fixed and taking the infimum over $u$ yields $1/E_{1/\sigma}(v)\le G(\sigma)$. Any admissible $u$ supplies an upper bound.
+
+\minor{From a proposed field to an integer certificate}
+Split every square subcell into two right triangles. For nodal potentials $a,b,c,d$ in cyclic order, the continuous piecewise-affine trial field contributes
+\[
+ \frac{\sigma}{2}\left[(a-b)^2+(b-c)^2+(c-d)^2+(d-a)^2\right].
+\]
+The mesh length cancels in dimension two. The two trial solutions use conductivity and its reciprocal. Round nodal values to multiples of $2^{-32}$, retaining the exact boundary data. All remaining arithmetic is rational. If $P_A,D_A$ are the primal and reciprocal trial energies for $A$ and likewise for $B$, then
+\[
+       1/(D_A P_B) \ \le\ G_A/G_B \ \le\ P_A D_B.
+\]
+
+\pic{enclosure}
+\descr{Figure 5.}{Two-sided bounds from explicit trial fields. The shrinking interval is useful, but the proof only needs admissibility of the fields. No convergence extrapolation is used.}
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Pair & Mesh $m$ & Material contrast $10^3$ & Material contrast $10^6$\\
+\midrule
+$12\times3$ &64& $[39.545,39.654]$ & $[38\,671.389,38\,743.146]$\\
+$26\times9$ &32& $[53.642,53.852]$ & $[52\,657.716,52\,771.199]$\\
+$75\times9$ &16& $[61.469,61.875]$ & $[60\,584.735,60\,888.061]$\\
+$6\times9$ &64& $[1.920,27.409]$ & $[1.948,26\,422.672]$\\
+\bottomrule
+\end{tabular*}
+\tabclose
+\aside{Each interval is rounded outwards. The archived fields fix all 32 potentials for these eight comparisons. The broad intervals for the last row are deliberately retained. The verifier recomputes every boundary and triangle sum directly from the stored integers.}
+\newpage

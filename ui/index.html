@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Diffraction twins · An interactive experiment</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#bench" class="brand" aria-label="Diffraction twins, return to experiment"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><g stroke="currentColor" stroke-width="1.5"><ellipse cx="16" cy="16" rx="15" ry="6" transform="rotate(-40 16 16)"/><ellipse cx="16" cy="16" rx="15" ry="6" transform="rotate(40 16 16)"/></g><circle fill="#ffc384" cx="16" cy="16" r="3"/></svg>Diffraction twins</a>
+<nav aria-label="Sections"><a href="#bench">Experiment</a><a href="#flow">Conductance</a><a href="#decode">Decoder</a><a href="#recover">Find edits</a><a href="#atlas">Atlas</a></nav>
+<button id="about" class="quiet" aria-label="Read the experiment notes">Field notes <b>↗</b></button>
+</div></header>
+<main class="wrap">
+<section id="bench">
+<div class="lead">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Phase retrieval</div>
+<h1>Same diffraction. Different circuits.</h1>
+<p>Follow a current from left to right. Change a cell and watch the detector.</p></div>
+<label class="picker"><span class="eyebrow">Specimen pair</span><select id="pair"></select></label></div>
+<div id="controls" class="toolbar">
+<div class="choices" data-key="contact"><button data-id="faces">Faces</button><button data-id="corners">Include corners</button></div>
+<div class="choices" data-key="axes" id="axisControls" hidden><button data-id="xyz">All axes</button><button data-id="xy">No z</button><button data-id="xz">No y</button></div>
+<label class="check"><input id="arms" type="checkbox"> Cross tiles</label>
+<label class="check"><input id="multi" type="checkbox"> Multiple edits</label>
+<span class="space"></span>
+<button id="both" class="primary">Flip one cell in each <span>↗</span></button>
+<button id="reset">Reset</button>
+</div>
+<div class="rig">
+<article class="unit a" id="uA"></article>
+<article class="unit b" id="uB"></article>
+<article class="unit spectrum">
+<div class="heading"><div class="unitName"><span class="led">◎</span> Diffraction</div><div id="match" class="result"></div></div>
+<div class="screen"><canvas id="field" width="432" height="432" aria-label="Computed reduced far-field intensity"></canvas><div id="crosshair"></div></div>
+<div class="under"><div class="choices" data-key="field"><button data-id="a">A</button><button data-id="b">B</button><button data-id="diff">|A − B|</button></div><small id="sample"></small></div>
+</article>
+</div>
+<div class="instrument">
+<div><b id="lagCount" aria-live="polite"></b><p id="explain"></p></div>
+<div class="optics"><label id="zControl" hidden><span id="zValue"></span><input type="range" aria-label="Reciprocal z slice" id="zSlice" min="-0.5" max="0.5" value="0" step="0.01"></label>
+<label>Optical mask<select id="optics"><option value="normal">Cells only</option><option value="pin">Add reference point</option><option value="invert">Use complement</option></select></label></div>
+</div>
+<div class="under-note" id="condition"></div>
+<article class="panel signal">
+<div class="dethead"><div><div class="eyebrow" id="probeTag">Single detector</div><h2 id="probeTitle">Can a defect give it away?</h2></div>
+<div class="readouts"><div><span>Power A</span><b id="powerA"></b></div><div><span>Power B</span><b id="powerB"></b></div></div></div>
+<p id="probeCopy"></p>
+<div id="dotstrip"></div>
+<div class="legend" id="dotlinks"></div>
+<div class="noise" id="noise" hidden>
+<label>Photon gain <input type="range" min="0" max="9" value="4" id="gain"><b id="gainRead"></b></label><span id="error"></span></div>
+<p class="fine" id="noiseNote"></p>
+<a href="#recover" class="deep">Can the full pattern locate every edit? &nbsp;↗</a>
+</article>
+</section>
+<section id="flow" hidden>
+<div class="lead">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; Finite contrast</div><h1>How much current gets through?</h1>
+<p>Replace every empty cell with a poor conductor. Both designs now pass some current.</p></div>
+<label class="picker"><span class="eyebrow">Pristine geometry</span><select id="material"><option value="repeater">26 × 9 · Three gaps</option><option value="long">75 × 9 · Ten gaps</option><option value="strip">12 × 3 · One gap</option><option value="plane">6 × 9 · Corner contacts</option></select></label></div>
+<div id="flowgrid"><article class="panel"><div class="eyebrow">Conductivity ratio</div>
+<div class="big" id="contrast"></div><input type="range" id="eps" aria-label="Conductivity contrast from one to one million" min="0" max="6" value="6"><div class="ends"><span>Same material</span><span>1,000,000×</span></div>
+<div class="specimens" id="materials"></div>
+<div class="inline"><label for="mesh">Subdivisions per cell edge</label><select id="mesh"></select></div>
+<p class="fine">The finite-volume model uses harmonic means between cell centers and half-cell resistances at the two electrodes. Upper and lower edges are insulated.</p>
+</article>
+<article class="panel chart"><div class="eyebrow">A / B &nbsp; · &nbsp; Estimated conductance ratio</div>
+<div class="big" id="ratio"></div><div id="plot"></div><div id="energy"></div></article></div>
+<article class="panel" id="proofBox"><div class="eyebrow">Continuum bounds &nbsp; / &nbsp; Independent of the point estimate</div><h2 id="bound"></h2><p id="flowText"></p><p class="fine">The optical model treats only occupied sites as scatterers. Conductivity and scattering contrast are separate parameters. The predictions assume a uniform sheet thickness, a fixed unit voltage and ideal edge contacts.</p></article>
+</section>
+<section id="decode" hidden>
+<div class="lead"><div><div class="eyebrow">03 &nbsp; / &nbsp; Information vs. precision</div>
+<h1>Two readings, one hidden image.</h1>
+<p>Place a known point just outside the mask. The difference between two exact readings contains every bit.</p></div>
+<label class="picker"><span class="eyebrow">Source</span><select id="codeMask"><option value="plane">6 × 9 · Circuit A</option><option value="other">6 × 9 · Circuit B</option><option value="tiny">4 × 3 · Small example</option><option value="slim">5 × 11 · Narrow pair</option></select></label></div>
+<div class="toolbar"><button class="primary" id="randomize">Randomize cells</button><button id="original">Restore</button><span class="space"></span><label for="precision">Fractional bits</label><input type="range" id="precision" min="0" max="54" value="54"><b id="bits"></b></div>
+<div class="decoder">
+<article class="panel a"><div class="unitName">Input</div><div class="smallmask" id="codeInput"></div><small>Click any cell to change its bit.</small></article>
+<article class="panel" id="digits"><div class="eyebrow">Fixed detector angle</div><h3>cos θ = 1/4</h3><p>Sample the phase at each cell as (1 + x + wy)θ. Use integer arithmetic for the measured powers.</p><div id="rawDigits"></div></article>
+<article class="panel b"><div class="unitName">Recovered</div><div class="smallmask" id="codeOutput"></div><small id="wrong"></small></article>
+</div>
+<article class="panel footnote"><h2 id="codeTitle"></h2><p>The reference adds a known self-term of one. Subtract this and the original power from the second reading. At this angle, multiplying by 2<sup>N</sup> gives an integer whose parity reveals the last cell. Subtract that cell’s contribution and divide by two. Repeat until all N bits are read.</p>
+<p>The slider rounds that difference to the selected number of fractional bits before decoding. A one-bit precision loss can change many cells. There are 2<sup>N</sup> masks in a signal range of at most 4N, so exact recovery is exponentially sensitive to noise in the worst case.</p></article>
+</section>
+<section id="recover" hidden>
+<div class="lead">
+<div><div class="eyebrow">04 &nbsp; / &nbsp; Full intensity</div><h1>Where did the circuit change?</h1>
+<p>Give a decoder just 187 power readings. It must identify the mask and find every edit.</p></div>
+<label class="picker"><span class="eyebrow">Test case</span><select id="scene"><option value="closest">Closest pair · two lost cells</option><option value="blind">Mystery · 1 to 3 edits</option><option value="clean">Clean · same pattern</option><option value="return">Four edits · same again</option></select></label>
+</div>
+<div class="hunt">
+<article class="panel"><div class="eyebrow" id="leftKey">Test sample</div><h2 id="givenTitle"></h2>
+<div class="transmit" id="given"></div><div class="specKey" id="givenCopy"></div>
+<div id="blinder" hidden><button id="again">New sample</button><button id="reveal" class="primary">Reveal</button></div>
+</article>
+<article class="panel">
+<div class="eyebrow">Detector &nbsp; / &nbsp; 11 × 17</div><h2>Received power</h2>
+<div class="transmit gridview" id="received"></div><div class="specKey">One period · logarithmic color</div>
+</article>
+<article class="panel" aria-live="polite">
+<div class="eyebrow" id="rightKey">Closest match</div><h2 id="guessTitle"></h2>
+<div class="transmit" id="guess"></div><div class="specKey" id="guessCopy"></div>
+</article></div>
+<article class="panel corrupt">
+<div id="mixControls">
+<div class="dethead"><div><div class="eyebrow">Worst direction of error</div><h2 id="errorTitle"></h2></div>
+<div class="readouts"><div><span>RMS added</span><b id="errNorm"></b></div><div><span>Halfway</span><b id="rivalHalf"></b></div></div></div>
+<input type="range" id="adversary" aria-label="Mix toward the closest different pattern" min="0" max="100" value="0" step="1">
+<div class="slideLegend"><button data-go="0">Source</button><button data-go="50">Tie at 50%</button><button data-go="100">Closest rival</button></div>
+</div>
+<h2 id="sameStory" hidden></h2>
+<p id="diagStory"></p>
+<p id="diagNote" class="fine"></p>
+</article>
+<div class="under-note">Rings mark changed cells. Cell numbers run from 0 to 53, left to right from the top row. The comparison assumes a known 6 × 9 box, equal gains and no optical background.</div>
+</section>
+<section id="atlas" hidden>
+<div class="lead"><div><div class="eyebrow">05 &nbsp; / &nbsp; Verified atlas</div>
+<h1>Find another pair.</h1>
+<p>Each entry represents one symmetry class. Select a pair to test it on the bench.</p></div>
+<label class="picker"><span class="eyebrow">Filter</span><select id="filter"><option value="all">All verified pairs</option><option value="plane">Planar</option><option value="allaxes">Every path needs x, y and z</option><option value="forced">All axes after one edit</option><option value="corner">Off even with corners</option><option value="cornerplus">Off with corners and one edit</option></select></label></div>
+<div class="toolbar"><p id="atlasCount"></p><span class="space"></span><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+<div id="catalogue"></div>
+<div class="fine">The search includes rectangular areas through 55 and three-dimensional volumes through 72 with both transverse extents at least two. All faces at the left and right match cell by cell. The atlas groups joint reflections and equivalent choices of transverse axis. A and B always mean the conducting and interrupted members of the pair, respectively.</div>
+</section>
+<footer>Finite, aperiodic masks <i></i> Scalar scattering <i></i> Published by Saarang Panth <a href="#bench">Back to experiment ↑</a></footer>
+</main>
+<dialog id="notes"><button id="close" aria-label="Close notes">×</button>
+<div class="eyebrow">Reading the instruments</div><h2>What is being tested?</h2>
+<h3>Electric paths</h3><p>Bright cells conduct. A path starts anywhere on the left and ends anywhere on the right. The default rule requires a shared side in 2D or a shared face in 3D. Enabling corners also allows edge and corner contacts. The white trace shows one shortest path.</p>
+<h3>Diffraction</h3><p>The heat map shows the squared magnitude of a complex wave sum on a logarithmic color scale, with the common single-cell form factor removed. Hover or tap for samples in cycles per cell. For 3D, the z slider changes the visible slice. The equality test counts integer displacements across the entire volume independently of the plot.</p>
+<h3>Changes</h3><p>One edit moves a single defect around each mask. Enable multiple edits to accumulate changes. Cross tiles replace every occupied site with a common plus shape. In that mode a click toggles a whole tile. The reference point sits one spacing outside the upper left corner. The complement flips every internal optical bit. Neither option changes the electrical graph.</p>
+<h3>Limits</h3><p>The two electrodes are excluded from the optical data. The calculation assumes coherent, single-scattering diffraction of identical cells against zero scattering background. Intensity omits phase. A coherent substrate, multiple scattering or recording phase can distinguish the masks.</p>
+<p>The conductance and decoding pages are separate experiments on their own inputs. Find edits compares the received powers with all 52,580 labeled possibilities through three changes. Its slider mixes the readings with a nearby rival to test the decision boundary. All calculations are local. No data leaves this page.</p>
+</dialog>
+<script type="application/json" id="dataset">/*DATA*/</script>
+<script>/*ENGINE*/</script>
+<script>/*APP*/</script>
+<script>/*RECOVERY*/</script>
+<script>/*FIND*/</script>
+<script>/*PAGES*/</script>
+</body></html>
