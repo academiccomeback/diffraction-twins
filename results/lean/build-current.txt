@@ -1,0 +1,122 @@
+ℹ [1044/1058] Built Diffraction.Concrete (1.9s)
+info: Diffraction/Concrete.lean:159:0: 'Diffraction.planar_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:160:0: 'Diffraction.slim_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:161:0: 'Diffraction.volume_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:162:0: 'Diffraction.spatial_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:163:0: 'Diffraction.needs_both_axes' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:164:0: 'Diffraction.forced_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:165:0: 'Diffraction.still_needs_both_axes' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:166:0: 'Diffraction.corner_witness' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:167:0: 'Diffraction.still_off_with_corners' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:168:0: 'Diffraction.strip_optics' depends on axioms: [propext]
+info: Diffraction/Concrete.lean:169:0: 'Diffraction.planar_two' depends on axioms: [propext]
+ℹ [1045/1058] Built Diffraction.Algebra (4.5s)
+info: Diffraction/Algebra.lean:58:0: 'Diffraction.flip_factor' depends on axioms: [propext]
+info: Diffraction/Algebra.lean:59:0: 'Diffraction.factor_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Algebra.lean:60:0: 'Diffraction.reference_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Algebra.lean:61:0: 'Diffraction.complement_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Algebra.lean:62:0: 'Diffraction.two_references' depends on axioms: [propext, Quot.sound]
+ℹ [1047/1058] Built Diffraction.Geometry (4.5s)
+info: Diffraction/Geometry.lean:36:0: 'Diffraction.Geometry.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Geometry.lean:37:0: 'Diffraction.Geometry.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Geometry.lean:38:0: 'Diffraction.Geometry.pullback' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Geometry.lean:39:0: 'Diffraction.Geometry.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1050/1143] Built Diffraction.Decoder (5.3s)
+info: Diffraction/Decoder.lean:84:0: 'Diffraction.Decoder.decode' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Decoder.lean:85:0: 'Diffraction.Decoder.injective_at_length' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Decoder.lean:86:0: 'Diffraction.Decoder.from_intensities' depends on axioms: [propext, Quot.sound]
+ℹ [1051/1143] Built Diffraction.Examples (5.4s)
+info: Diffraction/Examples.lean:27:0: 'Diffraction.Examples.minimum_A' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Examples.lean:41:0: 'Diffraction.Examples.minimum_B' depends on axioms: [propext, Quot.sound]
+info: Diffraction/Examples.lean:59:0: 'Diffraction.Examples.positive_A' depends on axioms: [propext]
+info: Diffraction/Examples.lean:77:0: 'Diffraction.Examples.positive_B' depends on axioms: [propext]
+ℹ [1290/1304] Built Diffraction.Counts (5.7s)
+info: Diffraction/Counts.lean:67:0: 'Diffraction.Counts.full_row_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Counts.lean:68:0: 'Diffraction.Counts.projected_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Counts.lean:69:0: 'Diffraction.Counts.column_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Counts.lean:70:0: 'Diffraction.Counts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1291/1304] Built Diffraction.Return (536ms)
+ℹ [1292/1305] Built Diffraction.Optics (4.8s)
+info: Diffraction/Optics.lean:76:0: 'Diffraction.Optics.wire_factor' depends on axioms: [propext]
+info: Diffraction/Optics.lean:77:0: 'Diffraction.Optics.gap_factor' depends on axioms: [propext]
+info: Diffraction/Optics.lean:78:0: 'Diffraction.Optics.stretched' depends on axioms: [propext]
+info: Diffraction/Optics.lean:79:0: 'Diffraction.Optics.unique_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1298/1306] Built Diffraction.Barrier (4.6s)
+info: Diffraction/Barrier.lean:144:0: 'Diffraction.Barrier.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:145:0: 'Diffraction.Barrier.wire_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:146:0: 'Diffraction.Barrier.gap_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:147:0: 'Diffraction.Barrier.wire_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:148:0: 'Diffraction.Barrier.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Barrier.lean:149:0: 'Diffraction.Barrier.area_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1299/1342] Built Diffraction.Packing (4.4s)
+ℹ [1326/1471] Built Diffraction.Fault (5.5s)
+info: Diffraction/Fault.lean:92:0: 'Diffraction.Fault.sixth_readings' depends on axioms: [propext]
+info: Diffraction/Fault.lean:93:0: 'Diffraction.Fault.quarter_readings' depends on axioms: [propext]
+info: Diffraction/Fault.lean:94:0: 'Diffraction.Fault.quarter_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Fault.lean:95:0: 'Diffraction.Fault.clean_equal' depends on axioms: [propext]
+info: Diffraction/Fault.lean:96:0: 'Diffraction.Fault.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Fault.lean:97:0: 'Diffraction.Fault.single_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3260/3321] Built Diffraction.General.Words (4.4s)
+✔ [3261/3321] Built Diffraction.HalfWord (4.8s)
+✔ [3264/3321] Built Diffraction.Family.Diagonal (4.2s)
+ℹ [3265/3321] Built Diffraction.Repeater (5.9s)
+info: Diffraction/Repeater.lean:128:0: 'Diffraction.Repeater.equal_power' depends on axioms: [propext]
+info: Diffraction/Repeater.lean:129:0: 'Diffraction.Repeater.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Repeater.lean:130:0: 'Diffraction.Repeater.resilient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Repeater.lean:131:0: 'Diffraction.Repeater.interrupted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Repeater.lean:132:0: 'Diffraction.Repeater.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Diffraction/Repeater.lean:133:0: 'Diffraction.Repeater.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3266/3321] Built Diffraction.Routing.Basic (5.1s)
+✔ [3268/3321] Built Diffraction.General.CountHalf (4.8s)
+✔ [3269/3321] Built Diffraction.General.HorizontalSpecialization (5.0s)
+✔ [3270/3321] Built Diffraction.General.Plane (4.6s)
+✔ [3271/3321] Built Diffraction.Coding (5.1s)
+✔ [3273/3321] Built Diffraction.Routing.Counts (10s)
+✔ [3274/3321] Built Diffraction.Routing.Bridge (4.5s)
+✔ [3275/3321] Built Diffraction.Family.Electrical (5.7s)
+✔ [3276/3321] Built Diffraction.Routing.Channels (4.4s)
+✔ [3277/3321] Built Diffraction.Routing.Optics (4.6s)
+✔ [3278/3321] Built Diffraction.General.HorizontalCertificate (4.8s)
+✔ [3279/3321] Built Diffraction.General.Size (4.9s)
+✔ [3280/3321] Built Diffraction.General.Count (4.6s)
+✔ [3281/3321] Built Diffraction.Routing.Offsets (4.0s)
+✔ [3282/3321] Built Diffraction.General.FourierBasic (7.1s)
+✔ [3283/3321] Built Diffraction.Routing.Wire (4.7s)
+✔ [3284/3321] Built Diffraction.General.Seed (5.5s)
+✔ [3285/3321] Built Diffraction.General.Horizontal (5.0s)
+✔ [3286/3321] Built Diffraction.General.Vertical (5.2s)
+✔ [3287/3321] Built Diffraction.Routing.Gap (4.8s)
+✔ [3288/3321] Built Diffraction.Recovery.Image (6.9s)
+✔ [3289/3321] Built Diffraction.General.Layout (4.8s)
+✔ [3290/3321] Built Diffraction.Recovery.Spectrum (7.1s)
+✔ [3291/3321] Built Diffraction.General.FourierGrid (7.3s)
+✔ [3292/3321] Built Diffraction.Routing.Theorem7 (4.6s)
+✔ [3293/3321] Built Diffraction.General.Strips (5.0s)
+✔ [3294/3321] Built Diffraction.Recovery.Parity (7.4s)
+✔ [3295/3321] Built Diffraction.Recovery.Reference (7.1s)
+✔ [3296/3321] Built Diffraction.Family.Masks (13s)
+✔ [3297/3321] Built Diffraction.General.Fourier (7.4s)
+✔ [3298/3321] Built Diffraction.General.Masks (4.7s)
+✔ [3299/3321] Built Diffraction.Recovery.Toggle (7.1s)
+✔ [3300/3321] Built Diffraction.Recovery.Continuum (6.9s)
+✔ [3301/3321] Built Diffraction.Routing.Figure6 (11s)
+✔ [3302/3321] Built Diffraction.Family.Histogram (6.0s)
+✔ [3303/3321] Built Diffraction.Family.Construction (6.9s)
+✔ [3304/3321] Built Diffraction.General.Edits (4.7s)
+✔ [3305/3321] Built Diffraction.Recovery.ContinuumTrial (6.2s)
+✔ [3306/3321] Built Diffraction.Recovery.Crossing (6.8s)
+✔ [3307/3321] Built Diffraction.Family.Projection (6.9s)
+✔ [3308/3321] Built Diffraction.Family.Area (7.2s)
+✔ [3309/3321] Built Diffraction.Family.Detector (7.2s)
+✔ [3310/3321] Built Diffraction.General.Mixed (4.7s)
+✔ [3311/3321] Built Diffraction.Recovery.ContinuumFamily (6.7s)
+✔ [3312/3321] Built Diffraction.Family.Parity (6.8s)
+✔ [3313/3321] Built Diffraction.General.Response (4.6s)
+✔ [3314/3321] Built Diffraction.General.Separation (4.6s)
+✔ [3315/3321] Built Diffraction.Family.ColumnCounts (7.0s)
+✔ [3316/3321] Built Diffraction.General.Theorem11 (6.6s)
+✔ [3317/3321] Built Diffraction.General.Sampling (7.2s)
+✔ [3318/3321] Built Diffraction.General.Optimality (7.3s)
+✔ [3319/3321] Built Diffraction.Family.Width (12s)
+✔ [3320/3321] Built Diffraction (6.5s)
+Build completed successfully (3321 jobs).

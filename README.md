@@ -7,7 +7,9 @@ Two circuits have the same clean diffraction pattern at every frequency. They ev
 
 ![Two six-by-nine masks with their shared intensity pattern. The amber circuit has two independent paths, while the teal circuit has no crossing.](output/overview.png)
 
-[Read the paper](output/pdf/diffraction-twins.pdf) · [Download the experiment](https://github.com/academiccomeback/diffraction-twins/releases/download/v1.0.0/experiment.html) · [Get the complete archive](https://github.com/academiccomeback/diffraction-twins/releases/download/v1.0.0/diffraction-twins.zip) · [Review the evidence](REVIEW.md)
+[Read the paper](output/pdf/diffraction-twins.pdf) · [Download the experiment](https://github.com/academiccomeback/diffraction-twins/releases/download/v1.0.0/experiment.html) · [Original v1.0.0 archive](https://github.com/academiccomeback/diffraction-twins/releases/download/v1.0.0/diffraction-twins.zip) · [Lean proofs](PROOFS.md) · [Review the evidence](REVIEW.md)
+
+**Formal proofs.** This branch extends the original release with Lean proofs of Theorems 2–9 and 11. [The proof guide](PROOFS.md) links each statement, gives replay instructions and distinguishes these theorems from the finite search claims. The PDF retains its original account of the first 85 dependency checks.
 
 Open the downloaded [experiment.html](output/experiment.html) in a browser. It works offline without a server or installation. The [review guide](REVIEW.md) maps each claim to its computational evidence, formal proof boundaries and outstanding questions.
 
@@ -78,7 +80,7 @@ python -B reproduce.py cache
 python -B reproduce.py lean
 ```
 
-The first command fetches the pinned dependencies and the relevant Mathlib build cache. The second builds Diffraction, prints the logical dependencies of all 85 named theorems and invokes leanchecker in normal and fresh modes. The checked logs are under results/lean. Page 18 specifies exactly which mathematical statements are formalized. The proof assistant does not certify the native enumerations or the continuum analysis.
+The first command fetches the pinned dependencies and relevant Mathlib build cache. The second builds the [full import tree](lean/Diffraction.lean), repeats the 85 original queries, audits the new modules and invokes leanchecker in normal and fresh modes. See the [current proof index](results/lean/index.txt) and [claim-by-claim guide](PROOFS.md). The proofs include the general continuum bound. Finite search coverage and numerical trial values have separate checks.
 
 ## Environment and provenance
 

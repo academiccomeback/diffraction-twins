@@ -4,6 +4,8 @@ This study concerns finite binary masks and two ideal measurements. In the optic
 
 The central scientific question is how far these assumptions let the measurements disagree, and how the disagreement changes after a known bound on the number of fabrication errors. The negative answer for clean data alone is part of a much older literature on homometry and pair statistics. The paper investigates matched contacts, robustness, minima, changed-label recovery and the cost of imposing them together.
 
+The [current Lean proof guide](PROOFS.md) gives the statement for each numbered theorem and describes the checks added since the original publication.
+
 ## Claims and evidence
 
 | Pages | Claim to try to falsify | Main evidence | Remaining dependence |
@@ -15,7 +17,7 @@ The central scientific question is how far these assumptions let the measurement
 | 11–12 | Spatial minima are 60, 64, 70 and 72 for the four indicated tests. A cross-shaped replacement separates diagonal near contacts. | Both engines agree on each of 1,158 spatial jobs. Concrete 3D checks, geometric proof and 25 numerical contact cases. | The all-axes and corner conditions differ. The three-dimensional minimum requires two nontrivial transverse extents. |
 | 13–14 | A centered reference limits clean ambiguity. A particular external point reference permits exact recovery with two powers at one frequency. | Laurent identities, parity recurrence, Lean Algebra and Decoder. | Exponential precision. Distinct exact values need not be resolvable by an instrument. |
 | 19–20 | The known 6 × 9 pair gives 52,579 different spectra among 52,580 labels through radius three. The minimum nonzero RMS distance is √8. Four edits can restore the ambiguity. | Carry-free integer products, a complete distance scan, a separate Euclidean-tree check and explicit witnesses. | The guarantee needs the full reduced-power grid and a restricted source class. |
-| 21–24 | For arbitrary k there exist designs with area proportional to k², electrical stability through k defects, and minimum separation greater than √2 k, apart from the two clean readings. | Horizontal matrix specialization, two counting arguments, autocorrelation expansion and integer energy. Lean HalfWord, Packing and Coding check portions of this reasoning. | Read the specialization and assembly directly. The existence proof has a large constant and does not provide a fast decoder. |
+| 21–24 | For arbitrary k there exist designs with area proportional to k², electrical stability through k defects, and minimum separation greater than √2 k, apart from the two clean readings. | Horizontal matrix specialization, two counting arguments, autocorrelation expansion and integer energy. [General.theorem11](lean/Diffraction/General/Theorem11.lean) proves the complete existence and decoding statement. | Read the specialization and assembly directly. The existence proof has a large constant and does not provide a fast decoder. |
 | 25 | Across the atlas the first positive optical return occurs at three, four or six changes. Preserving equal contacts and opposite states can require nine or ten. | Exact return checks, contact partitions to eight edits, unconstrained subbox enumeration, explicit witnesses. | Search coverage and rejection filters. A return measures edits per mask, taking the larger count. |
 
 ## Useful independent checks
@@ -26,7 +28,7 @@ The central scientific question is how far these assumptions let the measurement
 * Read results/atlas.json as a one-based list in the paper and a zero-based array in code. Each entry includes the shape, two bit strings, minimum cut and repair, counts, orbit size and further path restrictions. A reflected pair is equivalent only when the transformation is simultaneous and preserves the chosen electrode axis.
 * Check results/summary.json against the job counts. Empty jobs matter. For any modular filter, a false collision must add work. It cannot justify accepting a witness without comparing the complete integer data.
 * Check the independent voltage and reciprocal-voltage boundary values in results/trial_fields.zip. A single admissible potential gives only one side of an energy inequality. The dual field supplies the other. The bound for the smallest 6 × 9 pair is deliberately much wider.
-* To audit the proof assistant, inspect [the statements](lean/Audit.lean) and [the dependencies](results/lean/axioms.txt) and rerun the fresh kernel. Counting declarations says nothing about which hypotheses were assumed. In particular, none of the search minima has been imported as an axiom.
+* To audit the proof assistant, inspect the [statements](PROOFS.md) and [current logical dependencies](results/lean/index.txt) and rerun the fresh kernel. Counting declarations says nothing about which hypotheses were assumed. In particular, none of the search minima has been imported as an axiom.
 
 ## Open research directions
 

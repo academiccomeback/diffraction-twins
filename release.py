@@ -10,10 +10,10 @@ STEM = "diffraction-twins"
 ARCHIVE = ROOT / "output" / (STEM + ".zip")
 MANIFEST = "SHA256SUMS.txt"
 PATTERNS = (
-    ".gitignore",".gitattributes","CITATION.cff","README.md","REVIEW.md","reproduce.py","release.py",
+    ".gitignore",".gitattributes","CITATION.cff","README.md","REVIEW.md","PROOFS.md","reproduce.py","release.py",
     "src/*.hpp","src/*.cpp","src/*.py","tests/*.py","tests/*.cjs",
     "lean/*.lean","lean/lake-manifest.json","lean/lakefile.toml","lean/lean-toolchain",
-    "lean/Diffraction/*.lean","paper/*.py","paper/*.tex","ui/*.html","ui/*.css",
+    "lean/Diffraction/**/*.lean","paper/*.py","paper/*.tex","ui/*.html","ui/*.css",
     "ui/*.js","ui/package.json","results/*.json","results/*.csv","results/*.txt",
     "results/lean/*.txt","results/trial_fields.zip","output/experiment.html",
     "output/pdf/diffraction-twins.pdf","output/overview.png",

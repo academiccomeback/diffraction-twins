@@ -75,6 +75,8 @@ def numerical():
 
 
 if __name__=="__main__":
+    from lean_index import check
     proof_record()
+    check()
     searches()
     numerical()

@@ -103,6 +103,7 @@ def main():
         search(opt)
     elif opt.action in ("lean", "cache"):
         env = dict(os.environ, MATHLIB_NO_CACHE_ON_UPDATE="1")
+        env.setdefault("LEAN_NUM_THREADS", str(opt.jobs))
         if os.name == "nt":
             n = int(env.get("GIT_CONFIG_COUNT", "0"))
             env.update({"GIT_CONFIG_COUNT": str(n+1), f"GIT_CONFIG_KEY_{n}": "core.longpaths",
@@ -110,13 +111,14 @@ def main():
         def lake(*args):
             execute(["lake", *args], cwd=ROOT/"lean", env=env)
         if opt.action == "cache":
-            modules = sorted({s.split()[1] for path in (ROOT/"lean"/"Diffraction").glob("*.lean")
+            modules = sorted({s.split()[1] for path in (ROOT/"lean"/"Diffraction").rglob("*.lean")
                               for s in path.read_text("utf-8").splitlines()
                               if s.startswith("import Mathlib.")})
             lake("exe", "cache", "get", *modules)
         else:
             lake("build", "Diffraction")
             lake("env", "lean", "Audit.lean")
+            script("tests/lean_index.py", "--live")
             lake("env", "leanchecker", "-v", "Diffraction")
             lake("env", "leanchecker", "-v", "--fresh", "Diffraction")
     elif opt.action == "analysis":

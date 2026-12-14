@@ -12,3 +12,12 @@ import Diffraction.HalfWord
 import Diffraction.Packing
 import Diffraction.Coding
 import Diffraction.Return
+import Diffraction.Family.Detector
+import Diffraction.General.Optimality
+import Diffraction.General.Sampling
+import Diffraction.Recovery.Crossing
+import Diffraction.Recovery.Parity
+import Diffraction.Routing.Theorem7
+import Diffraction.Family.Width
+import Diffraction.Recovery.ContinuumFamily
+import Diffraction.Routing.Figure6
