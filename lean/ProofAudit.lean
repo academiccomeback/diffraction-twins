@@ -25,6 +25,7 @@ run_cmd do
         unless allowed.contains a do throwError "{c.name} depends on {a}"
       if c.name.getRoot == `Diffraction && !c.name.isInternalDetail && !c.name.toString.endsWith ".eq_def" then
         let deps := (ax.map (·.toString)).qsort (· < ·)
-        rows := rows.push (m.module.toString ++ "\t" ++ c.name.toString ++ "\t" ++ String.intercalate "," deps.toList)
+        rows := rows.push (m.module.toString ++ "\t" ++ c.name.toString ++ "\t" ++
+          (if deps.isEmpty then "-" else String.intercalate "," deps.toList))
   for m in modules.qsort (· < ·) do IO.println ("module\t" ++ m)
   for r in rows.qsort (· < ·) do IO.println ("theorem\t" ++ r)

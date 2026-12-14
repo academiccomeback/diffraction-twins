@@ -191,4 +191,3 @@ def gap (x : ι) (step : Point ι → Point ι → Prop) (w : Point ι) (A : Mas
   gapIn x step w (free ι) A
 
 end Diffraction.Routing
-

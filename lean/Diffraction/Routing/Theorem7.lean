@@ -56,4 +56,3 @@ theorem theorem7 (dim : Fintype.card ι ≤ 3) (hm : 0 < m) (hw : ∀ i, 0 < w i
     fun _ valid => gap_lift_slice dim hm valid hb⟩
 
 end Diffraction.Routing
-

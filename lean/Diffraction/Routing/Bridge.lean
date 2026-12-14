@@ -200,4 +200,3 @@ theorem ConnectedWith.lower {step : Point ι → Point ι → Prop}
   Nat.sInf_le (s := {t | ConnectedWith x step w L A t}) h
 
 end Diffraction.Routing
-

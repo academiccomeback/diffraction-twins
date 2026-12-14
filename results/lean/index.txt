@@ -5,6 +5,12 @@ module	Diffraction.Coding
 module	Diffraction.Concrete
 module	Diffraction.Counts
 module	Diffraction.Decoder
+module	Diffraction.Enumeration.Factors
+module	Diffraction.Enumeration.Finite
+module	Diffraction.Enumeration.Masks
+module	Diffraction.Enumeration.Parity
+module	Diffraction.Enumeration.Reverse
+module	Diffraction.Enumeration.Slices
 module	Diffraction.Examples
 module	Diffraction.Family.Area
 module	Diffraction.Family.ColumnCounts
@@ -12,10 +18,13 @@ module	Diffraction.Family.Construction
 module	Diffraction.Family.Detector
 module	Diffraction.Family.Diagonal
 module	Diffraction.Family.Electrical
+module	Diffraction.Family.Factors
 module	Diffraction.Family.Histogram
 module	Diffraction.Family.Masks
 module	Diffraction.Family.Parity
 module	Diffraction.Family.Projection
+module	Diffraction.Family.Reciprocal
+module	Diffraction.Family.Rows
 module	Diffraction.Family.Width
 module	Diffraction.Fault
 module	Diffraction.General.Count
@@ -24,6 +33,7 @@ module	Diffraction.General.Edits
 module	Diffraction.General.Fourier
 module	Diffraction.General.FourierBasic
 module	Diffraction.General.FourierGrid
+module	Diffraction.General.FourierIntegral
 module	Diffraction.General.Horizontal
 module	Diffraction.General.HorizontalCertificate
 module	Diffraction.General.HorizontalSpecialization
@@ -45,25 +55,54 @@ module	Diffraction.Geometry
 module	Diffraction.HalfWord
 module	Diffraction.Optics
 module	Diffraction.Packing
+module	Diffraction.Recovery.Angle
 module	Diffraction.Recovery.Continuum
 module	Diffraction.Recovery.ContinuumFamily
 module	Diffraction.Recovery.ContinuumTrial
 module	Diffraction.Recovery.Crossing
+module	Diffraction.Recovery.Detector
+module	Diffraction.Recovery.EditLags
 module	Diffraction.Recovery.Image
 module	Diffraction.Recovery.Parity
+module	Diffraction.Recovery.Readings
 module	Diffraction.Recovery.Reference
+module	Diffraction.Recovery.Residue
+module	Diffraction.Recovery.Spacing
 module	Diffraction.Recovery.Spectrum
 module	Diffraction.Recovery.Toggle
 module	Diffraction.Repeater
 module	Diffraction.Return
+module	Diffraction.Returns.Batch0
+module	Diffraction.Returns.Batch1
+module	Diffraction.Returns.Batch2
+module	Diffraction.Returns.Batch3
+module	Diffraction.Returns.Batch4
+module	Diffraction.Returns.Batch5
+module	Diffraction.Returns.Batch6
+module	Diffraction.Returns.Batch7
+module	Diffraction.Returns.Bits
+module	Diffraction.Returns.Blocks
+module	Diffraction.Returns.CertifiedCount
+module	Diffraction.Returns.Classification
+module	Diffraction.Returns.Count
+module	Diffraction.Returns.Crossings
+module	Diffraction.Returns.Encode
+module	Diffraction.Returns.Histogram
+module	Diffraction.Returns.Labels
+module	Diffraction.Returns.Projection
+module	Diffraction.Returns.Result10
+module	Diffraction.Returns.Sites
+module	Diffraction.Returns.Twins
 module	Diffraction.Routing.Basic
 module	Diffraction.Routing.Bridge
 module	Diffraction.Routing.Channels
 module	Diffraction.Routing.Counts
+module	Diffraction.Routing.Cube
 module	Diffraction.Routing.Figure6
 module	Diffraction.Routing.Gap
 module	Diffraction.Routing.Offsets
 module	Diffraction.Routing.Optics
+module	Diffraction.Routing.Sharp
 module	Diffraction.Routing.Theorem7
 module	Diffraction.Routing.Wire
 theorem	Diffraction.Algebra	Diffraction.complement_rigidity	Classical.choice,Quot.sound,propext
@@ -71,7 +110,7 @@ theorem	Diffraction.Algebra	Diffraction.factor_pair	Classical.choice,Quot.sound,
 theorem	Diffraction.Algebra	Diffraction.flip_factor	propext
 theorem	Diffraction.Algebra	Diffraction.reference_rigidity	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Algebra	Diffraction.two_references	Quot.sound,propext
-theorem	Diffraction.Barrier	Diffraction.Barrier.Reach.brecOn	
+theorem	Diffraction.Barrier	Diffraction.Barrier.Reach.brecOn	-
 theorem	Diffraction.Barrier	Diffraction.Barrier.area_lower	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Barrier	Diffraction.Barrier.barrier	Quot.sound,propext
 theorem	Diffraction.Barrier	Diffraction.Barrier.bridge	Classical.choice,Quot.sound,propext
@@ -87,9 +126,9 @@ theorem	Diffraction.Coding	Diffraction.Coding.integer_energy	Classical.choice,Qu
 theorem	Diffraction.Coding	Diffraction.Coding.many_columns	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Coding	Diffraction.Coding.squared_margin	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Coding	Diffraction.Coding.survivor	Classical.choice,Quot.sound,propext
-theorem	Diffraction.Concrete	Diffraction.Box.mk.inj	
+theorem	Diffraction.Concrete	Diffraction.Box.mk.inj	-
 theorem	Diffraction.Concrete	Diffraction.Box.mk.injEq	propext
-theorem	Diffraction.Concrete	Diffraction.Box.mk.sizeOf_spec	
+theorem	Diffraction.Concrete	Diffraction.Box.mk.sizeOf_spec	-
 theorem	Diffraction.Concrete	Diffraction.corner_witness	propext
 theorem	Diffraction.Concrete	Diffraction.forced_witness	propext
 theorem	Diffraction.Concrete	Diffraction.needs_both_axes	propext
@@ -112,6 +151,109 @@ theorem	Diffraction.Decoder	Diffraction.Decoder.harmonics	Quot.sound,propext
 theorem	Diffraction.Decoder	Diffraction.Decoder.injective_at_length	Quot.sound,propext
 theorem	Diffraction.Decoder	Diffraction.Decoder.odd_q	Quot.sound,propext
 theorem	Diffraction.Decoder	Diffraction.Decoder.scale_code	Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Factors.extremes	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Factors.first	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Factors.fitU	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Factors.fitV	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Factors.flipped	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Factors.left_face	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Factors.second	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Factors.split	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.TightPair.upper	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Touch.lower	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Touch.reflect	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.Touch.upper	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.factor_padded	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Factors	Diffraction.Enumeration.primitive_factor	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Finite	Diffraction.Enumeration.card_indices	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Finite	Diffraction.Enumeration.covered	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Finite	Diffraction.Enumeration.decode_code	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Finite	Diffraction.Enumeration.form_support	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Finite	Diffraction.Enumeration.mem_indices	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Finite	Diffraction.Enumeration.mem_pairs	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Finite	Diffraction.Enumeration.pair_bound	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Finite	Diffraction.Enumeration.recover	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.autocorrelation	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.cap_apply	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.code_eq	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.code_inverted	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.code_ones	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.code_support	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.coeff_code	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.fits_code	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.hom_iff_lags	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.index_apply	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.index_bound	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.index_site	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.inverted_cross	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.inverted_inside	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.map_code	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.mask_factorization	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.match_difference	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.mirror_face	Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.mirror_twice	Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.population	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.shared_spans	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.site_index	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.tight_codes	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Masks	Diffraction.Enumeration.touch_code	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Factors.change_ring	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.contacts	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.dead	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.different	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.insideA	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.insideB	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.joint	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.left	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.live	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.not_inverted	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.restrict	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Problem.same	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.differentU	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.differentV	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.edgesV	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.endsV	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.face	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.fitU	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.fitV	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.last	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.tightU	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.Restrictions.width	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.bit_one	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.factor_lengths	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Parity	Diffraction.Enumeration.signed_and_parity	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.Fits.bound	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.Fits.map	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.Fits.mul	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.Fits.zero	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.coeff_rev	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.constant_of_degree	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.degree_product	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.fits_iff	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.fits_rev	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.map_rev	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.ones_rev	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.ones_term	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.rev_mul	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.rev_ne_zero	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.rev_rev	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.rev_term	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.sub_bound	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Reverse	Diffraction.Enumeration.twice_sub	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.Factors.contacts	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.Factors.wide	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.coeff_select	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.equal_of_narrow	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.first_code	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.first_mul	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.first_nonzero	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.first_reverse	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.fits_select	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.select.congr_simp	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.select_mul	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.select_term	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.slice_code	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Enumeration.Slices	Diffraction.Enumeration.slice_mul	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Examples	Diffraction.Examples.minimum_A	Quot.sound,propext
 theorem	Diffraction.Examples	Diffraction.Examples.minimum_B	Quot.sound,propext
 theorem	Diffraction.Examples	Diffraction.Examples.positive_A	propext
@@ -150,13 +292,17 @@ theorem	Diffraction.Family.Detector	Diffraction.Family.quarter_decodes	Classical
 theorem	Diffraction.Family.Detector	Diffraction.Family.theorem4	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Detector	Diffraction.Family.toggle_at	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Detector	Diffraction.Family.toggle_binary	Classical.choice,Quot.sound,propext
-theorem	Diffraction.Family.Diagonal	Diffraction.Family.DiagReach.brecOn	
+theorem	Diffraction.Family.Diagonal	Diffraction.Family.DiagReach.brecOn	-
 theorem	Diffraction.Family.Diagonal	Diffraction.Family.diag_barrier	Quot.sound,propext
 theorem	Diffraction.Family.Diagonal	Diffraction.Family.diag_of_crosses	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Diagonal	Diffraction.Family.diag_of_reach	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Diagonal	Diffraction.Family.no_diag_of_empty_col	Quot.sound,propext
 theorem	Diffraction.Family.Electrical	Diffraction.Family.distances	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Electrical	Diffraction.Family.interrupted	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Factors	Diffraction.Family.Three.lin_mul	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Factors	Diffraction.Family.Three.pos_outer	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Factors	Diffraction.Family.Three.reflect_one_eval	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Factors	Diffraction.Family.Three.split_linear	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Histogram	Diffraction.Family.cell_flag	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Histogram	Diffraction.Family.col_bound	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Histogram	Diffraction.Family.columnSites_mem	Classical.choice,Quot.sound,propext
@@ -204,6 +350,16 @@ theorem	Diffraction.Family.Projection	Diffraction.Family.Three.pop_full	Classica
 theorem	Diffraction.Family.Projection	Diffraction.Family.Three.pop_missing	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Projection	Diffraction.Family.Three.pop_nonneg	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Projection	Diffraction.Family.Three.projected	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Reciprocal	Diffraction.Family.Three.factored	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Reciprocal	Diffraction.Family.Three.row_factors	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Rows	Diffraction.Family.Three.ordinary_corr	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Rows	Diffraction.Family.Three.rowPoly_coeff	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Rows	Diffraction.Family.Three.rowPoly_degree	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Rows	Diffraction.Family.Three.rowPoly_pop	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Rows	Diffraction.Family.Three.tri_coeff	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Rows	Diffraction.Family.Three.tri_one	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Rows	Diffraction.Family.Three.tri_two	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Family.Rows	Diffraction.Family.Three.tri_zero	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Width	Diffraction.Family.empty_B	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Width	Diffraction.Family.theorem5	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Family.Width	Diffraction.Family.width_attained	Classical.choice,Quot.sound,propext
@@ -276,6 +432,11 @@ theorem	Diffraction.General.FourierGrid	Diffraction.General.intensity_eq_iff	Cla
 theorem	Diffraction.General.FourierGrid	Diffraction.General.sum_fourierEval	Classical.choice,Quot.sound,propext
 theorem	Diffraction.General.FourierGrid	Diffraction.General.sum_gridIntensity	Classical.choice,Quot.sound,propext
 theorem	Diffraction.General.FourierGrid	Diffraction.General.sum_phase	Classical.choice,Quot.sound,propext
+theorem	Diffraction.General.FourierIntegral	Diffraction.General.grid_eq_integral	Classical.choice,Quot.sound,propext
+theorem	Diffraction.General.FourierIntegral	Diffraction.General.integral_fourierEval	Classical.choice,Quot.sound,propext
+theorem	Diffraction.General.FourierIntegral	Diffraction.General.integral_intensity	Classical.choice,Quot.sound,propext
+theorem	Diffraction.General.FourierIntegral	Diffraction.General.integral_parseval	Classical.choice,Quot.sound,propext
+theorem	Diffraction.General.FourierIntegral	Diffraction.General.integral_phase	Classical.choice,Quot.sound,propext
 theorem	Diffraction.General.Horizontal	Diffraction.General.Horizontal.bad_bound	Classical.choice,Quot.sound,propext
 theorem	Diffraction.General.Horizontal	Diffraction.General.horizontal_exists	Classical.choice,Quot.sound,propext
 theorem	Diffraction.General.Horizontal	Diffraction.General.horizontal_failure	Classical.choice,Quot.sound,propext
@@ -433,6 +594,12 @@ theorem	Diffraction.Packing	Diffraction.Packing.horizontal_budget	Classical.choi
 theorem	Diffraction.Packing	Diffraction.Packing.union_bound	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Packing	Diffraction.Packing.unpack	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Packing	Diffraction.Packing.vertical_budget	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Angle	Diffraction.Recovery.angle_cos	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Angle	Diffraction.Recovery.frequency_phase	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Angle	Diffraction.Recovery.one_angle_plane	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Angle	Diffraction.Recovery.one_angle_volume	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Angle	Diffraction.Recovery.stride2_inj	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Angle	Diffraction.Recovery.stride3_inj	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Continuum	Diffraction.Continuum.Admissible.cell_lower	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Continuum	Diffraction.Continuum.Admissible.horizontal	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Continuum	Diffraction.Continuum.Admissible.row_integral	Classical.choice,Quot.sound,propext
@@ -467,6 +634,7 @@ theorem	Diffraction.Recovery.ContinuumTrial	Diffraction.Continuum.conductance_up
 theorem	Diffraction.Recovery.ContinuumTrial	Diffraction.Continuum.energy_nonneg	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.ContinuumTrial	Diffraction.Continuum.le_conductance	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.ContinuumTrial	Diffraction.Continuum.sheet_bounds	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.ContinuumTrial	Diffraction.Continuum.square_continuous	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.ContinuumTrial	Diffraction.Continuum.trial_admissible	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.ContinuumTrial	Diffraction.Continuum.uniform_slope	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Crossing	Diffraction.Recovery.complements_separate	Classical.choice,Quot.sound,propext
@@ -481,11 +649,39 @@ theorem	Diffraction.Recovery.Crossing	Diffraction.Recovery.sites_correlation	Cla
 theorem	Diffraction.Recovery.Crossing	Diffraction.Recovery.sites_power_iff	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Crossing	Diffraction.Recovery.sites_sdiff	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Crossing	Diffraction.Recovery.sites_support	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Detector	Diffraction.Recovery.detector_separates	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Detector	Diffraction.Recovery.detector_zero	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.EditLags	Diffraction.Recovery.Binary.coeff_int	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.EditLags	Diffraction.Recovery.Binary.editSign_int	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.EditLags	Diffraction.Recovery.Binary.toggle_change	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.EditLags	Diffraction.Recovery.difference_bound	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.EditLags	Diffraction.Recovery.difference_inside	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.EditLags	Diffraction.Recovery.invert_correlation	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.EditLags	Diffraction.Recovery.invert_invert	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.EditLags	Diffraction.Recovery.lag_inside	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.EditLags	Diffraction.Recovery.toggle_inside	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Image	Diffraction.Recovery.pixelBits_length	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Image	Diffraction.Recovery.raster_bits	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Parity	Diffraction.Recovery.contrast_bound	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Parity	Diffraction.Recovery.parity_angle	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Parity	Diffraction.Recovery.raster_contrast	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Parity	Diffraction.Recovery.raster_readings	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Parity	Diffraction.Recovery.root_cos	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Parity	Diffraction.Recovery.root_norm	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Parity	Diffraction.Recovery.scaled_contrast	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Parity	Diffraction.Recovery.theorem9	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.adjacent_eq	-
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.eval_add	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.eval_advance	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.eval_step	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.eval_wave	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.readings	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.rounding_failure	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.scaled_power	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.trace_eq	propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.Exact.twice_square	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.figure_readings	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Readings	Diffraction.Recovery.maskBits_length	propext
 theorem	Diffraction.Recovery.Reference	Diffraction.Recovery.complement	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Reference	Diffraction.Recovery.external_point	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Reference	Diffraction.Recovery.point_reference	Classical.choice,Quot.sound,propext
@@ -497,6 +693,15 @@ theorem	Diffraction.Recovery.Reference	Diffraction.Recovery.reflect_product	Clas
 theorem	Diffraction.Recovery.Reference	Diffraction.Recovery.reflect_sub	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Reference	Diffraction.Recovery.theorem8	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Reference	Diffraction.Recovery.two_references	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Residue	Diffraction.Recovery.harmonic_congr	Quot.sound,propext
+theorem	Diffraction.Recovery.Residue	Diffraction.Recovery.harmonic_eval	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Residue	Diffraction.Recovery.leading_residue	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Spacing	Diffraction.Recovery.raster_binary	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Spacing	Diffraction.Recovery.raster_box	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Spacing	Diffraction.Recovery.raster_injective	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Spacing	Diffraction.Recovery.spacing_lower	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Spacing	Diffraction.Recovery.spacing_sharp_18	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Recovery.Spacing	Diffraction.Recovery.spacing_upper	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Spectrum	Diffraction.Recovery.evaluate_correlation	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Spectrum	Diffraction.Recovery.evaluate_invert	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Recovery.Spectrum	Diffraction.Recovery.evaluate_single	Classical.choice,Quot.sound,propext
@@ -527,6 +732,109 @@ theorem	Diffraction.Repeater	Diffraction.Repeater.resilient	Classical.choice,Quo
 theorem	Diffraction.Repeater	Diffraction.Repeater.wire_factor	propext
 theorem	Diffraction.Return	Diffraction.Return.attained	propext
 theorem	Diffraction.Return	Diffraction.Return.four_changes	propext
+theorem	Diffraction.Returns.Batch0	Diffraction.Returns.batch0	propext
+theorem	Diffraction.Returns.Batch1	Diffraction.Returns.batch1	propext
+theorem	Diffraction.Returns.Batch2	Diffraction.Returns.batch2	propext
+theorem	Diffraction.Returns.Batch3	Diffraction.Returns.batch3	propext
+theorem	Diffraction.Returns.Batch4	Diffraction.Returns.batch4	propext
+theorem	Diffraction.Returns.Batch5	Diffraction.Returns.batch5	propext
+theorem	Diffraction.Returns.Batch6	Diffraction.Returns.batch6	propext
+theorem	Diffraction.Returns.Batch7	Diffraction.Returns.batch7	propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.Legal.change_ok	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.bit_ink	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.change_mem	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.changed_bits	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.high_inj	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.hit_unique	Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.lag_bound	Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.lag_inj	Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.low_inj	Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.separate	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.sum_bits_lt	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Bits	Diffraction.Returns.test_bit_sum	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Blocks	Diffraction.Returns.Catalog.brecOn	propext
+theorem	Diffraction.Returns.CertifiedCount	Diffraction.Returns.certifiedCount	propext
+theorem	Diffraction.Returns.Classification	Diffraction.Returns.classification	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Classification	Diffraction.Returns.first_mem	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Classification	Diffraction.Returns.identify_three	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Classification	Diffraction.Returns.image_subset	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Classification	Diffraction.Returns.images_four	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Classification	Diffraction.Returns.le_four	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Classification	Diffraction.Returns.restore_three	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Classification	Diffraction.Returns.restored	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Classification	Diffraction.Returns.unique_inj	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Count	Diffraction.Returns.catalog_sound	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Count	Diffraction.Returns.leaf_sound	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Crossings	Diffraction.Returns.contacts_iff	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Crossings	Diffraction.Returns.functional	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Crossings	Diffraction.Returns.line_path	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Crossings	Diffraction.Returns.no_path	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Crossings	Diffraction.Returns.tested_contacts	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.change_small	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.compiled_ink	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.edits_legal	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.edits_small	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.initial_legal	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.initial_value	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.ink_sum	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.slot_ink	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.slot_legal	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Encode	Diffraction.Returns.slot_small	Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.at_bin	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.bin_lt	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.corr_bins	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.corr_of_full	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.full_iff	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.full_num	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.group_lags	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.num_inj	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.num_lt	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Histogram	Diffraction.Returns.small_hist	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Labels	Diffraction.Returns.certified_card	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Labels	Diffraction.Returns.label_iff	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Labels	Diffraction.Returns.labels_card	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Labels	Diffraction.Returns.legal_image	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Labels	Diffraction.Returns.reading_eq	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Labels	Diffraction.Returns.size_four	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Labels	Diffraction.Returns.size_three	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Projection	Diffraction.Returns.eval_backward	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Projection	Diffraction.Returns.eval_corr	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Projection	Diffraction.Returns.eval_dot	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Projection	Diffraction.Returns.eval_forward	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Projection	Diffraction.Returns.fingerprint_ink	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Projection	Diffraction.Returns.forward_small	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Projection	Diffraction.Returns.ink_parts	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Projection	Diffraction.Returns.key_of_corr	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Projection	Diffraction.Returns.key_of_intensity	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Result10	Diffraction.Returns.identify_coordinates	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Result10	Diffraction.Returns.keeps_iff	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Result10	Diffraction.Returns.result10	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Result10	Diffraction.Returns.returned	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Result10	Diffraction.Returns.sizes	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Result10	Diffraction.Returns.twins_card	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Result10	Diffraction.Returns.working_card	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.cell_iff	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.cells_inside	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.cells_size	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.covered_label	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.occupied_sheet	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.paint_legal	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.sheet_at	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.sheet_bits	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.sheet_support	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.toggles	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Sites	Diffraction.Returns.xy_inj	Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.four_inj	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.four_legal	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.four_size	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.removed_card	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.removed_subset	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.second_inj	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.twin_key	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.twin_light	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.twin_products	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.twin_valid	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Returns.Twins	Diffraction.Returns.unique_card	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Basic	Diffraction.Routing.Reach.brecOn	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Basic	Diffraction.Routing.Reach.mem	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Basic	Diffraction.Routing.Reach.mono	Classical.choice,Quot.sound,propext
@@ -563,9 +871,9 @@ theorem	Diffraction.Routing.Bridge	Diffraction.Routing.move_x	Classical.choice,Q
 theorem	Diffraction.Routing.Bridge	Diffraction.Routing.predecessor	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Bridge	Diffraction.Routing.taxi_line	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Bridge	Diffraction.Routing.taxi_self	Classical.choice,Quot.sound,propext
-theorem	Diffraction.Routing.Channels	Diffraction.Routing.Link.brecOn	
+theorem	Diffraction.Routing.Channels	Diffraction.Routing.Link.brecOn	-
 theorem	Diffraction.Routing.Channels	Diffraction.Routing.Link.line	Classical.choice,Quot.sound,propext
-theorem	Diffraction.Routing.Channels	Diffraction.Routing.Link.trans	
+theorem	Diffraction.Routing.Channels	Diffraction.Routing.Link.trans	-
 theorem	Diffraction.Routing.Channels	Diffraction.Routing.arm_range	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Channels	Diffraction.Routing.arm_tile	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Channels	Diffraction.Routing.card_patch	Classical.choice,Quot.sound,propext
@@ -582,10 +890,18 @@ theorem	Diffraction.Routing.Counts	Diffraction.Routing.Figure6.broken_count	prop
 theorem	Diffraction.Routing.Counts	Diffraction.Routing.Figure6.detector_margin	Quot.sound,propext
 theorem	Diffraction.Routing.Counts	Diffraction.Routing.Figure6.level_A	Quot.sound,propext
 theorem	Diffraction.Routing.Counts	Diffraction.Routing.Figure6.level_B	Quot.sound,propext
-theorem	Diffraction.Routing.Counts	Diffraction.Routing.Figure6.pair_count	
+theorem	Diffraction.Routing.Counts	Diffraction.Routing.Figure6.pair_count	-
 theorem	Diffraction.Routing.Counts	Diffraction.Routing.Figure6.pairsBefore_eq	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Counts	Diffraction.Routing.Figure6.pairs_eq	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Counts	Diffraction.Routing.Figure6.two_witnesses	propext
+theorem	Diffraction.Routing.Cube	Diffraction.Routing.Budget.congr_simp	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Cube	Diffraction.Routing.Budget.increase	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Cube	Diffraction.Routing.Covered.finish	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Cube	Diffraction.Routing.Covered.next	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Cube	Diffraction.Routing.Covered.start	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Cube	Diffraction.Routing.Cube.close	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Cube	Diffraction.Routing.cube_box	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Cube	Diffraction.Routing.cube_lift	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Figure6	Diffraction.Routing.Figure6.axes	propext
 theorem	Diffraction.Routing.Figure6	Diffraction.Routing.Figure6.base_distances	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Figure6	Diffraction.Routing.Figure6.bridge_path	Classical.choice,Quot.sound,propext
@@ -616,6 +932,10 @@ theorem	Diffraction.Routing.Offsets	Diffraction.Routing.route_cost	Classical.cho
 theorem	Diffraction.Routing.Optics	Diffraction.Routing.coarse_electrode	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Optics	Diffraction.Routing.homometric_lift	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Optics	Diffraction.Routing.match_lift	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Sharp	Diffraction.Routing.Figure6.scaled_bridge	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Sharp	Diffraction.Routing.Figure6.sharpness	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Sharp	Diffraction.Routing.Figure6.unit_bridge	Classical.choice,Quot.sound,propext
+theorem	Diffraction.Routing.Sharp	Diffraction.Routing.contact_cut	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Theorem7	Diffraction.Routing.TileBounds.additions	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Theorem7	Diffraction.Routing.TileBounds.contacts	Classical.choice,Quot.sound,propext
 theorem	Diffraction.Routing.Theorem7	Diffraction.Routing.TileBounds.deletions	Classical.choice,Quot.sound,propext

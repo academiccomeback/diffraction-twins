@@ -208,4 +208,3 @@ theorem route (hm : 0 < m) (a b : Port ι) (hu : u ∈ patch m a) :
           exact max_eq_left dep
 
 end Diffraction.Routing
-

@@ -89,4 +89,3 @@ theorem match_lift (hm : 0 < m) (h : Match x w A B) :
     transfer_contact hm (fun p hp => (h p hp).symm) hr⟩
 
 end Diffraction.Routing
-

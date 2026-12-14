@@ -18,7 +18,7 @@ def trial (d : ℕ → ℝ) : Potential where
   dx i _ _ := d i
   dy _ _ _ := 0
 
-private theorem square_continuous {f : ℝ × ℝ → ℝ} (hf : Continuous f) :
+theorem square_continuous {f : ℝ × ℝ → ℝ} (hf : Continuous f) :
     SquareIntegrable f := by
   have hk := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).prod
     (isCompact_Icc (a := (0 : ℝ)) (b := 1))

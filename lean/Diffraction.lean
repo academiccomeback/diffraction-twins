@@ -21,3 +21,11 @@ import Diffraction.Routing.Theorem7
 import Diffraction.Family.Width
 import Diffraction.Recovery.ContinuumFamily
 import Diffraction.Routing.Figure6
+import Diffraction.Family.Reciprocal
+import Diffraction.Enumeration.Finite
+import Diffraction.General.FourierIntegral
+import Diffraction.Recovery.Readings
+import Diffraction.Recovery.Spacing
+import Diffraction.Recovery.Angle
+import Diffraction.Routing.Sharp
+import Diffraction.Returns.Result10

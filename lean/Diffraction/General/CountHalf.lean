@@ -193,4 +193,3 @@ theorem half_solutions {n : ℕ} {R : Type*} [CommRing R] [IsDomain R]
   omega
 
 end Diffraction.General
-

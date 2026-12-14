@@ -197,4 +197,3 @@ theorem base_distances : wire 0 dims A = 2 ∧ gap 0 Face dims B = 2 :=
   ⟨le_antisymm two_cuts two_paths,le_antisymm two_repairs needs_two⟩
 
 end Diffraction.Routing.Figure6
-

@@ -208,4 +208,3 @@ theorem wire_lift {ι : Type*} [DecidableEq ι] [Fintype ι] {m : ℕ}
   exact Cut.wire_cut_bound hm cut
 
 end Diffraction.Routing
-

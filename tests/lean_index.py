@@ -22,7 +22,7 @@ def validate(data):
             _, module, name, deps = fields
             if module not in modules or name in declarations:
                 raise ValueError("duplicate or unknown source " + row)
-            if deps and not set(deps.split(",")) <= ALLOWED:
+            if deps != "-" and not set(deps.split(",")) <= ALLOWED:
                 raise ValueError("unexpected dependency " + row)
             declarations[name] = module
         else:
@@ -37,7 +37,9 @@ def validate(data):
                  "Family.theorem5", "Continuum.theorem6", "Routing.theorem7",
                  "Recovery.theorem8", "Recovery.theorem9", "General.theorem11",
                  "General.grid_parseval", "General.sampling", "General.decode_correct",
-                 "General.area_necessary", "General.one_change_rms"):
+                 "General.area_necessary", "General.one_change_rms",
+                 "Returns.result10", "Returns.identify_coordinates",
+                 "Returns.certifiedCount", "General.integral_parseval"):
         if "Diffraction." + name not in declarations:
             raise ValueError("missing proof " + name)
     return modules, declarations

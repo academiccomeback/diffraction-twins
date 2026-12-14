@@ -95,4 +95,3 @@ theorem detector_margin :
   · exact ⟨4,by decide,2,by decide,by decide +kernel⟩
 
 end Diffraction.Routing.Figure6
-

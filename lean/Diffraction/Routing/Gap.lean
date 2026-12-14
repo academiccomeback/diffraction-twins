@@ -170,4 +170,3 @@ theorem gap_lift (dim : Fintype.card ι ≤ 3) (hm : 0 < m) (x : ι)
   exact bound
 
 end Diffraction.Routing
-

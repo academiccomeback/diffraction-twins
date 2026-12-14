@@ -116,4 +116,3 @@ theorem sparse_failure {n m b : ℕ} {A C : Type*} [Fintype A] [AddCommMonoid C]
       (fun p _ => hbound (decode p) (fiber p) (fun _ h => (mem_filter.mp h).2))
 
 end Diffraction.General
-

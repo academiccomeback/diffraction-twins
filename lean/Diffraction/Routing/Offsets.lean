@@ -140,4 +140,3 @@ theorem right_cost (hu : u ∈ tile ι m) (hp : p ∈ box w)
   exact_mod_cast bound
 
 end Diffraction.Routing
-
