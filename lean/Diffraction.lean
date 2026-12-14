@@ -29,3 +29,9 @@ import Diffraction.Recovery.Spacing
 import Diffraction.Recovery.Angle
 import Diffraction.Routing.Sharp
 import Diffraction.Returns.Result10
+import Diffraction.Margin.Decision
+import Diffraction.Double.Theorem
+import Diffraction.Returns.Spectra
+import Diffraction.Enumeration.Grid
+import Diffraction.Atlas.Mono
+import Diffraction.Recovery.CertifiedFields

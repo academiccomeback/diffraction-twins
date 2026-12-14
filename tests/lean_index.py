@@ -39,7 +39,13 @@ def validate(data):
                  "General.grid_parseval", "General.sampling", "General.decode_correct",
                  "General.area_necessary", "General.one_change_rms",
                  "Returns.result10", "Returns.identify_coordinates",
-                 "Returns.certifiedCount", "General.integral_parseval"):
+                 "Returns.certifiedCount", "General.integral_parseval",
+                 "Returns.spectra_three", "Returns.spectra_four",
+                 "Margin.table", "Margin.sharp_thresholds",
+                 "Double.identify", "Double.spectra",
+                 "Enumeration.Manifest.coverage", "Enumeration.Manifest.spatial_split",
+                 *(f"Continuum.Check.{pair}_{ratio}" for pair in ("plane", "strip", "long", "repeater")
+                   for ratio in (1000, 1000000))):
         if "Diffraction." + name not in declarations:
             raise ValueError("missing proof " + name)
     return modules, declarations

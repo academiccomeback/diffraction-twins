@@ -9,7 +9,7 @@ Two circuits have the same clean diffraction pattern at every frequency. They ev
 
 [Read the paper](output/pdf/diffraction-twins.pdf) · [Download the experiment](https://github.com/academiccomeback/diffraction-twins/releases/download/v1.0.0/experiment.html) · [Original v1.0.0 archive](https://github.com/academiccomeback/diffraction-twins/releases/download/v1.0.0/diffraction-twins.zip) · [Lean proofs](PROOFS.md) · [Review the evidence](REVIEW.md)
 
-**Formal proofs.** This branch extends the original release with Lean proofs of Theorems 2–9 and 11 and the full edit classification in Result 10. [The proof guide](PROOFS.md) links each statement, gives replay instructions and explains which finite searches have a kernel proof. The PDF retains its original account of the first 85 dependency checks.
+**Formal proofs.** This branch extends the original release with Lean proofs of Theorems 2–9 and 11 and the full edit classification in Result 10. [The proof guide](PROOFS.md) links each statement, gives replay instructions and explains which finite searches have a kernel proof. A [second kernel check](PROOFS.md#independent-checks-of-results-211) covers all ten results numbered 2–11. The PDF retains its original account of the first 85 dependency checks.
 
 Open the downloaded [experiment.html](output/experiment.html) in a browser. It works offline without a server or installation. The [review guide](REVIEW.md) maps each claim to its computational evidence, formal proof boundaries and outstanding questions.
 
@@ -80,7 +80,7 @@ python -B reproduce.py cache
 python -B reproduce.py lean
 ```
 
-The first command fetches the pinned dependencies and relevant Mathlib build cache. The second builds the [full import tree](lean/Diffraction.lean), repeats the 85 original queries, audits the new modules and invokes leanchecker in normal and fresh modes. See the [current proof index](results/lean/index.txt) and [claim-by-claim guide](PROOFS.md). The proofs include the general continuum bound and the reduction to a finite factor search. The exclusions of smaller boxes and the numerical trial values have separate checks.
+The first command fetches the pinned dependencies and relevant Mathlib build cache. The second builds the [full import tree](lean/Diffraction.lean), repeats the 85 original queries, audits the new modules and invokes leanchecker in normal and fresh modes. See the [current proof index](results/lean/index.txt) and [claim-by-claim guide](PROOFS.md). The proofs include all eight continuum enclosures, the nine minimum squared RMS distances, the sharp error thresholds and the 26 × 9 two-edit classification. Lean also proves the reduction to a finite factor search and the job counts. The exclusions of smaller boxes still depend on the search calculations in this revision.
 
 ## Environment and provenance
 

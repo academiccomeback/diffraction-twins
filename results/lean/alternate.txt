@@ -1,0 +1,47 @@
+Supplementary cross-version replay of Results 2 through 11
+Date 2026-12-14 UTC
+
+Project compiler Lean 4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Exporter lean4export 3.1.0, 15f6055e299ad5b89345e533cc2192f4cc00f659
+Format NDJSON 3.1.0
+Export size 279188519 bytes
+SHA-256 8dd0302dc1e3bd7579f63acdbf8c3b3d2ad29735c8e7dd7845f6200e3551378c
+Explicit axioms Classical.choice, Quot.sound, propext
+
+The ten exported theorems each have a proof value.
+Diffraction.Recovery.theorem2
+Diffraction.Family.theorem3
+Diffraction.Family.theorem4
+Diffraction.Family.theorem5
+Diffraction.Continuum.theorem6
+Diffraction.Routing.theorem7
+Diffraction.Recovery.theorem8
+Diffraction.Recovery.theorem9
+Diffraction.Returns.result10
+Diffraction.General.theorem11
+
+Checker distribution Lean 4.36.0 Linux x86-64, 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+The times below record the individual checker processes, in UTC.
+
+01:12:42  exit 0  leanchecker --from-export principal.ndjson
+01:15:23  exit 0  nanoda_bin principal.json
+01:26:09  exit 0  con-ron --verified --jobs=2 principal.ndjson
+01:32:33  exit 0  con-leche --verified --jobs=2 principal.ndjson
+01:41:07  exit 0  leanchecker-paranoid --from-export principal.ndjson
+
+The Con-Ron and Con-Leche runs each reported 40179 accepted declarations.
+Each reported one in-process model for Lean.Syntax. The 30 generated
+records were checked as declarations and excluded from the file count.
+The Nanoda configuration restricts axioms and enables the Nat and String
+extensions. See tests/alternate_kernels.py for the settings and commands.
+
+Additional compatibility test
+01:06:59  exit 1  lean4lean --import principal.ndjson
+The bundled importer stopped at Nat.mod with unknown constant Decidable.intro.
+It did not validate the export. Rechecking compiled project modules with a
+version-matched Lean4Lean is a different procedure.
+
+Scope
+The input is the dependency closure of the listed results. The exported
+claims do not cover unrelated computational tables or the whole paper.
+The ordinary build uses the pinned toolchain throughout.

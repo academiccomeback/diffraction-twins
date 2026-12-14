@@ -42,17 +42,36 @@ Start with `Design` in [Theorem11.lean](lean/Diffraction/General/Theorem11.lean)
 
 ### What the analysis assumes
 
-[Continuum.lean](lean/Diffraction/Recovery/Continuum.lean) defines the admissible class using absolute continuity along almost every horizontal and vertical line, square integrability, matching interface values and fixed left and right potentials. The energies are Lebesgue integrals. The infimum ranges over this whole class. The proof uses the linewise formulation directly. It does not separately formalize its equivalence to a distributional definition of the Sobolev space. The numerical enclosure in the paper requires extra trial-field checks.
+[Continuum.lean](lean/Diffraction/Recovery/Continuum.lean) defines the admissible class using absolute continuity along almost every horizontal and vertical line, square integrability, matching interface values and fixed left and right potentials. The energies are Lebesgue integrals. The infimum ranges over this whole class. The proof uses the linewise formulation directly. It does not separately formalize its equivalence to a distributional definition of the Sobolev space. The numerical enclosures also use the verified trial fields described below.
+
+### What establishes the separation margins
+
+On the 6 × 9 box the exact squared RMS distances are as follows. The comparisons are between distinct labels and omit the pair of pristine readings.
+
+| Allowed edits per label | Both A | Both B | Across sources | Strict RMS error limit |
+| --- | ---: | ---: | ---: | ---: |
+| At most one | 28 | 24 | 16 | 2 |
+| At most two | 20 | 20 | 8 | √2 |
+| At most three | 20 | 20 | 8 | √2 |
+
+[Margin.table](lean/Diffraction/Margin/Table.lean) proves both a universal lower bound and an attaining pair in every cell. [Metric](lean/Diffraction/Margin/Metric.lean) ties the integer costs to the optical grid. The proof uses symmetry between opposite lags. If two readings differ in enough low bits of their counts, those lags alone give the required distance. [Bounds](lean/Diffraction/Margin/Bounds.lean) forces any remaining pair into a shared group in at least one projection. [Survey](lean/Diffraction/Margin/Survey.lean) checks that the groups cover the full class and that every comparison within a group meets the bound. [The generator](src/margin_certificate.py) proposes the groupings.
+
+[Margin.sharp_thresholds](lean/Diffraction/Margin/Decision.lean) proves recovery below each limit and constructs a midpoint observation with incompatible correct answers at the limit itself. [Returns.Spectra](lean/Diffraction/Returns/Spectra.lean) counts the actual intensity functions. At radius three there are 52,579, and at radius four there are 685,069.
+
+For the 26 × 9 example on page 24, [Double.identify and Double.spectra](lean/Diffraction/Double/Theorem.lean) prove that the 54,992 labels through two edits give 54,991 distinct spectra. The only shared spectrum comes from the two clean masks. This calculation has its own [proposed witnesses](src/double_certificate.py) and [proof of coverage](lean/Diffraction/Double/Count.lean).
+
+### Numerical enclosures in the continuum model
+
+[CertifiedFields](lean/Diffraction/Recovery/CertifiedFields.lean) proves all eight ratio intervals on page 10. For each of the four geometries and each of two conductivity contrasts, the calculation checks primal and dual trial fields for each mask. The [generator](src/fem_certificates.py) reads the archived data. Lean computes the 32 rational energies, checks admissibility and returns to the original domains. In particular the bound [52,657.716, 52,771.199] for the 26 × 9 pair at contrast one million holds in the stated continuum model without mesh extrapolation.
 
 ## Computational claims and boundaries
 
 | Claim | What the reader can check | Remaining evidence |
 | --- | --- | --- |
-| Result 1, pp. 2–3 and 15–18 | [Concrete](lean/Diffraction/Concrete.lean) checks explicit witnesses by kernel arithmetic. [Sharpness](lean/Diffraction/Routing/Sharp.lean) proves the scaled bounds are attained in Figure 6. [Enumeration.covered](lean/Diffraction/Enumeration/Finite.lean) proves that the unpruned finite search space contains every feasible pair in a jointly tight box. It uses [integer factorization](lean/Diffraction/Enumeration/Factors.lean) and [parity reduction](lean/Diffraction/Enumeration/Parity.lean). | Excluding all smaller boxes and classifying the atlas still require evaluating the search. |
+| Result 1, pp. 2–3 and 15–18 | [Concrete](lean/Diffraction/Concrete.lean) checks explicit witnesses. [Sharpness](lean/Diffraction/Routing/Sharp.lean) proves the scaled bounds are attained in Figure 6. [Enumeration.covered](lean/Diffraction/Enumeration/Finite.lean) reduces the problem to a finite search using [integer factorization](lean/Diffraction/Enumeration/Factors.lean) and [parity reduction](lean/Diffraction/Enumeration/Parity.lean). [Coverage](lean/Diffraction/Enumeration/Coverage.lean) and the [manifest](lean/Diffraction/Enumeration/Manifest.lean) give the shape restrictions and job counts of 712, 646 and 512. | Excluding every smaller box and classifying the full atlas require evaluating those cases. |
 | Three-row equality through g = 11 | Theorem 5 supplies both general bounds. | The separate finite equality test uses the three-row search. |
-| Continuum enclosure and mesh values | The general inequality and its 26 × 9 specialization are in Lean. | The sharper interval uses the archived rational trial fields and [certify.py](src/certify.py). |
-| Minimum RMS distances, p. 20 | [Return](lean/Diffraction/Return.lean) checks the squared-distance-eight witness. The grid identity, nearest rule and midpoint bound hold generally. | The nine minimum values require the finite distance comparisons. |
-| Atlas return radii, p. 25 | [Review guide](REVIEW.md) and the public scripts and records. | The full atlas statistics and constrained searches remain computational evidence. |
+| Conductance values on p. 9 | The continuum model and the trial enclosures on p. 10 are checked. | The finite-volume solutions on p. 9 are a separate calculation. |
+| Atlas return radii on p. 25 | [Review guide](REVIEW.md) and the public scripts and records. | The atlas-wide statistics and constrained searches remain computational evidence in this revision. |
 
 ## Repeat the checks
 
@@ -71,3 +90,16 @@ The last command builds [Diffraction](lean/Diffraction.lean), runs the original 
 [Build log](results/lean/build-current.txt) · [Module replay](results/lean/modules-current.txt) · [Fresh replay](results/lean/fresh-current.txt) · [Research review guide](REVIEW.md)
 
 Kernel checking establishes the formal statements under their stated definitions. Independent review of the modeling choices, translation from the paper, computational searches and novelty remains valuable.
+
+### Independent checks of Results 2–11
+
+A separate check took the **elaborated declarations** for the ten results above, including every dependency in the export, from the pinned 4.33.1 build. Five programs in the [Lean 4.36.0 Linux distribution](https://github.com/leanprover/lean4/releases/tag/v4.36.0) accepted that export. These programs check proof terms. They do not assess the match between the paper and the formal statements. The newer kernel and its hardened variant share an implementation. Counting them as two independent implementations would be misleading.
+
+The [run record](results/lean/alternate.txt) includes the exact input digest, tool versions, checker commands, outcomes and a compatibility failure in the additional Lean4Lean importer. The [helper](tests/alternate_kernels.py) inspects the export for all ten theorem names with proof values and the three permitted axioms. For a repeat run, build [lean4export at this revision](https://github.com/leanprover/lean4export/tree/15f6055e299ad5b89345e533cc2192f4cc00f659) using the project toolchain. Supply the full executable path in the first command. Supply the 4.36 Linux bin directory in the second, copying the export directory to the other machine if necessary.
+
+```text
+python -B tests/alternate_kernels.py export build/export --exporter /path/to/lean4export
+python -B tests/alternate_kernels.py check build/export --bin /path/to/lean-4.36.0-linux/bin
+```
+
+The export is several hundred megabytes. Rebuilding it can change serialization order and the digest. The check reads the same export for every program. The original dependency pin and the fresh whole-project replay are separate from this experiment.
