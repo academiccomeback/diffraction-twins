@@ -12,6 +12,9 @@ def inspect():
     reader=PdfReader(path)
     sources=[item for page in reader.pages[-3:] for item in page.get("/Annots",[])]
     if len(reader.pages)!=50:raise ValueError("second-edition page count")
+    front=[a.get_object()["/A"]["/URI"] for a in reader.pages[0].get("/Annots",[])]
+    if len(set(front))!=3 or not all(a.startswith("https://") for a in front):
+        raise ValueError("cover resources")
     if len(sources)!=38:raise ValueError("external links")
     if len({a.get_object()["/A"]["/URI"] for a in sources})!=38:
         raise ValueError("duplicate reference or resource link")

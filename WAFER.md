@@ -32,7 +32,7 @@ Take the real part of the complex field times $\exp(-i\omega t)$. Light of vacuu
 | --- | --- |
 | Silica | 1.46 for both the spacer and the alternative low-index ridges, drawn from [a thin-film measurement](https://www.mdpi.com/2079-4991/15/13/958). |
 | Silicon nitride | 2.00 for the baseline, with 1.89 as a lower example. [The deposition study](https://link.springer.com/article/10.1007/s40094-019-00354-4) used GaAs substrates. We do not assume every deposited film has the same index. |
-| Silicon | $3.88163+0.01896923i$ from [KLA's typical-sample data](https://www.filmetrics.com/products/instruments/refractive-index-database/si/silicon). The loss sign is for the time dependence above. |
+| Silicon | $3.88163+0.01896923i$ from [KLA's typical-sample data](https://www.kla.com/products/instruments/refractive-index-database/si/silicon). The loss sign is for the time dependence above. |
 | Alternate silicon | Linear interpolation at 632.8 nm from 630 and 640 nm at 300 K, [Green](https://doi.org/10.1016/j.solmat.2008.06.009), [tabulated data](https://raw.githubusercontent.com/polyanskiy/refractiveindex.info-database/master/database/data/main/Si/nk/Green-2008.yml). |
 | Alternate thermal oxide | 1.46266308 from linear interpolation between 620 and 640 nm, [White et al., Table IV](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=911553#page=4). Their samples were silicon photodiodes. |
 

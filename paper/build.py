@@ -66,7 +66,7 @@ REFS=[
   "https://link.springer.com/article/10.1007/s40094-019-00354-4"),
  ("KLA Filmetrics  ·  Refractive index database",
   "Optical constants of a typical sample of silicon at 632.8 nm",
-  "https://www.filmetrics.com/products/instruments/refractive-index-database/si/silicon"),
+  "https://www.kla.com/products/instruments/refractive-index-database/si/silicon"),
  ("M. A. Green  ·  Solar Energy Materials and Solar Cells 92, 1305–1310  ·  2008",
   "Self-consistent optical parameters of intrinsic silicon at 300 K including temperature coefficients",
   "https://doi.org/10.1016/j.solmat.2008.06.009"),
@@ -141,7 +141,13 @@ def cover():
     if top>690:raise ValueError(("cover",top))
     p.line(50,697,562,697,LINE)
     p.label(50,718,"Published by Saarang Panth",10.4,"Bold",TEAL)
-    p.label(562,718,"Paper   /   Code   /   Interactive experiment",9.5,"UI",SUB,"right")
+    for label,x,url in (
+        ("Proof guide",370,"https://diffraction.academiccomeback.com/proofs/"),
+        ("Code",425,"https://github.com/academiccomeback/diffraction-twins/tree/v2.0.1"),
+        ("Interactive experiment",562,"https://diffraction.academiccomeback.com/experiment/")):
+        width=pdfmetrics.stringWidth(label,"Bold",9.5)
+        p.label(x,718,label,9.5,"Bold",TEAL,"right")
+        p.c.linkURL(url,(x-width-2,792-722,x+2,792-707),thickness=0)
     p.label(50,741,"AI-assisted mathematical and computational study. Independent review remains open.",10.25,"UI",SUB)
     p.finish()
 
@@ -214,10 +220,10 @@ def back(page):
             lines=["The wafer study gives optical and electrical inputs and the full attribution for the data in [30].",
                    "We interpolate two rows of the graded ITO data. Each fabricated specimen would need calibration."]
         for j,s in enumerate(lines):p.label(55,y+54+15*j,s,9.9,"UI",INK)
-        links=([("Research repository",repo),("Inspection notes",repo+"/blob/v2.0.0/INSPECTION.md")] if side else
-               [("Proof guide",repo+"/blob/v2.0.0/PROOFS.md"),("Lean reference manual   /   Axioms","https://lean-lang.org/doc/reference/latest/Axioms/")])
+        links=([("Research repository",repo),("Inspection notes",repo+"/blob/v2.0.1/INSPECTION.md")] if side else
+               [("Proof guide",repo+"/blob/v2.0.1/PROOFS.md"),("Lean reference manual   /   Axioms","https://lean-lang.org/doc/reference/latest/Axioms/")])
         if side==2:
-            links=[("Wafer study and controls",repo+"/blob/v2.0.0/WAFER.md"),
+            links=[("Wafer study and controls",repo+"/blob/v2.0.1/WAFER.md"),
                    ("Data license   /   CC BY 4.0","https://creativecommons.org/licenses/by/4.0/")]
         for j,(label,url) in enumerate(links):
             x=55+226*j
