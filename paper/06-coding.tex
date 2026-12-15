@@ -59,7 +59,7 @@ Distinguishing the source alone would permit two edits of the same circuit to ha
 
 \topic{Forcing many nonzero columns}
 
-We count strings that fail. This observation also works in characteristic two.
+The key estimate works even in characteristic two.
 
 \minor{A bound on the number of solutions}
 Let a variable Laurent polynomial $R$ have coefficients zero or one in $n$ equally spaced positions, beginning at exponent $a$ with positive step $b$. Write $R^*$ for inversion. For fixed Laurent polynomials $\alpha,\beta,\gamma$ over a field, with $\alpha,\beta$ not both zero, the equation
@@ -75,13 +75,13 @@ Indeed, if one multiplier is zero there is at most one solution. Otherwise let $
 The sum of the first and last differing \emph{indices} is therefore a constant independent of the chosen solutions. If this sum is at most $n-1$, the first difference is in the first half. Otherwise the last difference is in the second half. Projection onto the indicated half distinguishes every solution.\proofend
 
 \minor{Applying the bound to the horizontal string}
-Suppose the horizontal property fails. Put $w'=Q^\dagger u+Qv$. Make a matrix of shifts of $Q^\dagger,Q,-1$ indexed by the supports of $u,v,w'$, one row per output exponent. There is a nonzero kernel vector over $\mathbb Q(y)$. All minors of full column size vanish, or there are fewer rows than columns.
+Suppose the horizontal property fails. Put $w'=Q^\dagger u+Qv$. Form the columns of shifts of $Q^\dagger,Q,-1$ indexed by the supports of $u,v,w'$. A common denominator gives a nontrivial relation over $\Z[y,y^{-1}]$.
 
-The matrix entries are integer Laurent polynomials in $y$. Set $y=1$ and reduce modulo two. Full column rank remains impossible. Thus there is a nonzero \emph{binary} triple $u',v',w''$ supported within the same index sets satisfying
+Send $y$ to one and reduce modulo two. Dependence survives. Indeed, if the first column becomes zero we are done. Otherwise choose an entry $a$ surviving this map. Multiply each other column by $a$ and eliminate its entry in the pivot row using the first column. The shortened family is dependent by the original relation. Induct and expand back, using that the image of $a$ is nonzero. Thus there is a nonzero \emph{binary} triple $u',v',w''$ supported within the same index sets satisfying
 \[
                  x^{12(n-1)}R^*u'+Rv'=w'',\qquad R=\sum_i(1+d_i)x^{12i}\pmod2 .
 \]
-At least one of $u',v'$ is nonzero. This argument specializes the matrix only. Specializing a particular rational-function kernel vector could lose information.
+At least one of $u',v'$ is nonzero. Direct specialization of a kernel vector could erase it.
 
 The two input ranges each have $12n+11$ positions. The output has $24n-1$. At most $25k$ of these $48n+21$ positions are used.
 

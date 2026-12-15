@@ -10,12 +10,14 @@ STEM = "diffraction-twins"
 ARCHIVE = ROOT / "output" / (STEM + ".zip")
 MANIFEST = "SHA256SUMS.txt"
 PATTERNS = (
-    ".gitignore",".gitattributes","CITATION.cff","README.md","REVIEW.md","PROOFS.md","reproduce.py","release.py",
-    "src/*.hpp","src/*.cpp","src/*.py","tests/*.py","tests/*.cjs",
+    ".gitignore",".gitattributes","CITATION.cff","README.md","REVIEW.md","PROOFS.md","INSPECTION.md","WAFER.md","reproduce.py","release.py",
+    "src/*.cl","src/*.hpp","src/*.cpp","src/*.py","tests/*.py","tests/*.cjs",
     "lean/*.lean","lean/lake-manifest.json","lean/lakefile.toml","lean/lean-toolchain",
     "lean/Diffraction/**/*.lean","paper/*.py","paper/*.tex","ui/*.html","ui/*.css",
     "ui/*.js","ui/package.json","results/*.json","results/*.csv","results/*.txt",
-    "results/lean/*.txt","results/trial_fields.zip","output/experiment.html",
+    "results/lean/*.txt","results/coupon/*.csv","results/coupon/*.json",
+    "results/wafer/*.json","results/wafer/*.csv","results/wafer/protocol.md","results/wafer/refinement.md","results/wafer/sidewalls.md","results/wafer/intact.md","results/wafer/fields.bin","results/wafer/pupil.bin",
+    "results/trial_fields.zip","output/experiment.html",
     "output/pdf/diffraction-twins.pdf","output/overview.png",
 )
 
@@ -48,7 +50,7 @@ def check(manifest,read):
 def pack():
     items={rel:(ROOT/rel).read_bytes() for rel in names()}
     for name,raw in items.items():
-        if name.endswith((".pdf",".zip",".png")):continue
+        if name.endswith((".pdf",".zip",".png",".bin")):continue
         text=raw.decode("utf8")
         if re.search(r"(?i)(?:[a-z]:[\\/]users[\\/]|sk-[a-z0-9_-]{24,}|[a-z]:[\\/]riemann[ /])", text):
             raise ValueError("check private or machine-specific material in "+name)
@@ -57,7 +59,7 @@ def pack():
     ARCHIVE.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(ARCHIVE,"w") as f:
         for rel,data in items.items():
-            info=zipfile.ZipInfo(STEM+"/"+rel,(2026,12,13,0,0,0))
+            info=zipfile.ZipInfo(STEM+"/"+rel,(2026,12,14,0,0,0))
             info.create_system=3
             info.external_attr=0o100644<<16
             method=zipfile.ZIP_STORED if rel.endswith(".zip") else zipfile.ZIP_DEFLATED

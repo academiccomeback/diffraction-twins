@@ -24,7 +24,7 @@ For atlas numbers 82 and 146 the boxes have dimensions $6\times4\times3$ and $6\
 
 For an independent calculation, remove the one-edit requirement in the section enumeration on page 16. Now one contact on each end and a single bond across each seam suffice. Retain the exact contact, crossing and histogram tests. Any result fits in a tight subbox of full width. Include every transverse subbox, allowing just one layer along an axis. A single line cannot give opposite states. Test every placement, reflection and transverse order in the original boxes. There are 12 shapes and 208 jobs. If a target has $m$ sites and a candidate $p$, their edit distance is $m+p-2j$, where $j$ is the overlap after placement. Exclude the original pair.
 
-The minima are nine and ten, respectively. For number 82 simply erase layer $z=2$ in both circuits. For number 146 use the following changes in zero-based order $x+6(y+6z)$.
+Lean excludes every smaller constrained radius, including nine for number 146. The minima are nine and ten. For number 82 simply erase layer $z=2$ in both circuits. For number 146 use the following changes in zero-based order $x+6(y+6z)$.
 \[
  \begin{aligned}
  A &: 1,6,7,13,15,18,19,25,44,62,\\
@@ -37,7 +37,7 @@ The minima are nine and ten, respectively. For number 82 simply erase layer $z=2
 \topic{What is specific to this experiment?}
 
 \minor{Homometry and two-point statistics}
-Rosenblatt and Seymour [1] developed the factorization description of homometric sets. Grimm and Baake [2] describe the inverse problem and how equality of autocorrelations can leave distinct structures. Averkov and Langfeld [11] analyze direct sums in lattice geometry. These precedents underlie the constructions and search reduction. The 54-site example shows how imposing matched contacts and tolerating a fabrication error can make the distinction between signed and positive factors matter at the minimum size.
+Rosenblatt and Seymour [1] developed the factorization description of homometric sets. Grimm and Baake [2] describe the inverse problem and how equality of autocorrelations can leave distinct structures. Averkov and Langfeld [11] analyze direct sums in lattice geometry. Bunel Horriere [13] gives a signed product for two 41-cell polyominoes, with Lean certificates. In Figure 1 the extra constraints on contacts and errors make the distinction between signed and positive factors matter at the minimum box size.
 
 Jiao, Stillinger and Torquato [3] examine the nonuniqueness of heterogeneous media described by pair statistics. Fernández and Fritzen [4] construct periodic structures with the same two-point correlation and report a 16 percent difference in an effective conductivity matrix. Cluff and coauthors [5] quantify degeneracy in small periodic binary composites. Electrode conductance on a finite rectangle is a different observable. A ratio between conductances here should not be interpreted as an improvement factor over a periodic conductivity comparison.
 
@@ -47,8 +47,8 @@ Periodizing a finite mask folds its correlation counts together. At a periodic d
 \minor{Recovery with and without a reference}
 Reference-assisted phase retrieval has a substantial literature, including the reference-design analysis of Barmherzig and coauthors [6]. Work by Levinson and collaborators [7--9] investigates recovery from selected discrete Fourier data using binary and integer constraints. Sparse phase retrieval asks, among other questions, when a sparse object is determined by its Fourier magnitude [12]. Our sparse variable is a change relative to one of two known, optically indistinguishable objects. The full-grid guarantee on pages 21--24 does not require a second exposure or a reference point.
 
-\minor{Limits on the claims}
-This study makes no priority claim. The exact minima concern the stated box conventions and finite computer searches. The continuum enclosures concern the specified two-phase equation. The guarantees for light use ideal scalar intensities. A direct experimental test would need a calibrated optical contrast, controlled background, independent contact measurement and a noise analysis in physical units. No device was fabricated for this study.
+\minor{What an experiment might see}
+Optical grating scatterometry is used to infer profiles on semiconductor test structures [14]. Roberts and coauthors [15] measured signals from finite gratings with a missing or shifted slit. Our question on pages 27--30 asks which copy changed when even the original motif is unknown. A second issue is scattering beyond the scalar model. Experiments in numerical phase scrambling for electron diffraction [16,17] already use equality of structure-factor magnitudes to probe this distinction. Pages 31--42 simulate dielectric reliefs. Pages 43--47 model a transparent conductor.
 
-\aside{Reproducibility package. The standalone experiment presents the underlying masks and their measurements. The source archive includes the complete job manifests recovered from the logs, exact field certificates, the Lean project, the numerical scripts and the checks for the atlas and the decoder.}
+\aside{We make no priority claim. The exact results concern specified mathematical models. Physical inspection would require measured optical constants, calibrated collection optics, background control, and independent information about the contacts. No device was fabricated.}
 \newpage

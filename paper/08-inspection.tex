@@ -1,0 +1,152 @@
+\topic{How few readings locate a single edit?}
+
+Suppose the mask is one of the two designs in Figure 1. It is either pristine or has exactly one changed site. A correct answer must specify the design and the site whenever there is a change. Call both pristine inputs 0. Toggling site $j=x+6y$ has label $1+j$ for $A$ and $55+j$ for $B$. This gives 109 possible answers.
+
+\minor{A restricted choice of directions}
+Consider the 144 reduced powers at $k=(u,v)/12$, with $0\le u,v<12$ integers. For a list of detectors let $P_t$ be the vector of powers for label $t$. Define its gap as the smallest $\|P_s-P_t\|_\infty$ over distinct labels. Each component is in the same units as page 2.
+
+\name{Result 12}No single point of this grid distinguishes every label. Two suffice. The horizontal and vertical readings at $(1,0)/12$ and $(0,1)/12$ maximize the gap among all grid pairs. Their gap is $d_2=9-5\sqrt3\approx0.339746$.
+
+\pic{few}
+\descr{Figure 12.}{Three nearby deletions from $A$. The two equal horizontal values and the two equal vertical values are exact coincidences. The diagonals are $(1,\pm1)/12$. Values shown are rounded.}
+
+\minor{A finite proof of optimality}
+At a grid point, count sites by the residue $ux+vy$ modulo 12. Expand the squared amplitude in pairs. The terms $2\cos(2\pi j/12)$ lie in $\Z[\sqrt3]$, so two integers store each power. Squaring nonnegative sides when signs differ gives exact comparisons. Checking all $\binom{109}{2}=5\,886$ differences proves the lower bound for the two axes. Labels 15 and 21 attain it.
+
+For the upper bound keep a list of 37 pairs of labels. Mark a pair at a detector if its power difference there is at most $d_2$. The marks of any two grid detectors intersect, by 20,736 exact tests. Their common pair prevents a larger gap. A separate equality witness for each single detector rules it out.\proofend
+
+\minor{A single freely placed detector}
+Take the two phase steps $(1292+1155i)/1733$ and $(2115-92i)/2117$. Their arguments divided by $2\pi$ give one frequency away from the grid. Both steps have modulus one. The common amplitude denominator $1733^5\,2117^8$ reduces the same 5,886 tests to integer arithmetic. The smallest gap, attained by 52 and 63, is strictly between $0.06363$ and $0.06364$.
+
+\aside{At either design, choose the nearest candidate in maximum norm. Errors strictly below half the gap in every channel give a unique answer. The midpoint of a closest pair shows sharpness. The single freely placed detector is an example. We have no optimality result over continuous angles.}
+\newpage
+
+\topic{What two diagonal readings buy}
+
+\name{Result 13}Add the readings at $(1,1)/12$ and $(1,-1)/12$ to the two axes. The gap becomes $d_4=\sqrt3-1\approx0.732051$, more than twice $d_2$. Indeed the calculation of page 27 compares the maximum of four exact differences for each of the 5,886 pairs. The lower bound is attained by labels 15 and 16 in Figure 12, on the last diagonal. The largest error radius with a strict guarantee is $d_4/2$.
+
+\minor{Returning from reduced power to actual squares}
+For $s(t)=\sin(\pi t)/(\pi t)$ with $s(0)=1$, integrating over a unit square multiplies its center phasor by $s(k_x)s(k_y)$. More generally an oriented rectangle centered at $c$, with sides $a,b$ along orthogonal unit vectors $n,t$, contributes
+\[
+   ab\,e^{2\pi i k\cdot c}\,s(a\,k\cdot n)s(b\,k\cdot t).
+\]
+This follows by integrating one coordinate at a time. Signed widths also cover a strip removed from an edge. The cell factors are nonzero at the chosen directions.
+
+\minor{A controlled counting experiment}
+Use one isolated motif and a 100 nm cell pitch. At each point independently draw a Poisson count of mean $g I(k)|s(k_x)s(k_y)|^2$ for an ideal mask. For each detector layout choose a common gain $g$ so the sum of the expected pristine counts is $10^6$. Divide each count by its calibrated gain and squared cell factor. Decode by the maximum-norm rule using the unperturbed templates.
+
+To test sensitivity to edges, shift the middle 80 percent of each exposed unit segment independently along its normal. Use a centered Gaussian draw of standard deviation $\sigma_e$, clipped at $\pm9$ nm. The ends stay fixed so the strips do not overlap. Add their exact rectangular amplitudes to the field before squaring and drawing counts. This is a specific perturbation model.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Edge scale $\sigma_e$ & One free point & Two axes & Axes and diagonals\\
+\midrule
+0 nm & 68.93\% & 91.17\% & 99.74\%\\
+0.5 nm & 31.53\% & 75.24\% & 97.87\%\\
+1 nm & 18.51\% & 59.35\% & 92.30\%\\
+2 nm & 10.55\% & 38.92\% & 74.35\%\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+Each entry is the fraction of 221,184 noisy edited trials recovering both source and location, with 2,048 draws for each of 108 changes. Clean trials are scored separately. The layout with four detectors also reached 92.43 percent at 1 nm when given the same illumination as the two axes, collecting more photons. At equal expected clean counts a Poisson likelihood rule gave 95.40 percent on the four readings.
+
+\minor{Why higher flux can stop helping}
+At 1 nm, raising the expected count from one million to ten million changes four-spot accuracy from 92.30 to 92.74 percent. At fixed distorted power $J$ and calibrated gain $a$, a count $X\sim\mathrm{Pois}(aJ)$ gives $\mathbb E[X/a]=J$ and variance $J/a$. More photons concentrate the estimate around the distorted value. If that value has crossed a decision boundary, this removes the fluctuation that could occasionally put it back.
+
+\aside{These percentages are simulated frequencies. The half-gap guarantee applies to bounded errors in reduced power. Edge distortions bias the predictions and a Poisson variable has no fixed upper bound.}
+\newpage
+
+\topic{One fault in a finite array}
+
+Place $N$ copies of the same unknown motif, all $A$ or all $B$, at known distinct positions $12r$ with $r\in\Z^2$. One site in one copy may change. A clean panel still has indistinguishable sources since its field is the motif field times a common array sum. Can we tell which copy contains a fault?
+
+\name{Theorem 14}At every point of the grid on page 27, the same local edit in different copies gives identical complex amplitudes. Nevertheless, for any finite rectangular array and any $\eta>0$ one frequency with $|k_x|+|k_y|<\eta$ identifies all changed labels, including the copy, and recognizes a clean panel under exact measurement.
+
+\pic{copy_phase}
+\descr{Figure 13.}{Left, three alternative locations of one missing square. Right, the phase factors for translating the edit by zero, one or two copy spacings horizontally. The circles show relative phase.}
+
+\minor{What survives at exact diffraction orders}
+For $k=(u,v)/12$ each copy shift has phase one. Write $F$ for the single clean field and $z$ for the signed unit phasor of the edit. The array field is $NF+z$ irrespective of the copy. With $P_0=|F|^2$ and $P_t=|F+z|^2$, its normalized power is
+\[
+ \frac{|NF+z|^2}{N^2}=P_0+\frac{P_t-P_0-1}{N}+\frac1{N^2}.
+\]
+Differences between edits shrink by $N$ in these units. The horizontal reading satisfies $|P_t-P_0|\ge7$ for every edit by the same integer check as before. Thus the distance to clean is at least $6/N$ there. The exact local gaps are $d_2/N$ and $d_4/N$.
+
+\minor{Why one other point can work}
+Equal full spectra would first force the same source and local edit, or two clean labels. A tie at different copies would, by the proof of Theorem 2, give a nonzero translation symmetry of the finite panel or a central inversion exchanging the two fault positions. The first is impossible. For the second, occupied columns have residues in $[0,5]$ modulo 12 and include both endpoints. The reflecting sum must be 5 modulo 12. If the sum has residue $c$, both $c$ and $c-5$ must lie in $[0,5]$ modulo 12, forcing $c=5$. Two copies of the same local site have even sum.
+
+Now use a containing box of width $w$. Take $\theta=\arccos(1/16)$, $t=m\theta/(2\pi)-j$ with integers $m>0,j$, and $k=(t,(2w-1)t)$. The lag index on page 4 is multiplied by $m$ and remains injective. The difference coefficients still have magnitude at most four. Thus equality here implies equality of full spectra. Dirichlet approximation makes $2w|t|<\eta$.\proofend
+\newpage
+
+\topic{Six spots distinguish 973 answers}
+
+Use a $3\times3$ panel with origins $(12i,12j)$, $0\le i,j<3$. There are $2\cdot54\cdot9=972$ faults plus one clean answer. Normalize power by $9^2$ at every point.
+
+\name{Result 15}Add $(1/10,0)$ and $(0,1/10)$ to the four grid readings. The exact gap for all 973 answers is $(\sqrt3-1)/9\approx0.081339$. Maximum-norm errors strictly below half this value permit unique recovery. A tie is possible at equality.
+
+\minor{Recovering the two copy coordinates}
+The four orders already separate distinct local labels by $d_4/9$. Consider the same local edit in two copies with different horizontal indices $i$. Put $\omega=e^{2\pi i/10}$ and let $H$ be the clean panel amplitude at $(1/10,0)$. A toggle at local column $x$ changes raw power by
+\[
+               1\ \pm\ 2\operatorname{Re}\big(\omega^{x+12i}\overline H\big).
+\]
+The sign is fixed by the local site. Count occupied columns modulo ten in the panel. For both templates and each $0\le x<6$, the three real cross terms differ pairwise by at least 9, including the factor two. This is a finite check in $\mathbb Q(\sqrt5)$ using $4\cos(2\pi/10)=1+\sqrt5$. The same check works vertically for $0\le y<9$. Thus a copy change gives at least $9/81=1/9$ in one extra channel. Removing $(2,2)$ or $(3,2)$ in copy $(1,0)$ of $A$ attains $d_4/9$ over all six. Take the midpoint for the tie.\proofend
+
+\minor{A worked example}
+Use the three marked positions in Figure 13. Each removes $(2,2)$ locally from $A$. In columns $i=0,1,2$ the phase exponents are $2,14,26$, hence $2,4,6$ modulo ten. The values of $4\operatorname{Re}(\omega^{x+12i}\overline H)$ are
+\[
+ 3+3\sqrt5,\qquad 138+54\sqrt5,\qquad 63+39\sqrt5.
+\]
+After subtracting half these values, adding the unit self term and dividing the new power by 81 the three readings are approximately $55.8215$, $54.2842$ and $54.9542$. At the four exact orders the three vectors are identical. Under uniform sampling of the nine copies, any rule using only these orders can recover the copy at most one time in nine on average.
+
+\minor{What happens when photons are counted?}
+Use the calibrated model of page 28 with ideal edges. The single point uses $w=36$, $m=25$ and $j=6$ in Theorem 14. Each entry measures complete identification in 1,990,656 edited trials, with 2,048 per fault. The four-order decoder always chooses the first copy in a tie.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Expected clean counts & One tilted point & Four orders & Six points\\
+\midrule
+$10^6$ & 1.98\% & 7.69\% & 50.08\%\\
+$10^7$ & 5.98\% & 10.63\% & 90.24\%\\
+$10^8$ & 17.73\% & 11.09\% & 99.89\%\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+At $10^7$, compare filling $(3,0)$ with removing $(4,4)$ in copy $(2,2)$ of $B$. The expected single-point counts differ by just 2.42, with a standard deviation of about 3,131 for either observation. Six points gave zero false alarms in 4,096 pristine trials versus 3,942 with one. Even with six, the weakest fault was identified in only 932 of 2,048 trials. These are results for specified directions, gains and decision rules.
+\newpage
+
+\topic{When the pristine twins separate}
+
+The equality on page 2 assumes the field is a sum of identical cell responses. A wave can also scatter between features. Would a pair chosen for equal scalar powers still look identical if the features had appreciable depth?
+
+\minor{A periodic test structure}
+Place one motif in each $12\times12$ supercell of a grating repeated indefinitely in both directions. An edit here repeats in every supercell. The pitch of a square is 100 nm. Ridges of index 1.60 stand 80 nm high on a substrate of index 1.46 in air. Illuminate at normal incidence at a vacuum wavelength of 633 nm. These are synthetic, lossless materials.
+
+\pic{relief}
+\descr{Figure 14.}{Through the top row of $A$, and the predicted ratio of clean reflected powers at order $(0,1)$ as the refractive index varies. Dots use cutoff $h=9$. The connecting segments only guide the eye.}
+
+\minor{A numerical test of the optical assumption}
+Use a vector Fourier modal calculation [18,19], retaining orders $-h,\ldots,h$ in each direction. Integrate the permittivity over the rectangles, solve for layer modes and match tangential fields. Average the reflected powers for orthogonal incident polarizations, summing both output polarizations. At $h=21$ the pristine masks give about 400 and 651 parts per million of incident power at $(0,1)$. At $h=9$ the ratio $B/A$ goes from 1.00062 at ridge index 1.001 to 1.674 at 1.60.
+
+Use the predicted reflected powers as a library. Pick the most likely label under independent Poisson counts with known incident flux. The table uses expected powers with no random draw. All templates use 80 nm height. The eight spots add the four opposite orders to the four on page 28.
+
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Template and test & Two & Four & Eight\\
+\midrule
+Cutoff 7 to 9, unchanged height & 73 & 108 & 108\\
+Cutoff 13 to 15, unchanged height & 91 & 107 & 108\\
+Cutoff 13, test height 79 nm & 30 & 98 & 108\\
+Cutoff 13, test height 81 nm & 33 & 99 & 108\\
+\bottomrule
+\end{tabular*}
+\tabclose
+
+Entries count correct answers out of 108 changes. For the 79 nm test, adding Poisson noise at $10^7$ expected incident photons gave 30.62, 87.03 and 99.82 percent correct over 221,184 trials. Changing cutoffs tests sensitivity to truncation. It supplies no rigorous error bar.
+
+\aside{Checks include a transfer matrix at low cutoffs, uniform layers, power balance and symmetry. The archive gives inputs, powers and trial counts. Performance on a repeating fault does not establish how well an instrument can locate an isolated chip defect.}
+\newpage

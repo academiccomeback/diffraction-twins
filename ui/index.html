@@ -4,12 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Diffraction twins · An interactive experiment</title>
-<style>/*CSS*/</style>
+<style>/*CSS*/
+/*LAYERS*/</style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a href="#bench" class="brand" aria-label="Diffraction twins, return to experiment"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><g stroke="currentColor" stroke-width="1.5"><ellipse cx="16" cy="16" rx="15" ry="6" transform="rotate(-40 16 16)"/><ellipse cx="16" cy="16" rx="15" ry="6" transform="rotate(40 16 16)"/></g><circle fill="#ffc384" cx="16" cy="16" r="3"/></svg>Diffraction twins</a>
-<nav aria-label="Sections"><a href="#bench">Experiment</a><a href="#flow">Conductance</a><a href="#decode">Decoder</a><a href="#recover">Find edits</a><a href="#atlas">Atlas</a></nav>
+<nav aria-label="Sections"><a href="#bench">Experiment</a><a href="#flow">Conductance</a><a href="#decode">Decoder</a><a href="#recover">Find edits</a><a href="#atlas">Atlas</a><a href="#inspect">Inspection</a><a href="#wafer">Wafer</a></nav>
 <button id="about" class="quiet" aria-label="Read the experiment notes">Field notes <b>↗</b></button>
 </div></header>
 <main class="wrap">
@@ -52,7 +53,7 @@
 <div class="noise" id="noise" hidden>
 <label>Photon gain <input type="range" min="0" max="9" value="4" id="gain"><b id="gainRead"></b></label><span id="error"></span></div>
 <p class="fine" id="noiseNote"></p>
-<a href="#recover" class="deep">Can the full pattern locate every edit? &nbsp;↗</a>
+<div class="ix-links"><a href="#recover" class="deep">Can the full pattern locate every edit? &nbsp;↗</a><a href="#inspect" class="deep">Find one fault among nine copies &nbsp;↗</a></div>
 </article>
 </section>
 <section id="flow" hidden>
@@ -123,16 +124,78 @@
 <label class="picker"><span class="eyebrow">Filter</span><select id="filter"><option value="all">All verified pairs</option><option value="plane">Planar</option><option value="allaxes">Every path needs x, y and z</option><option value="forced">All axes after one edit</option><option value="corner">Off even with corners</option><option value="cornerplus">Off with corners and one edit</option></select></label></div>
 <div class="toolbar"><p id="atlasCount"></p><span class="space"></span><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
 <div id="catalogue"></div>
-<div class="fine">The search includes rectangular areas through 55 and three-dimensional volumes through 72 with both transverse extents at least two. All faces at the left and right match cell by cell. The atlas groups joint reflections and equivalent choices of transverse axis. A and B always mean the conducting and interrupted members of the pair, respectively.</div>
+<div class="fine">Lean checks the complete list in jointly tight boxes. The search includes rectangular areas through 55 and three-dimensional volumes through 72 with both transverse extents at least two. All faces at the left and right match cell by cell. The atlas groups joint reflections and equivalent choices of transverse axis. A and B always mean the conducting and interrupted members of the pair, respectively.</div>
 </section>
-<footer>Finite, aperiodic masks <i></i> Scalar scattering <i></i> Published by Saarang Panth <a href="#bench">Back to experiment ↑</a></footer>
+<section id="inspect" hidden>
+  <div class="lead">
+    <div><div class="eyebrow">06 &nbsp; / &nbsp; Optical inspection</div>
+      <h1 id="ix-question">Which copy changed?</h1>
+      <p id="ix-lede">Move a fault between copies. Watch which measurements can tell them apart.</p>
+    </div>
+    <label class="picker"><span class="eyebrow">Physical model</span>
+      <select id="ix-mode"><option value="panel">Nine copies · One fault</option><option value="motif">One motif · One fault</option><option value="wave">Periodic relief · Repeated fault</option></select>
+    </label>
+  </div>
+  <div class="ix-work">
+    <article class="panel ix-target">
+      <div class="ix-title"><h2>Specimen</h2>
+        <div class="ix-options" aria-label="Original mask" role="group"><button data-twin="0">A</button><button data-twin="1">B</button></div>
+      </div>
+      <div class="ix-stages">
+        <div class="ix-stage"><div class="ix-kicker">Local site</div><div id="ix-mask" class="ix-mask" role="group" aria-label="Choose a cell to toggle"></div></div>
+        <div class="ix-stage" id="ix-copies"><div class="ix-kicker">Copy position</div><div id="ix-array" aria-label="Copy containing the fault" role="group"></div></div>
+        <div class="ix-stage" id="ix-info" hidden></div>
+      </div>
+      <div class="ix-title ix-current"><b id="ix-status"></b><button id="ix-clear">Remove fault</button></div>
+      <div id="ix-location" class="ix-fine"></div>
+      <div id="ix-presets" class="ix-presets"></div>
+    </article>
+    <article class="panel ix-scope">
+      <div class="ix-title"><h2>Detector</h2><div class="ix-options" id="ix-sensor" role="group" aria-label="Detector layout"></div></div>
+      <div class="ix-powers" id="ix-values"></div>
+      <div class="ix-readout" aria-live="polite" aria-atomic="true"><b id="ix-answer"></b><p id="ix-why"></p></div>
+    </article>
+  </div>
+  <article class="panel ix-bench">
+    <div class="ix-title">
+      <div><div class="eyebrow">Simulated trials &nbsp; / &nbsp; All changes</div><h2 id="ix-score-title">How often is the whole answer right?</h2></div>
+      <div class="ix-settings">
+        <label id="ix-test-label"><span id="ix-test-name"></span><select id="ix-test"></select></label>
+        <label><span id="ix-budget-name"></span><select id="ix-budget"></select></label>
+      </div>
+    </div>
+    <div class="ix-results">
+      <div id="ix-bars"></div>
+      <div id="ix-notes" class="ix-fine" aria-live="polite"></div>
+    </div>
+    <div class="ix-fine" id="ix-limit"></div>
+  </article>
+  <div class="ix-links"><a class="deep" href="#wafer">See the field in the ridges ↗</a><a class="deep" href="#camera">Try a camera on a finite wafer pattern ↗</a></div>
+  <details class="ix-method"><summary>Read the model assumptions and computation</summary><div id="ix-assumptions"></div></details>
+</section>
+/*SURFACE*/
+<details id="proof-map" class="ix-method">
+  <summary>What did Lean check? <span>Proof guide &nbsp; / &nbsp; Second edition</span></summary>
+  <p>Lean checked the mathematical results under the definitions in the paper. The classification includes all six minima, the 262 classes and the two kinds of returns. The dependency audit checks each theorem, including private proofs. Each row gives a starting point in the <code>Diffraction</code> namespace.</p>
+  <div class="ix-map">
+    <div><b>Pages 2–4 &nbsp; · &nbsp; Minimum size and a change</b><code>Enumeration.result1<br>Enumeration.classification<br>Recovery.theorem2</code></div>
+    <div><b>Pages 5–8 &nbsp; · &nbsp; Guaranteed margins</b><code>Family.theorem3<br>Family.theorem4<br>Family.theorem5<br>Family.finite_class</code></div>
+    <div><b>Pages 9–12 &nbsp; · &nbsp; Conductance and paths</b><code>Continuum.theorem6<br>Continuum.sobolev_enclosure<br>Routing.theorem7</code></div>
+    <div><b>Pages 13–18 &nbsp; · &nbsp; Phase and search</b><code>Recovery.theorem8<br>Recovery.theorem9<br>Enumeration.Manifest.coverage</code></div>
+    <div><b>Pages 19–26 &nbsp; · &nbsp; Many edits</b><code>Returns.result10<br>Margin.sharp_thresholds<br>General.theorem11<br>Atlas.return_table</code></div>
+    <div><b>Pages 27–30 &nbsp; · &nbsp; Detector placement</b><code>Twelfth.grid_optimal<br>Twelfth.Four.separation<br>Twelfth.Copies.rectangular<br>Twelfth.Tenths.tolerance</code></div>
+  </div>
+  <p>See <code>results/lean/statements.txt</code> for 241 theorem statements and 46 definitions in page order. The three-row width conjecture remains open beyond eleven gaps. The photon trials, periodic wave calculations and finite wafer simulations test physical assumptions. No instrument or device was built.</p>
+</details>
+<footer>Diffraction twins <i></i> Second edition <i></i> Published by Saarang Panth <a href="#bench">Back to experiment ↑</a></footer>
 </main>
 <dialog id="notes"><button id="close" aria-label="Close notes">×</button>
 <div class="eyebrow">Reading the instruments</div><h2>What is being tested?</h2>
 <h3>Electric paths</h3><p>Bright cells conduct. A path starts anywhere on the left and ends anywhere on the right. The default rule requires a shared side in 2D or a shared face in 3D. Enabling corners also allows edge and corner contacts. The white trace shows one shortest path.</p>
 <h3>Diffraction</h3><p>The heat map shows the squared magnitude of a complex wave sum on a logarithmic color scale, with the common single-cell form factor removed. Hover or tap for samples in cycles per cell. For 3D, the z slider changes the visible slice. The equality test counts integer displacements across the entire volume independently of the plot.</p>
 <h3>Changes</h3><p>One edit moves a single defect around each mask. Enable multiple edits to accumulate changes. Cross tiles replace every occupied site with a common plus shape. In that mode a click toggles a whole tile. The reference point sits one spacing outside the upper left corner. The complement flips every internal optical bit. Neither option changes the electrical graph.</p>
-<h3>Limits</h3><p>The two electrodes are excluded from the optical data. The calculation assumes coherent, single-scattering diffraction of identical cells against zero scattering background. Intensity omits phase. A coherent substrate, multiple scattering or recording phase can distinguish the masks.</p>
+<h3>Inspection</h3><p>The single motif and nine-copy views use ideal scalar powers. Only the periodic view uses a numerical wave calculation through a relief of finite thickness. Every mode separates expected readings from simulated trial frequencies. The proof guide below each experiment lists the exact results.</p>
+<h3>Limits</h3><p>The two electrodes are excluded from the optical data. The scalar calculation assumes coherent, single-scattering diffraction of identical cells against zero scattering background. Intensity omits phase. A coherent substrate, multiple scattering or recording phase can distinguish the masks.</p>
 <p>The conductance and decoding pages are separate experiments on their own inputs. Find edits compares the received powers with all 52,580 labeled possibilities through three changes. Its slider mixes the readings with a nearby rival to test the decision boundary. All calculations are local. No data leaves this page.</p>
 </dialog>
 <script type="application/json" id="dataset">/*DATA*/</script>
@@ -140,5 +203,7 @@
 <script>/*APP*/</script>
 <script>/*RECOVERY*/</script>
 <script>/*FIND*/</script>
+<script>/*INSPECT*/</script>
+<script>/*WAFER*/</script>
 <script>/*PAGES*/</script>
 </body></html>

@@ -1,0 +1,27 @@
+# A buried connection
+
+This additional sensitivity calculation was designed after the main sheet and top-contact results. It does not change the camera, select a detector or modify the formal model. It asks whether the top layer can have the original open outline of B even when the body of the conductor carries current.
+
+For both drawings use the 88 nm graded ITO stack. Width changes use square dilation and erosion of the *union* of the filled sites. The outward displacement in nm depends linearly on depth. Compare top and base offsets (0, 0), (2, 2), (0, 2), (−2, 2) and (2, −2). The third keeps the intended top boundary. The last two have equal integrated fill and differ in the order of the cross sections. We do not assume a process distribution or protection against edge damage.
+
+Use 16 equal slices. Quantize the offsets at their midpoints to the nearest 0.5 nm for both scattering and transport. Solve the periodic optics without pads at Fourier cutoffs 7 and 9 by both rules. Compare against the unrounded midpoint offsets and a higher cutoff on selected cases. Solve steady current on one drawing with the same nine pads on the top surface and the same depth-dependent resistivity used for the volume study. Refine the current mesh separately, then vary the step representation of the wall. Compare the face currents through a cut with the total terminal current. For B a cut between the first and second columns on the connected component tests where in depth current crosses.
+
+The optical output is reflected power at (0, 1) for the two inputs. The electrical outputs are resistance, the energy balance, and how the current crossing the cut is distributed over depth. Any difference between the two mirror profiles includes the direction of the resistivity gradient and entry from the top. Treat a lateral change of 2 nm over the film as an illustrative slope. At a very narrow neck a continuum solver cannot establish the film’s microscopic conductivity.
+
+## Separating two effects
+
+The matched-volume comparison prompted a further diagnostic. Moving a neck changes both its distance to the pads and the local resistivity. To separate these effects, keep the pad positions fixed and mirror only the shapes. Compare the two resistances with a uniform material. Then sweep the resistivity ratio (top divided by base) from 1 to 1.5 in steps of 0.1. Also turn the original resistivity profile upside down by using a ratio of 2/3. Renormalize the mean conductivity at every ratio. Repeat the end cases and the uniform control with a finite specific interface resistance equal to the sheet resistance times (100 nm)². This parameter is a sensitivity scale, without a calibration to a particular pad material.
+
+Each geometry has exactly the same collection of horizontal sections in the reversed order. In the uniform control, flipping the shapes with the contacts fixed is equivalent to leaving the shapes alone and contacting the opposite face. The insulating boundary conditions do not privilege either face. For graded films that equivalence would require reversing the resistivity profile as well.
+
+Use 4 and 2 nm maximum lateral spacing with 32 depth cells. Repeat selected comparisons with 64 depth cells. Reuse the original 1.5 runs for the ideal interfaces. The model varies only electrical inputs in this diagnostic. Its results accompany the light calculation at the original material settings. The altered depth profiles do not constitute new measurements or new self-consistent optical fits.
+
+We repeat the two geometries at ratios 1 and 1.5, each on two grids with ideal contacts, to locate electrical dissipation. For each depth cell we store the shares of total Joule loss associated with vertical, row and column currents. Each half of a vertical link receives its own series resistance times the squared current. The contacted half-cell belongs to the top layer. We recompute these sums from adjacent voltage planes and require them to reproduce the original edge totals along each axis. This is an electrical energy balance. We do not infer temperature from it.
+
+## Does the ordering survive a change in wall representation?
+
+The first step-size checks changed some individual resistances by more than the difference of the two uniform-film resistances. To test the difference directly, compare the mirrored B shapes in pairs. Fix top contacts with zero interface resistance and use both the uniform and original graded profiles.
+
+The original three rounded walls have 8, 16 and 32 bands with displacement increments 1, 0.5 and 0.25 nm. All use a 2 nm lateral limit and 32 depth cells for this comparison. Reuse earlier graded runs and the original uniform pair where available. Add the four missing uniform runs. Then sample each linear slope at band midpoints with no displacement rounding. Use 8 and 16 bands at the same grid limits as before, then 32 bands with 64 depth cells at both 2 and 1 nm lateral limits. These 16 additional runs complete seven pairs of shapes for each material profile.
+
+Record both resistances and the signed difference, upper minus lower. Compare its sign and magnitude across all seven representations. Check equal volumes within each mirrored pair. Midpoint bands still approximate a sloping surface. The displacement resolution in the numerical calculation is independent of the atomic structure and electrical continuity of a real film. These comparisons change the electrical geometry only.

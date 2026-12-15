@@ -1,0 +1,360 @@
+\topic{The same drawings on silicon}
+
+Which feature of the experiment carries the information? First change the material at fixed geometry. Then change the geometry in just one copy. We separate three questions. Can a calculation distinguish the pristine designs? Can a finite camera localize a specified deletion? How well does its prediction library transfer to a different specimen?
+
+\minor{A material stack at one wavelength}
+Keep the 100 nm pitch, 80 nm relief and 1,200 nm period from page 31. Place the pattern on 100 nm of silicon dioxide over a silicon half-space. Air fills the space above and between the ridges. Use 632.8 nm light and the time convention $\operatorname{Re}(\mathbf E e^{-i\omega t})$. Our relative permittivities are the squares of the following complex indices.
+\tabopen
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Region & Index & Basis for the input\\
+\midrule
+Oxide & $1.46$ & Ellipsometry at 632.8 nm [20]\\
+Nitride & $2.00$ & Approximate deposited-film value at 632 nm [21]\\
+Silicon & $3.88163+0.01896923i$ & Typical sample at 632.8 nm [22]\\
+\bottomrule
+\end{tabular*}
+\tabclose
+The nitride films in [21] were deposited on GaAs. Their indices varied from about 1.89 to 2.00. We use these as examples of process dependence. The calculations assume linear isotropic media, unit relative permeability and transparent dielectrics above the absorbing silicon.
+
+\pic{silicon}
+\descr{Figure 15.}{A slice 40 nm above the oxide, midway up the ridges. Both fields show $\operatorname{Re} E_x$ at the same incident phase, with unit incident electric amplitude along $x$. Each uses a 4 nm grid. The dielectric ridges reproduce the geometry of $A$. They need not carry electrical current.}
+
+\minor{Why the scalar argument stops here}
+The induced polarization depends on the \emph{local} field. The incoming wave, the reflection from the coated substrate and waves scattered by other ridges all contribute. Changing a ridge can alter its neighbors' response. A single common factor multiplying the sum on page 2 no longer describes the model. We therefore solve for both polarizations of the scattered field, keeping the two incident states incoherent and equally weighted unless specified.
+
+\aside{The rest of the study reports numerical tests. Lean checks the mathematical results on pages 2--30. It does not check a material model, a Maxwell solve or the operating accuracy of a camera.}
+\newpage
+
+\topic{Checking the calculation two ways}
+
+At normal incidence order $(i,j)$ in air has transverse direction cosines $(i,j)\,632.8/1200$. Nine orders propagate. The rest decay with height but affect the surface field. We give power in $(0,1)$ summed over outgoing polarizations, in parts per million of incident power.
+
+\minor{Calculation in a basis of plane waves}
+Use the Fourier method of page 31. An interface can make the normal electric field jump even when the normal electric displacement is continuous. With finitely many modes, the order in which one multiplies by permittivity and truncates matters. Compare direct convolution with an inverse rule [24]. For a wall normal to $x$, form the matrix of $1/\varepsilon$ along $x$ and invert that finite matrix before projection along $y$. Exchange the axes for the other transverse component. Retain $(2h+1)^2$ modes in each test.
+
+\minor{Calculation on a grid in space and time}
+Stagger electric and magnetic components by half steps [25]. Drive the scattered field with the incident wave and the bare stack reflection. Use periodic sides and absorbing layers above and below [26]. Extract complex amplitudes over six cycles ending at cycle 76. Compare the Fourier transform in air with radiation computed independently from currents in the ridges.
+
+\input{orders-table.tex}
+
+The coarsest and finest time grids for nitride differ by \nitrideShift\ ppm for $A$. Reducing the step from 4 to 2.5 nm shifts this reading by about 34 ppm, while the reading for $B$ moves by less than 1 ppm.
+
+\input{ratios-check.tex}
+
+\minor{What these checks can miss}
+The continuous planar model predicts about 8.99\% reflectance for the coated wafer and 57.26\% with 80 nm of uniform nitride. We also check each grid against its \emph{discrete} planar prediction. The Fourier solver can get individual orders wrong even when reflected power plus net power entering silicon matches the input. These checks give no rigorous error bound.
+\newpage
+
+\topic{A bigger ratio can mean less light}
+
+Keep nitride on silicon and vary only the thickness of the oxide beneath the ridges. Light going down through this coating can return through it again. Its phase on return affects how the different contributions interfere at the detector.
+
+\pic{coating}
+\descr{Figure 16.}{Power in $(0,1)$ at normal incidence, in parts per million of incident power. Both bars use the same linear scale throughout. The highlighted row is the nominal stack. The direct Fourier calculation uses $h=13$. The table shows rounded values.}
+
+At 150 nm the ratio in this calculation is almost three times the ratio at 100 nm. But the brighter of the two signals has fallen from about 7,934 to 1,086 parts per million. A detector has to work with the number of photons it receives. Even a high ratio can describe two weak signals.
+
+\minor{Vary the numerical model too}
+\input{coating-check.tex}
+With a 5 nm time grid, removing the 100 nm oxide layer changes $A$ from 3,165 to 1,144 ppm and $B$ from 7,717 to 1,574 ppm. Changing just the silicon data to the interpolation of [23] gives 3,160 and 7,705 ppm. Changing just the nitride index to 1.89 gives 3,159 and 6,492 ppm.
+
+\minor{Thickness, width and direction}
+We also changed the relief height to 76, 79, 81 and 84 nm. For a two-nanometer lateral bias we grew or shrank the union of the ridges with a square kernel. For taper we held the base fixed and let each exposed edge recede 3 nm by the top, approximating the slope by two, four and eight slices. The final test tilted the incident light by two degrees along eight azimuths spaced by $45^\circ$, following the same diffraction order as it moved.
+
+\input{process-check.tex}
+\aside{The 27 settings include both ridge materials. These changes are controlled sensitivity tests. Their sizes and relative frequencies do not specify a distribution of fabrication errors.}
+\newpage
+
+\topic{A single deletion on a finite wafer patch}
+
+Cut out a $3\times3$ array of copies of $A$. Each occupies a $1.2\,\mu\mathrm m$ square with the upper left of the motif at cell $(3,1)$, counting from zero. Remove the filled square $(2,2)$ in local motif coordinates from just one copy. The decoder knows the motif and the local site. Its only task is to choose the copy. All nine positions are equally likely. Guessing gives $1/9$.
+
+\minor{A different experiment from page 30}
+The ridges now occupy a finite region on the laterally uniform coated substrate. There is no periodic wrap. Surround the computational box with absorbing layers on all six faces. An incident plane wave delivers an expected $N$ photons through the $3.6\,\mu\mathrm m$ square. We exclude the specular direction and use the induced polarization to compute radiation into air, including the wave that leaves the ridges downward and reflects from the substrate.
+
+Center a square collector on each of the six directions on page 30, converting spatial frequency in cycles per cell to transverse direction cosines by multiplication by $632.8/100$. Integrate in both coordinates with half-width 0.018. For a separate single collector, center it on the tilted direction of that page. Draw Poisson counts with means $N$ times the integrated fractions. Choose the candidate with the greatest Poisson likelihood using powers from the same simulation.
+
+\input{aperture-table.tex}
+
+Entries are percentages correct with 8,192 draws per position, using a 5 nm mesh. These success rates refer to a much smaller set of hypotheses than those on page 30. The four exact scalar grid points cannot separate translated copies. Here each window samples a \emph{range} of frequencies and multiple scattering can also convey position information.
+
+\input{width-check.tex}
+
+\minor{Can numerical error look like a missing square?}
+\input{mesh-check.tex}
+We test sensitivity to time, boundary placement, aperture width and the integration rule separately. An especially important check is to use different grids for the library and the observations. A large systematic change shared by all templates can spoil a decision even when it has little effect on their pairwise distances.
+
+\aside{The isolated panel contains 242 filled cells after the edit. We generate a new electromagnetic field for each alternative. The detector never receives the phase of that field.}
+\newpage
+
+\topic{How much light hits the pattern?}
+
+The plane-wave convention specifies a flux per unit area. A beam has a finite power, and some of it can miss the patterned area. Use a Gaussian field with a nominal $1/e$ amplitude radius of $3\,\mu\mathrm m$ and its waist at the top of the oxide. At the waist, assemble plane waves with transverse direction cosines $q$ and relative amplitudes
+\[
+ \exp\!\left[-(\pi w/\lambda_0)^2 |q|^2\right]\,
+ \exp\!\left[-2\pi i\,q\cdot s/\lambda_0\right],
+ \qquad |q_x|,|q_y|\le 0.26 .
+\]
+Here $w$ is the radius, $\lambda_0$ the vacuum wavelength and $s$ a lateral shift. Supply a longitudinal component for each direction. Add the bare reflection of each wave with its own polarization-dependent coefficient. Normalize using the incident power of the whole beam.
+
+\minor{Total dose and dose on target}
+Integrating the normal incident energy flux, including interference terms, gives 59.27\% through the $3.6\,\mu\mathrm m$ square. After a shift of $(150,-100)$ nm the fraction is 59.01\%. To get $10^9$ photons through this area in expectation with the centered beam takes about $1.69\times10^9$ photons in the beam. We compare both ways of setting the exposure.
+
+To compute the fraction, integrate the interference of each pair of plane waves over the square. Each coordinate contributes a normalized sinc of the direction difference times the side length divided by $\lambda_0$. Doubling from 32 to 64 quadrature nodes per axis changes these fractions by less than $10^{-9}$.
+
+\minor{A synthetic printed edge}
+Blur the binary mask with a Gaussian of standard deviation $\sigma=8$ nm. At distance $d$ outward from a straight edge, a blurred half-plane has value $\Phi(-d/\sigma)$, where $\Phi$ is the standard normal distribution function. To move that edge by $u$, threshold at $\Phi(-u/\sigma)$. We give $u$ a 40 nm correlation length and a root mean square of 2 nm. Use the same field for the clean and edited drawings. Corners and neighboring edges complicate the relation between $u$ and the final displacement.
+
+\pic{printing}
+\descr{Figure 17.}{Simulated central copy of $A$, first roughness field. Each crop spans 220 nm. The dashed square is the intended $100\times100$ nm deletion. Of the 8,965 cells of area $1\,\mathrm{nm}^2$ lost, 8,912 lie inside the target and 53 outside. Rounding alone gives 10,000 lost cells but moves 104 of those losses outside the target.}
+
+The 1 nm grid defines the geometry. To put it on the coarser wave grid we average over the volumes associated with each electric component, using a harmonic mean along horizontal edges and an arithmetic mean across them. The wave solver cannot resolve every 1 nm feature.
+\newpage
+
+\topic{From reflected light to a camera reading}
+
+An ideal objective in air collects directions with $|q|<0.8$. A relay maps these direction cosines linearly to a sensor with $3.45\,\mu\mathrm m$ pitch [28]. Set one grating order to 120 pitches. One pixel then spans $632.8/144000$ in each direction cosine. Center a red photosite on the axis, and use every other site along each coordinate, without demosaicing.
+
+\pic{pupil}
+\descr{Figure 18.}{Simulated angular distribution for the centered beam, with a single hole in the center copy. Color uses a logarithmic brightness scale. The square stop blocks the specular beam. White marks four fixed windows. Gold marks two additional windows selected on page 38.}
+
+\minor{Avoiding saturation}
+For $10^9$ expected incident photons, add the reflected bare beam and the scattered wave as complex amplitudes. Their combined intensity predicts about 55,002 photoelectrons in the central pixel, well above the modeled capacity of 11,121. Mask the square $|q_x|,|q_y|\le0.30$. The brightest remaining red site in this example has about 1,940 expected photoelectrons. Every selected site lies completely outside the stop. We assume perfect rejection of the blocked light. This matters even when we intend to read only faint pixels, because a saturated center could affect other parts of an actual sensor.
+
+\minor{Noise at each site}
+For $N$ photons over $F=\lceil N/10^9\rceil$ equal frames and a site receiving fraction $p$ before optical losses, the baseline model uses the following mean electron count over those frames.
+\[
+ \mu=N\, (0.60)(0.4412)\,(p+2\times10^{-8})+F .
+\]
+The throughput, uniform stray-light term and one dark electron per frame are assumptions. Quantum efficiency at 630 nm, capacity and temporal noise use the color-camera specifications in [27]. Sample Poisson charges, limit them at the well capacity and add independent Gaussian noise with standard deviation 2.53 electrons per frame. At low signal we combine independent frames analytically when saturation is negligible. We also test a separate 12-bit conversion model.
+
+\aside{The photon budget is an expectation. The model uses independent counts on disjoint sites. It omits optical aberrations, finite stop extinction, pixel cross-talk, blooming and sample-specific stray light. The image uses four angular samples per pixel. Decisions use separate area integrals over each red site.}
+\newpage
+
+\topic{Where should the last two windows go?}
+
+Start with four windows centered at sensor offsets $(120,0)$, $(0,120)$ and $(120,\pm120)$. Adding $(144,0)$ and $(0,144)$ gives the tenths arrangement of page 30. Could a pair chosen for the new nine-way decision do better?
+
+\minor{Design on a simpler model}
+Use the thin scalar screen and a uniform plane wave to design the pair. For each possible deletion $r$ compute $I_{ru}$, the sum of the 25 red-site integrals in window $u$, in common relative units. The square footprint contributes its sinc factors. To reduce the influence of very bright signals with correspondingly large counting fluctuations, score a set $U$ of windows by
+\[
+        J(U)=\min_{r<s}\;\sum_{u\in U}
+           \left(\sqrt{I_{ru}}-\sqrt{I_{su}}\right)^2 .
+\]
+We maximize this score on a specified list of candidates. It is a design heuristic for a camera with read noise. The objective differs from the exact worst-coordinate margin on page 27.
+
+Use centers on a 12-pixel lattice, retaining one of each pair of opposite points and excluding the original four. Require the whole window to fit inside the pupil and to clear the direct beam. There are 272 candidates and 36,856 pairs. The winning offsets $(0,156)$ and $(84,60)$ give $J=7.94$, compared with 1.65 for the tenths pair. Requiring clearance of the larger physical stop leaves 248 candidates and the same winner. We fixed the pair before scoring the camera images.
+
+\minor{Test on the vector fields}
+For each candidate template let $\mu_u$ be the expected sum in window $u$, $x_u$ its observed value and $v$ the read variance of that sum. Add $v$ to both prediction and observation. Choose the template with the largest shifted Poisson score
+\[
+      \sum_u \big[(x_u+v)\log(\mu_u+v)-(\mu_u+v)\big].
+\]
+This approximates the likelihood with electronic noise. We also keep the sites separate, using one term per site and reducing $v$ from $25F(2.53)^2$ to $F(2.53)^2$.
+
+\input{one-example.tex}
+
+\input{camera-table.tex}
+\aside{Percent correct with a matched library. Both inputs use a 10 nm grid. The first three columns of scores use window sums. The last uses individual sites in the selected six windows. The two six-window measurements cost the same incident dose, but they need not collect the same power.}
+\newpage
+
+\topic{Why the search lost}
+
+The search used a thin screen. The camera sees light scattered by ridges with depth, and adds noise. Keep both layouts fixed. Use a centered beam with $10^9$ incident photons for the count experiments.
+
+\minor{Trace the hardest pair}
+On the thin screen, first replace uniform illumination with a Gaussian field of radius $3\,\mu\mathrm m$. Integrate this field over each square before adding amplitudes. This scalar control uses the untruncated field. Then return to the vector beam of page 36. Compute $J$ on the expected window signals, add the background, and finally include the decoder's variance offset under each square root.
+
+\input{trace-table.tex}
+
+Compare layouts within each row. Scalar values have arbitrary common units. Vector values use expected electrons on the 10 nm grid. The selected pair loses its advantage even before noise. Polarization, depth and the incident field all change, so this comparison cannot isolate a unique cause.
+
+\input{trace-fine.tex}
+
+\minor{Replay the same photons}
+At the selected offset $(84,60)$, the mean over the nine candidate sites is just 72 signal electrons per window. The mean background there is 157 electrons. Knowing that average does not remove the fluctuations. For a fresh set of 73,728 exposures, retain the signal counts and add first the Poisson background and then electronic noise. Update the matched score at each step. Use the same simultaneous readings for the two choices of windows.
+
+\input{ablation-table.tex}
+
+Percent correct. Keeping individual sites preserves the light distribution within each window. The last row differs slightly from page 38 because we used new draws.
+
+Could the scoring approximation explain the ranking? Rescore the billion-photon exposures from page 38. In each window, sum the Poisson probability of each charge times the Gaussian density of the remaining read error. Multiply across windows. For the six-window sums this gives 58.36\% for the selected layout and 78.64\% for tenths.
+
+\aside{Worst-pair and average scores can rank layouts differently. We added these checks after testing and kept both layouts fixed.}
+\newpage
+\topic{What happens to a fixed library?}
+
+Choose among nine copies from the six selected sums at $10^9$ incident photons unless stated otherwise.
+
+\minor{A clean reference with unlimited precision}
+Write $P_r$ for the library vector of predicted fractions after a deletion in copy $r$, $P_0$ for its clean vector and $Q_0$ for the clean test specimen. An ideal calibration would replace $P_r$ by
+\[
+                    \max(0,Q_0+P_r-P_0)
+\]
+component by component. It can remove a baseline error while preserving an incorrect prediction of the change. We give it a noise-free clean measurement only as a diagnostic.
+
+\input{library-table.tex}
+
+Percent correct. Matched predictions use the test conditions. Corrected ones use the ideal clean image. Dashes mark untested cases. Vary only the grid in rows 1--4. The last three start with a smooth centered library at 10 nm. Shift the beam by $(150,-100)$ nm, use the rough contour of Figure 17, or do both.
+
+\input{library-check.tex}
+
+\minor{What could a second exposure do?}
+Subtract two noisy readings taken before and after the edit at equal dose. Choose the nominal predicted change with the smallest weighted squared error. In each window divide the squared error by twice the sum of the nominal clean mean and the read variance for one exposure.
+
+Take the middle deletion on the first rough panel. At half a billion photons, window three gets 4,571 signal electrons before and 4,393 after, in expectation. Its change of $-178$ is close to the smooth prediction of $-193$. Using all six windows at their means, the one-image rule with the full budget picks copy 7. Splitting the budget and using the differences picks copy 5, correctly.
+
+With the smooth library, one view picks 7 in 6,604 of 8,192 noisy trials for this center deletion. At ten times the dose, 8,184 trials pick 7 and the rest pick 1. With the exact rough geometry the rule picks 5 in 7,888 of 8,192 trials at the higher dose.
+
+\input{reference-check.tex}
+
+\aside{Repeating an exposure tests noise. Testing sensitivity to fabrication requires a change of specimen.}
+\newpage
+
+\topic{An equal-dose test on unseen settings}
+
+A clean image could be taken from the same test structure at an earlier stage, or from a second copy believed to be identical. These are different sources of information. Give each decision a total budget of $10^9$ photons across the whole beam. A one-image rule gets all of it. A two-image rule gets half before and half after.
+
+\minor{Hold the decoder fixed}
+We specified eight combinations of nuisance parameters before simulating these settings. In each coordinate split an interval into eight equal parts, randomly permute their midpoints and use each once. Change the nitride index, edge bias, rounding, roughness, correlation length, beam radius, axial focus, lateral position, sensor registration and polarization balance together. Add a fixed site response variation and a random illumination scale per exposure. The intervals and seeds are in the wafer notes. They are stress inputs, with no claim to represent a manufacturing distribution.
+
+Generate a clean image and the nine possible faults at each setting on a 10 nm mesh. For a drifting reference, move the beam by 25 nm at the earlier visit. For a different specimen, keep the optics and the distribution of edge perturbations but draw a new roughness field. Outside the matched control we use just one prediction bank, computed for the centered smooth pattern.
+
+\input{challenge-table.tex}
+
+Mean percent correct over eight settings using six summed windows. The range is the lowest and highest percentage for the selected windows. Every percentage for one setting averages 8,192 draws per copy. Millions of simulated decisions do not give us millions of different specimens.
+
+\input{challenge-result.tex}
+
+\input{refined-check.tex}
+
+\minor{What if nothing is missing?}
+\input{intact.tex}
+
+\aside{A laboratory test would need independently measured arrays and calibration samples, including intact panels and faults outside the library. The wafer notes give the false alarm protocol and full tables.}
+\newpage
+\topic{When a clean panel scores higher}
+
+Take the largest gain over the intact prediction among the nine deletions. Use the rise in log score for one image or half the decrease in weighted squared error for two. With the selected windows at 10 nm, scores to the right of the dashed line trigger an alarm.
+
+\pic{ranking-scores}
+\descr{Figure 19.}{Each row is a setting. Marks give medians and lines run from the 5th to the 95th percentile of 73,728 simulated trials per class. The two rules have different score scales. The total photon budget is the same.}
+
+\input{score-range.tex}
+
+\minor{Separate the effect of a cutoff from the ordering of scores}
+Take a deletion trial and a clean trial. How often does the deletion have the higher score? Compare all $73{,}728^2$ pairs, assigning half credit for ties. Average over eight choices of a common setting, then separately over all 56 ordered choices of different settings.
+
+\input{order-table.tex}
+
+Percentages for a single view and two views of the same panel. Columns compare the settings of the trials. Both prediction and test use the mesh in column one. A winning score can point to the wrong location.
+
+\minor{What an earlier image changes}
+Subtraction cancels a stable background in expectation, so the clean scores for pairs cluster together across settings. Splitting the light and subtracting two noisy readings can make a weak change harder to detect. The two populations now overlap more within each row.
+
+\aside{We added this diagnostic after seeing the 10 nm false alarms. Reusing a trial in many comparisons gives no new observations. The wafer notes vary the target from 0.1\% to 10\%.}
+\newpage
+\topic{Light and current in the same drawing}
+
+Make the ridges from indium tin oxide (ITO), a transparent conductor. Keep the 100 nm cells and 1,200 nm period. Use the same footprint for optical scattering and direct current.
+
+\minor{Measured inputs from an unpatterned film}
+Minenkov and coauthors [29] studied a sputtered film on a silicon wafer with thermal oxide. Their mean ITO and oxide thicknesses were $88\pm1$ and $1009\pm1$ nm. We take the central values. Interpolate the two spectral rows bracketing 632.8 nm in the graded film data [30]. With positive imaginary part for loss, the complex indices at the two surfaces are
+\[
+         n_{\rm top}=1.83946+0.01213i,\qquad
+         n_{\rm bottom}=1.65121+0.02710i.
+\]
+For a tractable depth profile, interpolate the complex index linearly and sample it at the centers of eleven equal layers. Retain the silicon and oxide indices of page 32. We do not fit the original oscillator model or add a surface roughness layer.
+
+\minor{Give the edges a physical size}
+Rasterize each period at 1 nm. Compare the design with two changes in the lateral boundary. For growth or erosion by 2 nm, take a maximum or minimum over a five-by-five neighborhood. For rounded edges use the Gaussian blur of page 36 and apply the threshold with either zero displacement or a new correlated field on this single period. All sidewalls are vertical.
+
+\input{ito-optics.tex}
+
+Unpolarized reflected power in order $(0,1)$, in parts per million of incident power. Illuminate a periodic array normally, without electrical contacts. The table compares the two Fourier rules of page 33. The last column uses the inverse rule and gives the inferred loss $1-R-T$ for $A$ as a percentage, where $T$ is the power entering silicon. This is a residual, so it cannot independently check conservation.
+
+\input{ito-check.tex}
+
+As a check at fixed cutoff, propagate the tangential fields through the slices using matrix exponentials and integrate the dissipated power inside the ITO. For 32 polarized cases including the design at $h=15$, the integrated loss and the residual differ by less than $10^{-8}$ of incident power. This checks energy accounting within one truncated basis. The larger gap between Fourier rules shows why the agreement alone cannot establish the accuracy of a particular diffraction order.
+
+\aside{Sources [29] and [30] describe an unpatterned film. The masks, contacts and simulations are ours. The code includes data attribution and interpolation details.}
+\newpage
+\topic{A bridge where the squares meet}
+
+Take a single motif and let current flow in its plane. The four-wire resistivity in [29] is $(2.3\pm0.4)\times10^{-6}\,\Omega\,\mathrm m$. Its central value divided by the thickness gives $R_{\square}=26.14\,\Omega$ per square. Use this as a uniform sheet resistance. The quoted spread is across samples and measurements. The inferred resistivity already uses the measured thickness.
+
+\minor{Connect the same nine terminals}
+Put a $20\times60$ nm pad inside each filled square in the first and last columns. Center each pad vertically and place it 10 nm from the outside edge. Hold all five left pads at unit potential and all four right pads at zero, throughout the film. Each pair of adjacent conducting pixels sharing a side has conductance $1/R_{\square}$. Impose zero net current at each free pixel, with no current through gaps or corners. Keep the physical edges fixed and divide each pixel into four for a second solve.
+
+\pic{closing-gap}
+\descr{Figure 20.}{Simulated sheet potentials at 1 nm spacing. A floating piece is gray. The insets show the same 24 nm region of $B$ where a point contact becomes a bridge.}
+
+\input{ito-ohms.tex}
+
+The table gives resistance in ohms at 0.5 nm spacing. A dash means no conducting path. Refinement changes the finite estimates by at most 0.41\%. Even the largest discrepancy is small compared with the spread in the input resistivity.
+
+\minor{What one rough example misses}
+Generate 64 more correlated edge fields. Reuse each one on both designs and shift its mean by $-2$, $0$ and $+2$ nm. With rounding and the random field, $A$ connects in every simulation. For $B$, a path appears in 25, 54 and 64 of the respective 64 cases. Sampling half a pixel away leaves every decision unchanged. Eroding each printed mask of $B$ by another 1 nm instead lowers its counts to 18, 51 and 64. Yield would require measurements.
+
+\aside{The edit guarantee allows a single whole cell to change. Moving many edges at once is a different perturbation. At the scale of a narrow bridge, granularity, etch damage or a break in the film could invalidate the continuum prediction.}
+\newpage
+\topic{How the current enters the film}
+
+A through-film electrode fixes the potential at every depth beneath the pad. A metal contact on top forces the current to spread vertically. Here the film is thicker than the width of a pad. How much difference does the entry geometry make?
+
+\minor{A three-dimensional calculation}
+Extrude each mask through 88 nm. Approximate $\nabla\cdot(\sigma\nabla V)=0$ by balancing the flux through every face of a rectangular volume. Put the two adjacent half-volumes in series for the normal current. Insulate the sides, gaps, base and uncovered top. On the top pads let $U$ be the metal potential and $\rho_c$ a specific contact resistance. The current density into the film is $(U-V_{\rm surface})/\rho_c$. For an ideal interface set $V_{\rm surface}=U$.
+
+First take uniform conductivity. Then vary resistivity linearly, with the top 50\% higher than the bottom as suggested by the grading in [29]. Normalize the depth average of conductivity to keep the measured sheet resistance. Use the graded film again with an illustrative $\rho_c=R_{\square}(100\,\mathrm{nm})^2$.
+
+\pic{spreading}
+\descr{Figure 21.}{Graded film, ideal top contacts. Vertical section near the middle of the first row of $A$. The pad potentials are one and zero. The material under a pad is no longer equipotential.}
+
+\input{volume-table.tex}
+
+Resistance in ohms. The first column uses the sheet from page 44. The three top-contact calculations use volumes at most 2 nm wide, fitted to every wall and pad. We omit pristine $B$ because there is still no path. \input{volume-fine.tex}
+
+\minor{When contacts dominate}
+The contact term is a major uncertainty. A different ITO and silver interface [31] gave about $3\,\mathrm{m}\Omega\,\mathrm{cm}^2$. Inserting that value in the model for pristine $A$ gives about 250 megohms. Only two pads on each side reach the spanning component, and each covers just $1{,}200\,\mathrm{nm}^2$. Extrapolating a macroscopic contact measurement to these tiny areas is a stress test.
+
+\aside{We have no specimen, pad calibration or transport data for the narrowest necks. Neither an optical difference nor the existence of a path determines a measured two-terminal resistance.}
+\newpage
+\topic{A connection below the surface}
+
+The top outline of $B$ can match the drawing exactly and the film can still conduct. Let the walls widen as they descend. A point contact in the top outline becomes a bridge below it.
+
+\minor{A controlled change of slope}
+Keep the 88 nm graded conductor and the ideal top contacts. Vary the outward displacement linearly from top to base. Use 16 equal depth bands. At each midpoint round the displacement to the nearest half nanometer and apply the square growth or erosion rule of page 43. Fit the volume mesh to every resulting edge, with lateral intervals at most 2 nm wide and two layers per band. Keep the depth-dependent resistivity of page 45.
+
+\pic{wall-flow}
+\descr{Figure 22.}{Net current crossing a vertical cut between the first two columns of $B$, as a percentage of terminal current per 5.5 nm band. The central line separates the upper and lower halves.}
+
+\input{wall-table.tex}
+
+Offsets in nm, resistances in ohms. The last two columns give reflected power for $B$ in order $(0,1)$, in parts per million. Use the same bands for light, with contacts removed, the optical profile of page 43 sampled at their midpoints and $h=9$. The depth grids differ from those on pages 43 and 45.
+
+\minor{Change the location of the neck}
+In the last two rows the amount of material is identical. Reversing the order of the horizontal sections moves the path from the lower half to the upper half. The contacts remain on top and the resistivity still decreases with depth. \input{wall-check.tex}
+
+\aside{The step profiles test sensitivity to geometry. A conducting path in the grid assumes intact material even at the narrowest neck. A difference between computed intensities does not establish that a camera can locate the neck.}
+\newpage
+\topic{Which side should carry the bridge?}
+
+A current entering from the top has farther to travel to reach a buried connection. In the last two rows of page 46, however, the deeper bridge has the \emph{lower} resistance. Is the difference due to the shapes or to the change in material with depth?
+
+\minor{Hold the metal pads in place}
+Keep the two shapes and the discretization of page 46. Start with a uniform conductor. Then vary the ratio $r$ of the resistivity at the surface to that at the base. At fractional depth $z$ take resistivity proportional to $r(1-z)+z$. For every ratio normalize the mean conductivity over depth to the same value. This keeps the sheet resistance fixed.
+
+\pic{neck-grade}
+\descr{Figure 23.}{Ideal top contacts. Each marker gives one simulated two-terminal resistance of layout $B$. Lines guide the eye. The ratio $2/3$ exchanges the surface and base values of the original profile.}
+
+\input{grade-table.tex}
+
+Resistances in ohms. The last two include the illustrative interface resistance $\rho_c=R_{\square}(100\,\mathrm{nm})^2$. The necks lie on opposite sides of the midplane.
+
+\minor{Two effects in competition}
+\input{grade-check.tex}
+
+\aside{Only the electrical profile varies in the ratio sweep. We do not fit a profile to a wafer, establish a universal crossover or assign a separate optical response to each ratio.}
+\newpage

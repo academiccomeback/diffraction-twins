@@ -1,0 +1,2389 @@
+Diffraction twins · Selected statements and definitions printed by Lean
+=======================================================================
+
+
+Page 2 · The optical measurement and the six minima
+---------------------------------------------------
+
+@Diffraction.Recovery.sites_power_iff : ∀ {D : Type u_1} {A B : Diffraction.Routing.Mask D} [inst : Fintype D],
+  (∀ (k : Diffraction.Recovery.Frequency D),
+      Diffraction.Recovery.power (Diffraction.Recovery.sites A) k =
+        Diffraction.Recovery.power (Diffraction.Recovery.sites B) k) ↔
+    Diffraction.Routing.Homometric A B
+
+def Diffraction.Routing.Cross.{u_1} : {ι : Type u_1} →
+  ι →
+    (Diffraction.Routing.Point ι → Diffraction.Routing.Point ι → Prop) →
+      Diffraction.Routing.Point ι → Diffraction.Routing.Mask ι → Prop :=
+fun {ι} x step w A => ∃ p, Diffraction.Routing.Reach x step A p ∧ p x + 1 = w x
+
+structure Diffraction.Enumeration.Robust.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (x : ι)
+  (w : Diffraction.Routing.Point ι) (A B : Diffraction.Routing.Mask ι) : Prop
+number of parameters: 7
+fields:
+  Diffraction.Enumeration.Robust.positive : ∀ (i : ι), 0 < w i
+  Diffraction.Enumeration.Robust.insideA : A ⊆ Diffraction.Routing.box w
+  Diffraction.Enumeration.Robust.insideB : B ⊆ Diffraction.Routing.box w
+  Diffraction.Enumeration.Robust.same : Diffraction.Routing.Homometric A B
+  Diffraction.Enumeration.Robust.contacts : Diffraction.Routing.Match x w A B
+  Diffraction.Enumeration.Robust.wireBound : 2 ≤ Diffraction.Routing.wire x w A
+  Diffraction.Enumeration.Robust.gapBound : 2 ≤ Diffraction.Routing.gap x Diffraction.Routing.Face w B
+constructor:
+  Diffraction.Enumeration.Robust.mk.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {x : ι}
+    {w : Diffraction.Routing.Point ι} {A B : Diffraction.Routing.Mask ι} (positive : ∀ (i : ι), 0 < w i)
+    (insideA : A ⊆ Diffraction.Routing.box w) (insideB : B ⊆ Diffraction.Routing.box w)
+    (same : Diffraction.Routing.Homometric A B) (contacts : Diffraction.Routing.Match x w A B)
+    (wireBound : 2 ≤ Diffraction.Routing.wire x w A)
+    (gapBound : 2 ≤ Diffraction.Routing.gap x Diffraction.Routing.Face w B) : Diffraction.Enumeration.Robust x w A B
+
+@Diffraction.Atlas.robust_iff : ∀ {w : Diffraction.Routing.Point Diffraction.Enumeration.Manifest.Axis}
+  {A B : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  (∀ (i : Diffraction.Enumeration.Manifest.Axis), 0 < w i) →
+    A ⊆ Diffraction.Routing.box w →
+      B ⊆ Diffraction.Routing.box w →
+        (Diffraction.Enumeration.Robust 0 w A B ↔
+          (∀ (u : Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis),
+              Diffraction.Recovery.power (Diffraction.Recovery.sites A) u =
+                Diffraction.Recovery.power (Diffraction.Recovery.sites B) u) ∧
+            Diffraction.Routing.Match 0 w A B ∧
+              (∀ P ⊆ Diffraction.Routing.box w,
+                  Diffraction.Atlas.distance A P ≤ 1 → Diffraction.Routing.Cross 0 Diffraction.Routing.Face w P) ∧
+                ∀ Q ⊆ Diffraction.Routing.box w,
+                  Diffraction.Atlas.distance B Q ≤ 1 → ¬Diffraction.Routing.Cross 0 Diffraction.Routing.Face w Q)
+
+structure Diffraction.Enumeration.ExactMinima : Prop
+number of parameters: 0
+fields:
+  Diffraction.Enumeration.ExactMinima.plane : IsLeast
+      (Diffraction.Enumeration.sizes fun s x x_1 => Diffraction.Enumeration.Planar s) 54
+  Diffraction.Enumeration.ExactMinima.aligned : IsLeast
+      (Diffraction.Enumeration.sizes Diffraction.Enumeration.AlignedPlanar) 55
+  Diffraction.Enumeration.ExactMinima.spatial : IsLeast
+      (Diffraction.Enumeration.sizes fun s x x_1 => Diffraction.Enumeration.Spatial s) 60
+  Diffraction.Enumeration.ExactMinima.pristine : IsLeast
+      (Diffraction.Enumeration.sizes (Diffraction.Enumeration.spatialAxes 0)) 64
+  Diffraction.Enumeration.ExactMinima.edited : IsLeast
+      (Diffraction.Enumeration.sizes (Diffraction.Enumeration.spatialAxes 1)) 70
+  Diffraction.Enumeration.ExactMinima.corners : IsLeast
+      (Diffraction.Enumeration.sizes Diffraction.Enumeration.spatialCorners) 72
+constructor:
+  Diffraction.Enumeration.ExactMinima.mk
+    (plane : IsLeast (Diffraction.Enumeration.sizes fun s x x_1 => Diffraction.Enumeration.Planar s) 54)
+    (aligned : IsLeast (Diffraction.Enumeration.sizes Diffraction.Enumeration.AlignedPlanar) 55)
+    (spatial : IsLeast (Diffraction.Enumeration.sizes fun s x x_1 => Diffraction.Enumeration.Spatial s) 60)
+    (pristine : IsLeast (Diffraction.Enumeration.sizes (Diffraction.Enumeration.spatialAxes 0)) 64)
+    (edited : IsLeast (Diffraction.Enumeration.sizes (Diffraction.Enumeration.spatialAxes 1)) 70)
+    (corners : IsLeast (Diffraction.Enumeration.sizes Diffraction.Enumeration.spatialCorners) 72) :
+    Diffraction.Enumeration.ExactMinima
+
+Diffraction.Enumeration.result1 : Diffraction.Enumeration.ExactMinima
+
+@Diffraction.Enumeration.minima_bounds : ∀ {s : Diffraction.Enumeration.Manifest.Shape}
+  {A B : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  Diffraction.Enumeration.Robust 0 (Diffraction.Enumeration.Grid.dims s) A B → Diffraction.Enumeration.LowerBounds s A B
+
+@Diffraction.Enumeration.minimizers : ∀ {s : Diffraction.Enumeration.Manifest.Shape}
+  {A B : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  Diffraction.Enumeration.Robust 0 (Diffraction.Enumeration.Grid.dims s) A B → Diffraction.Enumeration.Ties s A B
+
+@Diffraction.Recovery.cell_factor : ∀ {D : Type u_1} [inst : Fintype D] (k : Diffraction.Recovery.Frequency D) (z : ℂ)
+  (a : Diffraction.Recovery.Mask D),
+  ‖z * (Diffraction.Recovery.evaluate k) a‖ ^ 2 = ‖z‖ ^ 2 * Diffraction.Recovery.power a k
+
+@Diffraction.Recovery.comparison : ∀ {D : Type u_1} [inst : Fintype D] {a b : Diffraction.Recovery.Mask D}
+  (k : Diffraction.Recovery.Frequency D) (z : ℂ),
+  z ≠ 0 →
+    ∀ (offset : ℝ),
+      ‖z * (Diffraction.Recovery.evaluate k) a‖ ^ 2 + offset = ‖z * (Diffraction.Recovery.evaluate k) b‖ ^ 2 + offset ↔
+        Diffraction.Recovery.power a k = Diffraction.Recovery.power b k
+
+@Diffraction.Recovery.common_background : ∀ {D : Type u_1} [inst : Fintype D] {A B : Diffraction.Routing.Mask D},
+  Diffraction.Routing.Homometric A B →
+    ∀ (k : Diffraction.Recovery.Frequency D) (z : ℂ) (offset : ℝ),
+      ‖z * (Diffraction.Recovery.evaluate k) (Diffraction.Recovery.sites A)‖ ^ 2 + offset =
+        ‖z * (Diffraction.Recovery.evaluate k) (Diffraction.Recovery.sites B)‖ ^ 2 + offset
+
+
+Page 3 · The 54-site pair and the minimum with a direct sum
+-----------------------------------------------------------
+
+Diffraction.Atlas.plane_counts : Finset.card
+      (Diffraction.Enumeration.Grid.pixels { width := 6, height := 9, depth := 1 } Diffraction.pa) =
+    27 ∧
+  Finset.card (Diffraction.Enumeration.Grid.pixels { width := 6, height := 9, depth := 1 } Diffraction.pb) = 27 ∧
+    (Diffraction.Enumeration.Grid.pixels { width := 6, height := 9, depth := 1 } Diffraction.pa ×ˢ
+            Diffraction.Enumeration.Grid.pixels { width := 6, height := 9, depth := 1 } Diffraction.pa).card =
+        729 ∧
+      (Diffraction.Atlas.lags
+              (Diffraction.Enumeration.Grid.pixels { width := 6, height := 9, depth := 1 } Diffraction.pa)).card =
+          173 ∧
+        (Diffraction.Atlas.pad { width := 6, height := 9, depth := 1 }).volume = 187
+
+Diffraction.Atlas.figure_one : have s := { width := 6, height := 9, depth := 1 };
+(Diffraction.Atlas.pairs s).card = 1431 ∧
+  (Diffraction.Atlas.editSets s (Diffraction.Enumeration.Grid.pixels s Diffraction.pa) false).card = 18 ∧
+    (Diffraction.Atlas.editSets s (Diffraction.Enumeration.Grid.pixels s Diffraction.pb) true).card = 27
+
+Diffraction.Direct.plane_gcd : Irreducible Diffraction.Direct.U ∧
+  IsRelPrime Diffraction.Direct.V Diffraction.Direct.Vr ∧
+    Diffraction.Direct.U ∣ Diffraction.Direct.image 6 9 Diffraction.pa ∧
+      Diffraction.Direct.U ∣ Diffraction.Direct.image 6 9 Diffraction.pb ∧
+        ∀ (D : Diffraction.General.XY),
+          D ∣ Diffraction.Direct.image 6 9 Diffraction.pa →
+            D ∣ Diffraction.Direct.image 6 9 Diffraction.pb → D ∣ Diffraction.Direct.U
+
+def Diffraction.Enumeration.AlignedPlanar : Diffraction.Enumeration.Manifest.Shape →
+  Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis →
+    Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis → Prop :=
+fun s A B =>
+  Diffraction.Enumeration.Planar s ∧
+    Diffraction.Direct.Aligned (Diffraction.Enumeration.projectPlane (Diffraction.Enumeration.orderedMask s A))
+      (Diffraction.Enumeration.projectPlane (Diffraction.Enumeration.orderedMask s B))
+
+@Diffraction.Enumeration.planar_direct : ∀ {s : Diffraction.Enumeration.Manifest.Shape}
+  {A B : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  Diffraction.Enumeration.Robust 0 (Diffraction.Enumeration.Grid.dims s) A B →
+    Diffraction.Enumeration.Planar s → s.volume ≤ 55 → (Diffraction.Enumeration.AlignedPlanar s A B ↔ s.volume = 55)
+
+@Diffraction.Enumeration.planar_classification : ∀ {s : Diffraction.Enumeration.Manifest.Shape}
+  {A B : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  Diffraction.Enumeration.Robust 0 (Diffraction.Enumeration.Grid.dims s) A B →
+    s.depth = 1 → s.volume ≤ 55 → Diffraction.Enumeration.PlanarClasses s A B
+
+
+Page 4 · One edit and the separating frequencies
+------------------------------------------------
+
+@Diffraction.Recovery.theorem2 : ∀ {D : Type u_1} {a b : Diffraction.Recovery.Mask D} [inst : Fintype D],
+  Diffraction.Recovery.Binary a →
+    Diffraction.Recovery.Binary b →
+      ∀ (x y : Diffraction.Recovery.Site D),
+        (∀ (k : Diffraction.Recovery.Frequency D), Diffraction.Recovery.power a k = Diffraction.Recovery.power b k) →
+          (∀ (k : Diffraction.Recovery.Frequency D),
+              Diffraction.Recovery.power (Diffraction.Recovery.toggle a x) k =
+                Diffraction.Recovery.power (Diffraction.Recovery.toggle b y) k) →
+            (∀ (z : Diffraction.Recovery.Site D), a.coeff z = b.coeff (z + (y - x))) ∨
+              ∀ (z : Diffraction.Recovery.Site D), a.coeff z = b.coeff (x + y - z)
+
+@Diffraction.Recovery.single_edit_separates : ∀ {D : Type u_1} {A B : Diffraction.Routing.Mask D}
+  {w : Diffraction.Recovery.Site D} {i : D} [inst : Fintype D] [inst_1 : DecidableEq D]
+  (x y : Diffraction.Recovery.Site D),
+  Diffraction.Routing.Homometric A B →
+    Diffraction.Routing.Cross i Diffraction.Routing.Face w A →
+      ¬Diffraction.Routing.Cross i Diffraction.Routing.Face w B →
+        B ⊆ Diffraction.Routing.box w →
+          ∃ k,
+            Diffraction.Recovery.power (Diffraction.Recovery.toggle (Diffraction.Recovery.sites A) x) k ≠
+              Diffraction.Recovery.power (Diffraction.Recovery.toggle (Diffraction.Recovery.sites B) y) k
+
+Diffraction.Fault.sixth_readings : Diffraction.Fault.planePower Diffraction.pa = 49 ∧
+  Diffraction.Fault.planePower Diffraction.pb = 49 ∧
+    Diffraction.Fault.within Diffraction.plane.vol Diffraction.Fault.planePower Diffraction.pa [36, 43, 57, 64] = true ∧
+      Diffraction.Fault.within Diffraction.plane.vol Diffraction.Fault.planePower Diffraction.pb
+          [37, 39, 48, 52, 61, 63] =
+        true
+
+@Diffraction.Recovery.one_angle_plane : ∀ {w : Diffraction.Recovery.Site (Fin 2)}
+  {A B : Diffraction.Routing.Mask (Fin 2)},
+  (∀ (i : Fin 2), 0 < w i) →
+    Diffraction.Routing.Homometric A B →
+      Diffraction.Routing.Cross 0 Diffraction.Routing.Face w A →
+        ¬Diffraction.Routing.Cross 0 Diffraction.Routing.Face w B →
+          A ⊆ Diffraction.Routing.box w →
+            B ⊆ Diffraction.Routing.box w →
+              ∀ x ∈ Diffraction.Routing.box w,
+                ∀ y ∈ Diffraction.Routing.box w,
+                  Diffraction.Recovery.power (Diffraction.Recovery.toggle (Diffraction.Recovery.sites A) x)
+                      (Diffraction.Recovery.detectorFrequency (Diffraction.Recovery.stride2 w)
+                        Diffraction.Recovery.angle) ≠
+                    Diffraction.Recovery.power (Diffraction.Recovery.toggle (Diffraction.Recovery.sites B) y)
+                      (Diffraction.Recovery.detectorFrequency (Diffraction.Recovery.stride2 w)
+                        Diffraction.Recovery.angle)
+
+@Diffraction.Recovery.one_angle_volume : ∀ {w : Diffraction.Recovery.Site (Fin 3)}
+  {A B : Diffraction.Routing.Mask (Fin 3)},
+  (∀ (i : Fin 3), 0 < w i) →
+    Diffraction.Routing.Homometric A B →
+      Diffraction.Routing.Cross 0 Diffraction.Routing.Face w A →
+        ¬Diffraction.Routing.Cross 0 Diffraction.Routing.Face w B →
+          A ⊆ Diffraction.Routing.box w →
+            B ⊆ Diffraction.Routing.box w →
+              ∀ x ∈ Diffraction.Routing.box w,
+                ∀ y ∈ Diffraction.Routing.box w,
+                  Diffraction.Recovery.power (Diffraction.Recovery.toggle (Diffraction.Recovery.sites A) x)
+                      (Diffraction.Recovery.detectorFrequency (Diffraction.Recovery.stride3 w)
+                        Diffraction.Recovery.angle) ≠
+                    Diffraction.Recovery.power (Diffraction.Recovery.toggle (Diffraction.Recovery.sites B) y)
+                      (Diffraction.Recovery.detectorFrequency (Diffraction.Recovery.stride3 w)
+                        Diffraction.Recovery.angle)
+
+Diffraction.Recovery.Levels.plane_amplitudes : have ζ := Complex.exp (↑Real.pi / 3 * Complex.I);
+(Diffraction.Recovery.evaluate ![0, 1 / 6, 0])
+      (Diffraction.Recovery.sites
+        (Diffraction.Enumeration.Grid.pixels { width := 6, height := 9, depth := 1 } Diffraction.pa)) =
+    7 * ζ ∧
+  (Diffraction.Recovery.evaluate ![0, 1 / 6, 0])
+      (Diffraction.Recovery.sites
+        (Diffraction.Enumeration.Grid.pixels { width := 6, height := 9, depth := 1 } Diffraction.pb)) =
+    5 + 3 * ζ
+
+Diffraction.Recovery.Levels.planeA_exact : Diffraction.Recovery.Levels.Exact Diffraction.Recovery.Levels.Mode.sixth
+  { width := 6, height := 9, depth := 1 } Diffraction.pa (0, 7) 49 Diffraction.Recovery.Levels.planeALevels
+
+Diffraction.Recovery.Levels.planeB_exact : Diffraction.Recovery.Levels.Exact Diffraction.Recovery.Levels.Mode.sixth
+  { width := 6, height := 9, depth := 1 } Diffraction.pb (5, 3) 49 Diffraction.Recovery.Levels.planeBLevels
+
+@Diffraction.Recovery.Levels.plane_margin : ∀ {x y : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 6, height := 9, depth := 1 }) →
+    y ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 6, height := 9, depth := 1 }) →
+      1 ≤
+        |Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 6, height := 9, depth := 1 } Diffraction.pa))
+                x)
+              Diffraction.Recovery.Levels.Mode.sixth.frequency -
+            Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 6, height := 9, depth := 1 } Diffraction.pb))
+                y)
+              Diffraction.Recovery.Levels.Mode.sixth.frequency|
+
+@Diffraction.Recovery.Levels.spatial_margin : ∀ {x y : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 8, height := 4, depth := 2 }) →
+    y ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 8, height := 4, depth := 2 }) →
+      4 ≤
+        |Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 8, height := 4, depth := 2 } Diffraction.va))
+                x)
+              Diffraction.Recovery.Levels.Mode.quarter.frequency -
+            Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 8, height := 4, depth := 2 } Diffraction.vb))
+                y)
+              Diffraction.Recovery.Levels.Mode.quarter.frequency|
+
+@Diffraction.Recovery.Levels.stacked_margin : ∀ {x y : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 6, height := 5, depth := 2 }) →
+    y ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 6, height := 5, depth := 2 }) →
+      4 ≤
+        |Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 6, height := 5, depth := 2 } Diffraction.ta))
+                x)
+              Diffraction.Recovery.Levels.Mode.quarter.frequency -
+            Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 6, height := 5, depth := 2 } Diffraction.tb))
+                y)
+              Diffraction.Recovery.Levels.Mode.quarter.frequency|
+
+@Diffraction.Recovery.Levels.corners_margin : ∀ {x y : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 6, height := 6, depth := 2 }) →
+    y ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 6, height := 6, depth := 2 }) →
+      4 ≤
+        |Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 6, height := 6, depth := 2 } Diffraction.ca))
+                x)
+              Diffraction.Recovery.Levels.Mode.quarter.frequency -
+            Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 6, height := 6, depth := 2 } Diffraction.cb))
+                y)
+              Diffraction.Recovery.Levels.Mode.quarter.frequency|
+
+Diffraction.Recovery.Levels.two_changes : have s := { width := 6, height := 9, depth := 1 };
+Diffraction.Recovery.power (Diffraction.Recovery.Levels.moved s Diffraction.pa 8 6)
+      Diffraction.Recovery.Levels.Mode.sixth.frequency =
+    49 ∧
+  Diffraction.Recovery.power (Diffraction.Recovery.Levels.moved s Diffraction.pb 0 2)
+        Diffraction.Recovery.Levels.Mode.sixth.frequency =
+      49 ∧
+    Diffraction.Recovery.power (Diffraction.Recovery.Levels.moved s Diffraction.pa 8 6)
+          Diffraction.Recovery.Levels.Mode.diagonal.frequency =
+        5 ∧
+      Diffraction.Recovery.power (Diffraction.Recovery.Levels.moved s Diffraction.pb 0 2)
+          Diffraction.Recovery.Levels.Mode.diagonal.frequency =
+        1
+
+
+Page 5 · Independent deletion and addition budgets
+--------------------------------------------------
+
+Diffraction.Family.theorem3 : ∀ (r s : ℕ), 0 < r → 0 < s → Diffraction.Family.Spec r s
+
+@Diffraction.Family.area_counts : ∀ {w h r s : ℕ} {p q : Diffraction.General.XY},
+  0 < w →
+    Diffraction.General.InBox w h p →
+      Diffraction.General.InBox w h q →
+        Diffraction.General.Binary p →
+          Diffraction.General.Binary q →
+            Diffraction.General.corr p = Diffraction.General.corr q →
+              Diffraction.Family.WireAtLeast Diffraction.Barrier.crosses (Diffraction.Family.occupied p) w h r →
+                Diffraction.Family.GapAtLeast Diffraction.Barrier.crosses (Diffraction.Family.occupied q) w h s →
+                  ∀ d ≤ 1, r * (w - d) ≤ (w - s - d) * h
+
+@Diffraction.Family.area_lower : ∀ {w h r s : ℕ} {p q : Diffraction.General.XY},
+  0 < w →
+    0 < r →
+      0 < s →
+        Diffraction.General.InBox w h p →
+          Diffraction.General.InBox w h q →
+            Diffraction.General.Binary p →
+              Diffraction.General.Binary q →
+                Diffraction.General.corr p = Diffraction.General.corr q →
+                  Diffraction.Family.WireAtLeast Diffraction.Barrier.crosses (Diffraction.Family.occupied p) w h r →
+                    Diffraction.Family.GapAtLeast Diffraction.Barrier.crosses (Diffraction.Family.occupied q) w h s →
+                      4 * r * s ≤ w * h ∧
+                        s + 2 ≤ w ∧
+                          ↑r * ↑w * (↑w - 1) / (↑w - ↑s - 1) ≤ ↑w * ↑h ∧
+                            ↑r * (2 * ↑s + 1 + 2 * √(↑s * (↑s + 1))) ≤ ↑w * ↑h
+
+
+Page 6 · Quarter-turn measurement and the noise model
+-----------------------------------------------------
+
+Diffraction.Family.theorem4 : ∀ (r s : ℕ),
+  Odd r →
+    0 < s →
+      ∀ (x y i j : ℕ),
+        4 * ↑s + 2 ≤
+          |Diffraction.General.intensity (Diffraction.Family.toggle (Diffraction.Family.A r s) x y) 0 (1 / 4) -
+              Diffraction.General.intensity (Diffraction.Family.toggle (Diffraction.Family.B r s) i j) 0 (1 / 4)|
+
+Diffraction.Family.quarter_decodes : ∀ (r s : ℕ),
+  Odd r →
+    0 < s →
+      ∀ (z : ℝ),
+        ¬((∃ x y,
+              |Diffraction.General.intensity (Diffraction.Family.toggle (Diffraction.Family.A r s) x y) 0 (1 / 4) - z| <
+                2 * ↑s + 1) ∧
+            ∃ i j,
+              |Diffraction.General.intensity (Diffraction.Family.toggle (Diffraction.Family.B r s) i j) 0 (1 / 4) - z| <
+                2 * ↑s + 1)
+
+@Diffraction.Recovery.Shot.row_correct : ∀ {xs : List Diffraction.Recovery.Shot.Bin} {t n l u d : ℕ}
+  {w : Diffraction.Recovery.Shot.Bin},
+  w ∈ xs → Diffraction.Recovery.Shot.row xs t n w.1 l u d = true → Diffraction.Recovery.Shot.Worst xs t l u d
+
+@Diffraction.Recovery.Shot.fixed_gain : ∀ {t : ℝ},
+  0 < t →
+    ∀ {r s : ℕ},
+      Odd r →
+        0 < s →
+          ∀ (x y i j : ℕ),
+            have a :=
+              Diffraction.General.intensity (Diffraction.Family.toggle (Diffraction.Family.A r s) x y) 0 (1 / 4);
+            have b :=
+              Diffraction.General.intensity (Diffraction.Family.toggle (Diffraction.Family.B r s) i j) 0 (1 / 4);
+            Diffraction.Recovery.Shot.stable t |a - b| a ∧ Diffraction.Recovery.Shot.stable t |a - b| b
+
+@Diffraction.Recovery.Shot.fixed_budget : ∀ {t budget : ℝ},
+  0 < t →
+    ∀ {r s : ℕ},
+      Odd r →
+        0 < s →
+          t * Diffraction.General.intensity (Diffraction.Family.A r s) 0 (1 / 4) ≤ budget → t ≤ budget / (50 * ↑s ^ 2)
+
+Diffraction.Recovery.Shot.plane_16 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.plane 16 4145 10000
+
+Diffraction.Recovery.Shot.plane_64 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.plane 64 3120 10000
+
+Diffraction.Recovery.Shot.plane_128 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.plane 128 2418 10000
+
+Diffraction.Recovery.Shot.plane_2048 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.plane 2048 233 100000
+
+Diffraction.Recovery.Shot.forced_16 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.forced 16 1694 10000
+
+Diffraction.Recovery.Shot.forced_64 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.forced 64 236 10000
+
+Diffraction.Recovery.Shot.forced_128 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.forced 128 245 100000
+
+Diffraction.Recovery.Shot.forced_2048 : Diffraction.Recovery.Shot.LessThan Diffraction.Recovery.Shot.forced 2048
+  1000000000000
+
+Diffraction.Recovery.Shot.repeater_16 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.repeater 16 1537
+  10000
+
+Diffraction.Recovery.Shot.repeater_64 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.repeater 64 196
+  10000
+
+Diffraction.Recovery.Shot.repeater_128 : Diffraction.Recovery.Shot.Rounded Diffraction.Recovery.Shot.repeater 128 176
+  100000
+
+Diffraction.Recovery.Shot.repeater_2048 : Diffraction.Recovery.Shot.LessThan Diffraction.Recovery.Shot.repeater 2048
+  1000000000000
+
+@Diffraction.Recovery.Levels.forced_margin : ∀ {x y : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 7, height := 5, depth := 2 }) →
+    y ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 7, height := 5, depth := 2 }) →
+      4 ≤
+        |Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 7, height := 5, depth := 2 } Diffraction.fa))
+                x)
+              Diffraction.Recovery.Levels.Mode.diagonal.frequency -
+            Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 7, height := 5, depth := 2 } Diffraction.fb))
+                y)
+              Diffraction.Recovery.Levels.Mode.diagonal.frequency|
+
+@Diffraction.Recovery.Levels.repeater_margin : ∀
+  {x y : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 26, height := 9, depth := 1 }) →
+    y ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 26, height := 9, depth := 1 }) →
+      14 ≤
+        |Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 26, height := 9, depth := 1 }
+                    Diffraction.Continuum.Check.repeaterA))
+                x)
+              Diffraction.Recovery.Levels.Mode.quarter.frequency -
+            Diffraction.Recovery.power
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels { width := 26, height := 9, depth := 1 }
+                    Diffraction.Continuum.Check.repeaterB))
+                y)
+              Diffraction.Recovery.Levels.Mode.quarter.frequency|
+
+Diffraction.Recovery.Levels.attained_margins : Diffraction.Recovery.Levels.Attained
+    Diffraction.Recovery.Levels.Mode.sixth { width := 6, height := 9, depth := 1 } Diffraction.pa Diffraction.pb 1 ∧
+  Diffraction.Recovery.Levels.Attained Diffraction.Recovery.Levels.Mode.diagonal { width := 7, height := 5, depth := 2 }
+      Diffraction.fa Diffraction.fb 4 ∧
+    Diffraction.Recovery.Levels.Attained Diffraction.Recovery.Levels.Mode.quarter
+      { width := 26, height := 9, depth := 1 } Diffraction.Continuum.Check.repeaterA
+      Diffraction.Continuum.Check.repeaterB 14
+
+@Diffraction.Recovery.Levels.repeater_tolerance : ∀
+  {x y : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 26, height := 9, depth := 1 }) →
+    y ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 26, height := 9, depth := 1 }) →
+      ∀ (r : ℝ),
+        have a :=
+          Diffraction.Recovery.power
+            (Diffraction.Recovery.toggle
+              (Diffraction.Recovery.sites
+                (Diffraction.Enumeration.Grid.pixels { width := 26, height := 9, depth := 1 }
+                  Diffraction.Continuum.Check.repeaterA))
+              x)
+            Diffraction.Recovery.Levels.Mode.quarter.frequency;
+        have b :=
+          Diffraction.Recovery.power
+            (Diffraction.Recovery.toggle
+              (Diffraction.Recovery.sites
+                (Diffraction.Enumeration.Grid.pixels { width := 26, height := 9, depth := 1 }
+                  Diffraction.Continuum.Check.repeaterB))
+              y)
+            Diffraction.Recovery.Levels.Mode.quarter.frequency;
+        (|r - a| < 7 → |r - a| < |r - b|) ∧ (|r - b| < 7 → |r - b| < |r - a|)
+
+Diffraction.Recovery.Levels.even_failure : (Diffraction.Recovery.evaluate ![0, 1 / 4, 0])
+      (Diffraction.Recovery.sites
+        (Diffraction.Enumeration.Grid.pixels { width := 19, height := 6, depth := 1 }
+          Diffraction.Recovery.Levels.evenA)) =
+    -(Diffraction.Recovery.evaluate ![0, 1 / 4, 0])
+        (Diffraction.Recovery.sites
+          (Diffraction.Enumeration.Grid.pixels { width := 19, height := 6, depth := 1 }
+            Diffraction.Recovery.Levels.evenB)) ∧
+  ∃ x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 19, height := 6, depth := 1 }),
+    ∃ y ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims { width := 19, height := 6, depth := 1 }),
+      Diffraction.Recovery.power
+            (Diffraction.Recovery.toggle
+              (Diffraction.Recovery.sites
+                (Diffraction.Enumeration.Grid.pixels { width := 19, height := 6, depth := 1 }
+                  Diffraction.Recovery.Levels.evenA))
+              x)
+            ![0, 1 / 4, 0] =
+          41 ∧
+        Diffraction.Recovery.power
+            (Diffraction.Recovery.toggle
+              (Diffraction.Recovery.sites
+                (Diffraction.Enumeration.Grid.pixels { width := 19, height := 6, depth := 1 }
+                  Diffraction.Recovery.Levels.evenB))
+              y)
+            ![0, 1 / 4, 0] =
+          41
+
+
+Page 7 · Three-row width
+------------------------
+
+structure Diffraction.Family.Three.Admissible (w g : ℕ) (p q : Diffraction.General.XY) : Prop
+number of parameters: 4
+fields:
+  Diffraction.Family.Three.Admissible.positive : 0 < w
+  Diffraction.Family.Three.Admissible.boxA : Diffraction.General.InBox w 3 p
+  Diffraction.Family.Three.Admissible.boxB : Diffraction.General.InBox w 3 q
+  Diffraction.Family.Three.Admissible.binaryA : Diffraction.General.Binary p
+  Diffraction.Family.Three.Admissible.binaryB : Diffraction.General.Binary q
+  Diffraction.Family.Three.Admissible.ends : ∀ (x y : ℤ),
+      x = 0 ∨ x = ↑w - 1 → Diffraction.General.atXY p x y = Diffraction.General.atXY q x y
+  Diffraction.Family.Three.Admissible.homometric : Diffraction.General.corr p = Diffraction.General.corr q
+  Diffraction.Family.Three.Admissible.full : Diffraction.Family.Three.fullRow w p
+  Diffraction.Family.Three.Admissible.empty : (Diffraction.Family.Three.emptyColumns w q).card = g
+constructor:
+  Diffraction.Family.Three.Admissible.mk {w g : ℕ} {p q : Diffraction.General.XY} (positive : 0 < w)
+    (boxA : Diffraction.General.InBox w 3 p) (boxB : Diffraction.General.InBox w 3 q)
+    (binaryA : Diffraction.General.Binary p) (binaryB : Diffraction.General.Binary q)
+    (ends : ∀ (x y : ℤ), x = 0 ∨ x = ↑w - 1 → Diffraction.General.atXY p x y = Diffraction.General.atXY q x y)
+    (homometric : Diffraction.General.corr p = Diffraction.General.corr q) (full : Diffraction.Family.Three.fullRow w p)
+    (empty : (Diffraction.Family.Three.emptyColumns w q).card = g) : Diffraction.Family.Three.Admissible w g p q
+
+Diffraction.Family.width_attained : ∀ (g : ℕ), Diffraction.Family.W g ∈ Diffraction.Family.widths g
+
+Diffraction.Family.theorem5 : ∀ (g : ℕ),
+  0 < g → 4 * ↑g + 2 + √(8 * ↑g * (↑g + 1)) ≤ ↑(Diffraction.Family.W g) ∧ Diffraction.Family.W g ≤ 7 * g + 5
+
+Diffraction.Family.within_percent : ∀ (g : ℕ), 10000 ≤ g → (7 * ↑g + 5) / ↑(Diffraction.Family.W g) - 1 < 252 / 10000
+
+
+Page 8 · Finite widths and all minimizers through eleven gaps
+-------------------------------------------------------------
+
+Diffraction.Family.rounded_table : [Diffraction.Family.rounded 1, Diffraction.Family.rounded 2,
+    Diffraction.Family.rounded 3, Diffraction.Family.rounded 4, Diffraction.Family.rounded 5,
+    Diffraction.Family.rounded 6, Diffraction.Family.rounded 7, Diffraction.Family.rounded 8,
+    Diffraction.Family.rounded 9, Diffraction.Family.rounded 10, Diffraction.Family.rounded 11] =
+  [10, 17, 24, 31, 38, 45, 52, 58, 65, 72, 79]
+
+Diffraction.Family.RowRecord.profile_count : (List.map (fun z => (Diffraction.Family.RowRecord.profiles z.1 z.2).ncard)
+      Diffraction.Family.RowRecord.requested).sum =
+  285
+
+Diffraction.Family.RowRecord.instrumentation : (List.map Diffraction.Family.RowRecord.Record.count
+        Diffraction.Family.RowRecord.recorded).sum =
+    285 ∧
+  (List.map Diffraction.Family.RowRecord.Record.visits Diffraction.Family.RowRecord.recorded).sum = 159792444017 ∧
+    (List.map Diffraction.Family.RowRecord.Record.leaves Diffraction.Family.RowRecord.recorded).sum = 52 ∧
+      (List.map Diffraction.Family.RowRecord.Record.hits Diffraction.Family.RowRecord.recorded).sum = 22 ∧
+        (Diffraction.Family.RowRecord.recorded.all fun r => r.hits == if r.w = 7 * r.g + 5 then 2 else 0) = true
+
+Diffraction.Family.finite_width : ∀ (g : ℕ), 0 < g → g ≤ 11 → Diffraction.Family.W g = 7 * g + 5
+
+@Diffraction.Family.finite_class : ∀ {w g : ℕ} {p q : Diffraction.General.XY},
+  Diffraction.Family.Three.Admissible w g p q →
+    0 < g →
+      g ≤ 11 →
+        w = Diffraction.Family.W g →
+          Diffraction.Family.SameClass w p q (Diffraction.Family.A 1 g) (Diffraction.Family.B 1 g)
+
+Diffraction.Family.finite_table : ∀ (g : ℕ),
+  0 < g →
+    g ≤ 11 →
+      Diffraction.Family.W g = 7 * g + 5 ∧
+        Diffraction.Family.Three.Admissible (Diffraction.Family.W g) g (Diffraction.Family.A 1 g)
+            (Diffraction.Family.B 1 g) ∧
+          ∀ (p q : Diffraction.General.XY),
+            Diffraction.Family.Three.Admissible (Diffraction.Family.W g) g p q →
+              Diffraction.Family.SameClass (Diffraction.Family.W g) p q (Diffraction.Family.A 1 g)
+                (Diffraction.Family.B 1 g)
+
+Diffraction.Family.orientation_total : ∑ g ∈ Finset.Icc 1 11,
+    (Diffraction.Family.ordered (Diffraction.Family.W g) g).ncard =
+  22
+
+Diffraction.Family.all_hits : (List.map (fun z => (Diffraction.Family.ordered z.1 z.2).ncard)
+      Diffraction.Family.RowRecord.requested).sum =
+  22
+
+@Diffraction.Family.small_mask_unique : ∀ {w h : ℕ}
+  {M N : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  Diffraction.Family.Small.Situation w h M N →
+    w * h ≤ 36 →
+      w = 12 ∧
+        h = 3 ∧
+          Diffraction.Family.SameClass w (Diffraction.Family.Small.asPlane M) (Diffraction.Family.Small.asPlane N)
+            (Diffraction.Family.A 1 1) (Diffraction.Family.B 1 1)
+
+Diffraction.Family.small_seed : Diffraction.Family.Small.Design 12 3 (Diffraction.Family.A 1 1)
+  (Diffraction.Family.B 1 1)
+
+
+Page 9 · Voltage, current and the discrete comparison
+-----------------------------------------------------
+
+def Diffraction.Continuum.Along : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun f d =>
+  MeasureTheory.Integrable d Diffraction.Continuum.edge ∧ ∀ t ∈ Set.Icc 0 1, f t = f 0 + ∫ (x : ℝ) in Set.Icc 0 t, d x
+
+structure Diffraction.Continuum.Admissible (w h : ℕ) (u : Diffraction.Continuum.Potential) : Prop
+number of parameters: 3
+fields:
+  Diffraction.Continuum.Admissible.square : ∀ i < w,
+      ∀ j < h,
+        Diffraction.Continuum.SquareIntegrable (u.value i j) ∧
+          Diffraction.Continuum.SquareIntegrable (u.dx i j) ∧ Diffraction.Continuum.SquareIntegrable (u.dy i j)
+  Diffraction.Continuum.Admissible.horizontal : ∀ j < h,
+      ∀ᵐ (b : ℝ) ∂Diffraction.Continuum.edge, Diffraction.Continuum.Horizontal w u j b
+  Diffraction.Continuum.Admissible.vertical : ∀ i < w,
+      ∀ᵐ (a : ℝ) ∂Diffraction.Continuum.edge, Diffraction.Continuum.Vertical h u i a
+constructor:
+  Diffraction.Continuum.Admissible.mk {w h : ℕ} {u : Diffraction.Continuum.Potential}
+    (square :
+      ∀ i < w,
+        ∀ j < h,
+          Diffraction.Continuum.SquareIntegrable (u.value i j) ∧
+            Diffraction.Continuum.SquareIntegrable (u.dx i j) ∧ Diffraction.Continuum.SquareIntegrable (u.dy i j))
+    (horizontal : ∀ j < h, ∀ᵐ (b : ℝ) ∂Diffraction.Continuum.edge, Diffraction.Continuum.Horizontal w u j b)
+    (vertical : ∀ i < w, ∀ᵐ (a : ℝ) ∂Diffraction.Continuum.edge, Diffraction.Continuum.Vertical h u i a) :
+    Diffraction.Continuum.Admissible w h u
+
+def Diffraction.Continuum.conductance : ℕ → ℕ → Diffraction.Continuum.Conductivity → ℝ :=
+fun w h σ => sInf {E | ∃ u, Diffraction.Continuum.Admissible w h u ∧ Diffraction.Continuum.energy w h σ u = E}
+
+@Diffraction.Continuum.theorem6 : ∀ {r s : ℕ} {ε : ℝ},
+  0 < r →
+    0 < s →
+      0 < ε →
+        ε ≤ 1 →
+          ↑s / (3 * (7 * ↑s + 5) * ε) ≤
+              Diffraction.Continuum.conductanceA r s ε / Diffraction.Continuum.conductanceB r s ε ∧
+            Diffraction.Continuum.conductanceA r s ε / Diffraction.Continuum.conductanceB r s ε ≤ 1 / ε
+
+Diffraction.Continuum.example_lower_bound : 38461.53 ≤
+  Diffraction.Continuum.conductanceA 3 3 (1 / 10 ^ 6) / Diffraction.Continuum.conductanceB 3 3 (1 / 10 ^ 6)
+
+@Diffraction.Continuum.exists_minimum : ∀ {w : ℕ} {σ : Diffraction.Continuum.Conductivity},
+  0 < w →
+    ∀ (h : ℕ),
+      (∀ (i j : ℕ), 0 < σ i j) →
+        ∃ u,
+          Diffraction.Continuum.Admissible w h u ∧
+            Diffraction.Continuum.energy w h σ u = Diffraction.Continuum.conductance w h σ
+
+def Diffraction.Continuum.Stationary : ℕ →
+  ℕ → Diffraction.Continuum.Conductivity → Diffraction.Continuum.Potential → Prop :=
+fun w h σ u =>
+  ∀ (v : Diffraction.Continuum.Potential),
+    Diffraction.Continuum.Admissible w h v →
+      Diffraction.Continuum.gradientPair w h σ u v = Diffraction.Continuum.energy w h σ u
+
+@Diffraction.Continuum.current_eq : ∀ {w h : ℕ} {σ : Diffraction.Continuum.Conductivity}
+  {u v : Diffraction.Continuum.Potential},
+  0 < w →
+    (∀ (i j : ℕ), 0 ≤ σ i j) →
+      Diffraction.Continuum.Admissible w h u →
+        Diffraction.Continuum.Stationary w h σ u →
+          Diffraction.Continuum.Admissible w h v →
+            Diffraction.Continuum.gradientPair w h σ u v = Diffraction.Continuum.conductance w h σ
+
+@Diffraction.Continuum.physical_solution : ∀ {w : ℕ} {σ : Diffraction.Continuum.Conductivity},
+  0 < w →
+    ∀ (h : ℕ),
+      (∀ (i j : ℕ), 0 < σ i j) →
+        ∃ u,
+          Diffraction.Continuum.Admissible w h u ∧
+            Diffraction.Continuum.Stationary w h σ u ∧
+              (∀ i < w,
+                  Diffraction.Continuum.sectionCurrent h σ u i =ᵐ[Diffraction.Continuum.edge] fun x =>
+                    Diffraction.Continuum.conductance w h σ) ∧
+                ∀ (v : Diffraction.Continuum.Potential),
+                  Diffraction.Continuum.Admissible w h v →
+                    Diffraction.Continuum.Stationary w h σ v → Diffraction.Continuum.SameField w h u v
+
+@Diffraction.Continuum.section_ratio : ∀ {w h i : ℕ} {σ : Diffraction.Continuum.Conductivity}
+  {u v : Diffraction.Continuum.Potential} {τ : Diffraction.Continuum.Conductivity} {V : ℝ},
+  V ≠ 0 →
+    (∀ (i j : ℕ), 0 ≤ σ i j) →
+      (∀ (i j : ℕ), 0 ≤ τ i j) →
+        Diffraction.Continuum.Admissible w h u →
+          Diffraction.Continuum.Stationary w h σ u →
+            Diffraction.Continuum.Admissible w h v →
+              Diffraction.Continuum.Stationary w h τ v →
+                i < w →
+                  ∀ᵐ (a : ℝ) ∂Diffraction.Continuum.edge,
+                    Diffraction.Continuum.sectionCurrent h σ (Diffraction.Continuum.drive V u) i a /
+                        Diffraction.Continuum.sectionCurrent h τ (Diffraction.Continuum.drive V v) i a =
+                      Diffraction.Continuum.conductance w h σ / Diffraction.Continuum.conductance w h τ
+
+@Diffraction.Continuum.ratio_rescale : ∀ {w h : ℕ} {σ τ : Diffraction.Continuum.Conductivity} {a : ℝ},
+  0 < w →
+    (∀ (i j : ℕ), 0 ≤ σ i j) →
+      (∀ (i j : ℕ), 0 ≤ τ i j) →
+        0 < a →
+          Diffraction.Continuum.conductance w h (Diffraction.Continuum.rescale a σ) /
+              Diffraction.Continuum.conductance w h (Diffraction.Continuum.rescale a τ) =
+            Diffraction.Continuum.conductance w h σ / Diffraction.Continuum.conductance w h τ
+
+Diffraction.Volume.controls : (Diffraction.Volume.network 17 9 fun x x_1 => 8e-2).conductance = 8e-2 * 9 / 17 ∧
+  (Diffraction.Volume.network 4 5 fun i x => Diffraction.Volume.series_control i).conductance = 5 / (1 + 20 + 2 + 50) ∧
+    (Diffraction.Volume.network 9 4 fun x j => Diffraction.Volume.parallel_control j).conductance =
+      (1 + 3e-3 + 0.7 + 0.2) / 9
+
+@Diffraction.Volume.Reports.diagnostics : ∀ {t : Diffraction.Volume.Reports.Report},
+  t ∈ Diffraction.Volume.Reports.reports →
+    ↑t.currentError / 10 ^ 32 < 3.4 / 10 ^ 6 ∧
+      ↑t.residual / 10 ^ 32 < 1.9 / 10 ^ 14 ∧ |↑t.quotient / 10 ^ 32 - ↑t.energyA / ↑t.energyB| < 1 / 10 ^ 11
+
+Diffraction.Volume.Reports.maxima : (List.map Diffraction.Volume.Reports.Report.currentError
+        Diffraction.Volume.Reports.reports).max? =
+    some 339437713132660720000000000 ∧
+  (List.map Diffraction.Volume.Reports.Report.residual Diffraction.Volume.Reports.reports).max? =
+    some 1798561299892753600
+
+Diffraction.Volume.Check.repeater_1_rounded : |Diffraction.Volume.ratio 26 9 1 Diffraction.Continuum.Check.repeaterA
+        Diffraction.Continuum.Check.repeaterB 1000000 -
+      52139.9| <
+  5e-2
+
+Diffraction.Volume.Check.repeater_32_rounded : |Diffraction.Volume.ratio 26 9 32 Diffraction.Continuum.Check.repeaterA
+        Diffraction.Continuum.Check.repeaterB 1000000 -
+      52711.4| <
+  5e-2
+
+Diffraction.Volume.Check.plane_1_rounded : |Diffraction.Volume.ratio 6 9 1 Diffraction.pa Diffraction.pb 1000000 -
+      66154.5| <
+  5e-2
+
+Diffraction.Volume.Check.plane_64_rounded : |Diffraction.Volume.ratio 6 9 64 Diffraction.pa Diffraction.pb 1000000 -
+      24137.8| <
+  5e-2
+
+@Diffraction.Continuum.section_current_eq : ∀ {w h i : ℕ} {σ : Diffraction.Continuum.Conductivity}
+  {u : Diffraction.Continuum.Potential},
+  (∀ (i j : ℕ), 0 ≤ σ i j) →
+    Diffraction.Continuum.Admissible w h u →
+      Diffraction.Continuum.Stationary w h σ u →
+        i < w →
+          Diffraction.Continuum.sectionCurrent h σ u i =ᵐ[Diffraction.Continuum.edge] fun x =>
+            Diffraction.Continuum.conductance w h σ
+
+@Diffraction.Continuum.drive_minimum : ∀ {w h : ℕ} {σ : Diffraction.Continuum.Conductivity}
+  {u v : Diffraction.Continuum.Potential} (V : ℝ),
+  (∀ (i j : ℕ), 0 ≤ σ i j) →
+    Diffraction.Continuum.Admissible w h u →
+      Diffraction.Continuum.Stationary w h σ u →
+        Diffraction.Continuum.Admissible w h v →
+          Diffraction.Continuum.energy w h σ (Diffraction.Continuum.drive V u) ≤
+            Diffraction.Continuum.energy w h σ (Diffraction.Continuum.drive V v)
+
+@Diffraction.Continuum.minimum_unique : ∀ {w h : ℕ} {σ : Diffraction.Continuum.Conductivity}
+  {u v : Diffraction.Continuum.Potential},
+  (∀ (i j : ℕ), 0 < σ i j) →
+    Diffraction.Continuum.Admissible w h u →
+      Diffraction.Continuum.Admissible w h v →
+        Diffraction.Continuum.energy w h σ u = Diffraction.Continuum.conductance w h σ →
+          Diffraction.Continuum.energy w h σ v = Diffraction.Continuum.conductance w h σ →
+            Diffraction.Continuum.SameField w h u v
+
+@Diffraction.Continuum.conductance_rescale : ∀ {w h : ℕ} {σ : Diffraction.Continuum.Conductivity} {a : ℝ},
+  0 < w →
+    (∀ (i j : ℕ), 0 ≤ σ i j) →
+      0 < a →
+        Diffraction.Continuum.conductance w h (Diffraction.Continuum.rescale a σ) =
+          a * Diffraction.Continuum.conductance w h σ
+
+
+Page 10 · Continuum enclosures from trial fields
+------------------------------------------------
+
+@Diffraction.Continuum.enclosure : ∀ {w h : ℕ} {σA σB : Diffraction.Continuum.Conductivity}
+  {a a' b b' : Diffraction.Continuum.Nodes},
+  0 < w →
+    0 < h →
+      (∀ (i j : ℕ), 0 < σA i j) →
+        (∀ (i j : ℕ), 0 < σB i j) →
+          Diffraction.Continuum.LeftRight w h a →
+            Diffraction.Continuum.BottomTop w h a' →
+              Diffraction.Continuum.LeftRight w h b →
+                Diffraction.Continuum.BottomTop w h b' →
+                  1 / (Diffraction.Continuum.dual w h σA a' * Diffraction.Continuum.primal w h σB b) ≤
+                      Diffraction.Continuum.conductance w h σA / Diffraction.Continuum.conductance w h σB ∧
+                    Diffraction.Continuum.conductance w h σA / Diffraction.Continuum.conductance w h σB ≤
+                      Diffraction.Continuum.primal w h σA a * Diffraction.Continuum.dual w h σB b'
+
+Diffraction.Continuum.Check.strip_1000 : 39.545 ≤
+    Diffraction.Continuum.Check.ratio 12 3 Diffraction.ra Diffraction.rb 1000 ∧
+  Diffraction.Continuum.Check.ratio 12 3 Diffraction.ra Diffraction.rb 1000 ≤ 39.654
+
+Diffraction.Continuum.Check.strip_1000000 : 38671.389 ≤
+    Diffraction.Continuum.Check.ratio 12 3 Diffraction.ra Diffraction.rb 1000000 ∧
+  Diffraction.Continuum.Check.ratio 12 3 Diffraction.ra Diffraction.rb 1000000 ≤ 38743.146
+
+Diffraction.Continuum.Check.repeater_1000 : 53.642 ≤
+    Diffraction.Continuum.conductanceA 3 3 (1 / 1000) / Diffraction.Continuum.conductanceB 3 3 (1 / 1000) ∧
+  Diffraction.Continuum.conductanceA 3 3 (1 / 1000) / Diffraction.Continuum.conductanceB 3 3 (1 / 1000) ≤ 53.852
+
+Diffraction.Continuum.Check.repeater_1000000 : 52657.716 ≤
+    Diffraction.Continuum.conductanceA 3 3 (1 / 1000000) / Diffraction.Continuum.conductanceB 3 3 (1 / 1000000) ∧
+  Diffraction.Continuum.conductanceA 3 3 (1 / 1000000) / Diffraction.Continuum.conductanceB 3 3 (1 / 1000000) ≤
+    52771.199
+
+Diffraction.Continuum.Check.long_1000 : 61.469 ≤
+    Diffraction.Continuum.conductanceA 3 10 (1 / 1000) / Diffraction.Continuum.conductanceB 3 10 (1 / 1000) ∧
+  Diffraction.Continuum.conductanceA 3 10 (1 / 1000) / Diffraction.Continuum.conductanceB 3 10 (1 / 1000) ≤ 61.875
+
+Diffraction.Continuum.Check.long_1000000 : 60584.735 ≤
+    Diffraction.Continuum.conductanceA 3 10 (1 / 1000000) / Diffraction.Continuum.conductanceB 3 10 (1 / 1000000) ∧
+  Diffraction.Continuum.conductanceA 3 10 (1 / 1000000) / Diffraction.Continuum.conductanceB 3 10 (1 / 1000000) ≤
+    60888.061
+
+Diffraction.Continuum.Check.plane_1000 : 1.920 ≤
+    Diffraction.Continuum.Check.ratio 6 9 Diffraction.pa Diffraction.pb 1000 ∧
+  Diffraction.Continuum.Check.ratio 6 9 Diffraction.pa Diffraction.pb 1000 ≤ 27.409
+
+Diffraction.Continuum.Check.plane_1000000 : 1.948 ≤
+    Diffraction.Continuum.Check.ratio 6 9 Diffraction.pa Diffraction.pb 1000000 ∧
+  Diffraction.Continuum.Check.ratio 6 9 Diffraction.pa Diffraction.pb 1000000 ≤ 26422.672
+
+structure Diffraction.Continuum.Transverse (w h : ℕ) (u : Diffraction.Continuum.Potential) : Prop
+number of parameters: 3
+parents:
+  Diffraction.Continuum.Transverse.toLinewise : Diffraction.Continuum.Linewise w h u
+fields:
+  Diffraction.Continuum.Linewise.square : ∀ i < w,
+      ∀ j < h,
+        Diffraction.Continuum.SquareIntegrable (u.value i j) ∧
+          Diffraction.Continuum.SquareIntegrable (u.dx i j) ∧ Diffraction.Continuum.SquareIntegrable (u.dy i j)
+  Diffraction.Continuum.Linewise.horizontal : ∀ j < h,
+      ∀ᵐ (y : ℝ) ∂Diffraction.Continuum.edge,
+        Diffraction.Continuum.Stokes.RowLine w (Diffraction.Continuum.row u.value j) (Diffraction.Continuum.row u.dx j)
+          y
+  Diffraction.Continuum.Linewise.vertical : ∀ i < w,
+      ∀ᵐ (x : ℝ) ∂Diffraction.Continuum.edge, Diffraction.Continuum.Vertical h u i x
+  Diffraction.Continuum.Transverse.bottom : ∀ i < w, ∀ᵐ (x : ℝ) ∂Diffraction.Continuum.edge, u.value i 0 (x, 0) = 0
+  Diffraction.Continuum.Transverse.top : ∀ i < w, ∀ᵐ (x : ℝ) ∂Diffraction.Continuum.edge, u.value i (h - 1) (x, 1) = 1
+constructor:
+  Diffraction.Continuum.Transverse.mk {w h : ℕ} {u : Diffraction.Continuum.Potential}
+    (toLinewise : Diffraction.Continuum.Linewise w h u)
+    (bottom : ∀ i < w, ∀ᵐ (x : ℝ) ∂Diffraction.Continuum.edge, u.value i 0 (x, 0) = 0)
+    (top : ∀ i < w, ∀ᵐ (x : ℝ) ∂Diffraction.Continuum.edge, u.value i (h - 1) (x, 1) = 1) :
+    Diffraction.Continuum.Transverse w h u
+field notation resolution order:
+  Diffraction.Continuum.Transverse, Diffraction.Continuum.Linewise
+
+@Diffraction.Continuum.sobolev_determinant : ∀ {w h : ℕ} {u v : Diffraction.Continuum.Potential},
+  0 < w →
+    0 < h →
+      Diffraction.Continuum.Admissible w h u →
+        Diffraction.Continuum.Transverse w h v →
+          ∑ j ∈ Finset.range h,
+              ∑ i ∈ Finset.range w,
+                ∫ (z : ℝ × ℝ), u.dx i j z * v.dy i j z - u.dy i j z * v.dx i j z ∂Diffraction.Continuum.cell =
+            1
+
+@Diffraction.Continuum.sobolev_lower : ∀ {w h : ℕ} {v : Diffraction.Continuum.Potential}
+  {σ : Diffraction.Continuum.Conductivity},
+  0 < w →
+    0 < h →
+      (∀ (i j : ℕ), 0 < σ i j) →
+        Diffraction.Continuum.Transverse w h v →
+          1 / Diffraction.Continuum.energy w h (Diffraction.Continuum.reciprocal σ) v ≤
+            Diffraction.Continuum.conductance w h σ
+
+@Diffraction.Continuum.sobolev_weighted : ∀ {w h : ℕ} {u v : Diffraction.Continuum.Potential}
+  {σ : Diffraction.Continuum.Conductivity},
+  0 < w →
+    0 < h →
+      (∀ (i j : ℕ), 0 < σ i j) →
+        Diffraction.Continuum.Admissible w h u →
+          Diffraction.Continuum.Transverse w h v →
+            1 ≤
+              Diffraction.Continuum.energy w h σ u *
+                Diffraction.Continuum.energy w h (Diffraction.Continuum.reciprocal σ) v
+
+@Diffraction.Continuum.sobolev_enclosure : ∀ {w h : ℕ} {σA σB : Diffraction.Continuum.Conductivity}
+  {a a' b b' : Diffraction.Continuum.Potential},
+  0 < w →
+    0 < h →
+      (∀ (i j : ℕ), 0 < σA i j) →
+        (∀ (i j : ℕ), 0 < σB i j) →
+          Diffraction.Continuum.Admissible w h a →
+            Diffraction.Continuum.Transverse w h a' →
+              Diffraction.Continuum.Admissible w h b →
+                Diffraction.Continuum.Transverse w h b' →
+                  1 /
+                        (Diffraction.Continuum.energy w h (Diffraction.Continuum.reciprocal σA) a' *
+                          Diffraction.Continuum.energy w h σB b) ≤
+                      Diffraction.Continuum.conductance w h σA / Diffraction.Continuum.conductance w h σB ∧
+                    Diffraction.Continuum.conductance w h σA / Diffraction.Continuum.conductance w h σB ≤
+                      Diffraction.Continuum.energy w h σA a *
+                        Diffraction.Continuum.energy w h (Diffraction.Continuum.reciprocal σB) b'
+
+
+Page 11 · Paths that must change layers
+---------------------------------------
+
+@Diffraction.Atlas.axes_mixed : ∀ {s : Diffraction.Enumeration.Manifest.Shape}
+  {A : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis} {k : ℕ},
+  A ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s) →
+    (Diffraction.Atlas.NeedsAxes s A k ↔
+      ∀ P ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s),
+        Diffraction.Atlas.distance A P ≤ k →
+          (∀ (z : ℤ),
+              ¬Diffraction.Routing.Cross 0 Diffraction.Routing.Face (Diffraction.Enumeration.Grid.dims s)
+                  ({q ∈ P | q 2 = z})) ∧
+            ∀ (y : ℤ),
+              ¬Diffraction.Routing.Cross 0 Diffraction.Routing.Face (Diffraction.Enumeration.Grid.dims s)
+                  ({q ∈ P | q 1 = y}))
+
+Diffraction.Atlas.figure6_mixed : have s := { width := 7, height := 5, depth := 2 };
+∀ P ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s),
+  Diffraction.Atlas.distance (Diffraction.Enumeration.Grid.pixels s Diffraction.fa) P ≤ 1 →
+    Diffraction.Routing.Cross 0 Diffraction.Routing.Face (Diffraction.Enumeration.Grid.dims s) P ∧
+      (∀ (z : ℤ),
+          ¬Diffraction.Routing.Cross 0 Diffraction.Routing.Face (Diffraction.Enumeration.Grid.dims s)
+              ({q ∈ P | q 2 = z})) ∧
+        ∀ (y : ℤ),
+          ¬Diffraction.Routing.Cross 0 Diffraction.Routing.Face (Diffraction.Enumeration.Grid.dims s)
+              ({q ∈ P | q 1 = y})
+
+Diffraction.Atlas.corner_example : have s := { width := 6, height := 6, depth := 2 };
+∀ Q ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s),
+  Diffraction.Atlas.distance (Diffraction.Enumeration.Grid.pixels s Diffraction.cb) Q ≤ 1 →
+    ¬Diffraction.Routing.Cross 0 Diffraction.Routing.Corner (Diffraction.Enumeration.Grid.dims s) Q
+
+Diffraction.Atlas.figure_six : have s := { width := 7, height := 5, depth := 2 };
+(Diffraction.Atlas.pairs s).card = 2415 ∧
+  (Diffraction.Atlas.editSets s (Diffraction.Enumeration.Grid.pixels s Diffraction.fa) false).card = 55 ∧
+    (Diffraction.Atlas.editSets s (Diffraction.Enumeration.Grid.pixels s Diffraction.fb) true).card = 49
+
+Diffraction.Routing.Figure6.base_distances : Diffraction.Routing.wire 0 Diffraction.Routing.Figure6.dims
+      Diffraction.Routing.Figure6.A =
+    2 ∧
+  Diffraction.Routing.gap 0 Diffraction.Routing.Face Diffraction.Routing.Figure6.dims Diffraction.Routing.Figure6.B = 2
+
+Diffraction.Fault.quarter_readings : Diffraction.Fault.forcedPower Diffraction.fa = 50 ∧
+  Diffraction.Fault.forcedPower Diffraction.fb = 50 ∧
+    Diffraction.Fault.within Diffraction.forced.vol Diffraction.Fault.forcedPower Diffraction.fa [37, 49, 53, 65] =
+        true ∧
+      Diffraction.Fault.within Diffraction.forced.vol Diffraction.Fault.forcedPower Diffraction.fb [41, 61] = true
+
+
+Page 12 · Tile replacement and sharpness
+----------------------------------------
+
+@Diffraction.Routing.theorem7 : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {m : ℕ} {x : ι}
+  {w : Diffraction.Routing.Point ι} {A B : Diffraction.Routing.Mask ι},
+  Fintype.card ι ≤ 3 →
+    0 < m →
+      (∀ (i : ι), 0 < w i) →
+        A ⊆ Diffraction.Routing.box w →
+          B ⊆ Diffraction.Routing.box w →
+            Diffraction.Routing.Homometric A B →
+              Diffraction.Routing.Match x w A B → Diffraction.Routing.TileBounds m x w A B
+
+@Diffraction.Routing.gap_lift_fixed : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {m : ℕ} {x : ι}
+  {w : Diffraction.Routing.Point ι} {B : Diffraction.Routing.Mask ι},
+  Fintype.card ι ≤ 3 →
+    0 < m →
+      (∀ (i : ι), 0 < w i) →
+        B ⊆ Diffraction.Routing.box w →
+          ∀ (a : ι),
+            a ≠ x →
+              ∀ (z : ℤ),
+                0 ≤ z ∧ z < Diffraction.Routing.spread m w a →
+                  m *
+                      Diffraction.Routing.gapIn x Diffraction.Routing.Face w
+                        (Diffraction.Routing.fixed a (z / (3 * ↑m))) B ≤
+                    Diffraction.Routing.gapIn x Diffraction.Routing.Corner (Diffraction.Routing.spread m w)
+                      (Diffraction.Routing.fixed a z) (Diffraction.Routing.liftMask m B)
+
+@Diffraction.Routing.Figure6.sharpness : ∀ {m : ℕ},
+  0 < m →
+    Diffraction.Routing.wire 0 (Diffraction.Routing.spread m Diffraction.Routing.Figure6.dims)
+          (Diffraction.Routing.liftMask m Diffraction.Routing.Figure6.A) =
+        2 * m ^ 2 ∧
+      Diffraction.Routing.gap 0 Diffraction.Routing.Corner
+          (Diffraction.Routing.spread m Diffraction.Routing.Figure6.dims)
+          (Diffraction.Routing.liftMask m Diffraction.Routing.Figure6.B) =
+        2 * m
+
+
+Page 13 · Reference and complement measurements
+-----------------------------------------------
+
+@Diffraction.Recovery.theorem8 : ∀ {D : Type u_1} {a b t : Diffraction.Recovery.Mask D}
+  {c : Diffraction.Recovery.Site D} [inst : Fintype D],
+  t ≠ 0 →
+    (∀ (x : Diffraction.Recovery.Site D), t.coeff x = t.coeff (c - x)) →
+      (∀ (k : Diffraction.Recovery.Frequency D), Diffraction.Recovery.power a k = Diffraction.Recovery.power b k) →
+        (∀ (k : Diffraction.Recovery.Frequency D),
+            Diffraction.Recovery.power (a + t) k = Diffraction.Recovery.power (b + t) k) →
+          a = b ∨ ∀ (x : Diffraction.Recovery.Site D), a.coeff x = b.coeff (c - x)
+
+@Diffraction.Recovery.complements_separate : ∀ {D : Type u_1} {A B : Diffraction.Routing.Mask D}
+  {w : Diffraction.Recovery.Site D} {i : D} [inst : Fintype D] [inst_1 : DecidableEq D],
+  Diffraction.Routing.Homometric A B →
+    Diffraction.Routing.Cross i Diffraction.Routing.Face w A →
+      ¬Diffraction.Routing.Cross i Diffraction.Routing.Face w B →
+        A ⊆ Diffraction.Routing.box w →
+          B ⊆ Diffraction.Routing.box w →
+            ∃ k,
+              Diffraction.Recovery.power (Diffraction.Recovery.sites (Diffraction.Routing.box w \ A)) k ≠
+                Diffraction.Recovery.power (Diffraction.Recovery.sites (Diffraction.Routing.box w \ B)) k
+
+@Diffraction.Recovery.two_references : ∀ {D : Type u_1} {a b s t : Diffraction.Recovery.Mask D} [inst : Fintype D],
+  s * Diffraction.Recovery.invert t - t * Diffraction.Recovery.invert s ≠ 0 →
+    (∀ (k : Diffraction.Recovery.Frequency D), Diffraction.Recovery.power a k = Diffraction.Recovery.power b k) →
+      (∀ (k : Diffraction.Recovery.Frequency D),
+          Diffraction.Recovery.power (a + s) k = Diffraction.Recovery.power (b + s) k) →
+        (∀ (k : Diffraction.Recovery.Frequency D),
+            Diffraction.Recovery.power (a + t) k = Diffraction.Recovery.power (b + t) k) →
+          a = b
+
+@Diffraction.Recovery.external_point : ∀ {D : Type u_1} {a b : Diffraction.Recovery.Mask D} [inst : Fintype D]
+  {o : Diffraction.Recovery.Site D} {r : ℝ},
+  r ≠ 0 →
+    ∀ (i : D),
+      (∀ (x : Diffraction.Recovery.Site D), a.coeff x ≠ 0 → o i < x i) →
+        (∀ (x : Diffraction.Recovery.Site D), b.coeff x ≠ 0 → o i < x i) →
+          (∀ (k : Diffraction.Recovery.Frequency D), Diffraction.Recovery.power a k = Diffraction.Recovery.power b k) →
+            (∀ (k : Diffraction.Recovery.Frequency D),
+                Diffraction.Recovery.power (a + AddMonoidAlgebra.single o r) k =
+                  Diffraction.Recovery.power (b + AddMonoidAlgebra.single o r) k) →
+              a = b
+
+def Diffraction.Recovery.pedestal.{u_1} : {D : Type u_1} →
+  [Fintype D] → [DecidableEq D] → Diffraction.Recovery.Site D → ℝ → Diffraction.Recovery.Mask D :=
+fun {D} [Fintype D] [DecidableEq D] w r => ∑ z ∈ Diffraction.Routing.box w, AddMonoidAlgebra.single z r
+
+@Diffraction.Recovery.pedestal_separates : ∀ {D : Type u_1} [inst : Fintype D] {A B : Diffraction.Routing.Mask D}
+  [inst_1 : DecidableEq D] {w : Diffraction.Recovery.Site D} {i : D} {r : ℝ},
+  r ≠ 0 →
+    Diffraction.Routing.Homometric A B →
+      Diffraction.Routing.Cross i Diffraction.Routing.Face w A →
+        ¬Diffraction.Routing.Cross i Diffraction.Routing.Face w B →
+          A ⊆ Diffraction.Routing.box w →
+            B ⊆ Diffraction.Routing.box w →
+              ∃ k,
+                Diffraction.Recovery.power (Diffraction.Recovery.sites A + Diffraction.Recovery.pedestal w r) k ≠
+                  Diffraction.Recovery.power (Diffraction.Recovery.sites B + Diffraction.Recovery.pedestal w r) k
+
+@Diffraction.Recovery.external_point_box : ∀ {D : Type u_1} [inst : Fintype D] {A B : Diffraction.Routing.Mask D}
+  [inst_1 : DecidableEq D] {w o : Diffraction.Recovery.Site D} {r : ℝ},
+  r ≠ 0 →
+    o ∉ Diffraction.Routing.box w →
+      A ⊆ Diffraction.Routing.box w →
+        B ⊆ Diffraction.Routing.box w →
+          Diffraction.Routing.Homometric A B →
+            (∀ (k : Diffraction.Recovery.Frequency D),
+                Diffraction.Recovery.power (Diffraction.Recovery.sites A + AddMonoidAlgebra.single o r) k =
+                  Diffraction.Recovery.power (Diffraction.Recovery.sites B + AddMonoidAlgebra.single o r) k) →
+              A = B
+
+
+Page 14 · Exact image retrieval and its precision cost
+------------------------------------------------------
+
+@Diffraction.Recovery.theorem9 : ∀ {w h : ℕ} {θ : ℝ} {p : Diffraction.General.XY},
+  0 < w →
+    Diffraction.General.Binary p →
+      Diffraction.General.InBox w h p →
+        Real.cos θ = 1 / 4 →
+          have alone := Diffraction.Recovery.rayPower w θ p;
+          have together := Diffraction.Recovery.rayPower w θ (p + Diffraction.Recovery.indexZero);
+          2 ^ (w * h) * (together - alone - 1) = ↑(Diffraction.Recovery.scaledCode w h alone together) ∧
+            Diffraction.Decoder.readBits (w * h) (Diffraction.Recovery.scaledCode w h alone together) =
+                Diffraction.Recovery.pixelBits w p (w * h) ∧
+              Diffraction.Recovery.decodeImage w h alone together = p
+
+@Diffraction.Recovery.figure_readings : ∀ {θ : ℝ},
+  Real.cos θ = 1 / 4 →
+    have A := Diffraction.Recovery.raster 6 Diffraction.Recovery.figureA;
+    have B := Diffraction.Recovery.raster 6 Diffraction.Recovery.figureB;
+    2 ^ 54 * Diffraction.Recovery.rayPower 6 θ A = 8395623394696476 ∧
+      2 ^ 54 * Diffraction.Recovery.rayPower 6 θ B = 8395623394696476 ∧
+        2 ^ 54 * Diffraction.Recovery.rayPower 6 θ (A + Diffraction.Recovery.indexZero) = 33248873585190646 ∧
+          2 ^ 54 * Diffraction.Recovery.rayPower 6 θ (B + Diffraction.Recovery.indexZero) = 41842577522732446 ∧
+            2 ^ 54 * Diffraction.Recovery.contrast 6 θ A = 6838851681012186 ∧
+              2 ^ 54 * Diffraction.Recovery.contrast 6 θ B = 15432555618553986
+
+@Diffraction.Recovery.Exact.rounding_failure : ∀ {θ : ℝ},
+  Real.cos θ = 1 / 4 →
+    have m :=
+      Diffraction.Recovery.Exact.round49
+        (Diffraction.Recovery.contrast 6 θ (Diffraction.Recovery.raster 6 Diffraction.Recovery.figureA));
+    (Diffraction.Decoder.readBits 54 m).length = 54 ∧
+      Diffraction.Recovery.Exact.disagreements (Diffraction.Decoder.readBits 54 m) Diffraction.Recovery.figureA = 20 ∧
+        (Diffraction.Recovery.Exact.trace 54 m).2 = -3
+
+@Diffraction.Recovery.spacing_lower : ∀ {w h : ℕ} {θ : ℝ} {p q : Diffraction.General.XY},
+  0 < w →
+    Real.cos θ = 1 / 4 →
+      Diffraction.General.Binary p →
+        Diffraction.General.InBox w h p →
+          Diffraction.General.Binary q →
+            Diffraction.General.InBox w h q →
+              p ≠ q → 1 / 2 ^ (w * h) ≤ |Diffraction.Recovery.contrast w θ p - Diffraction.Recovery.contrast w θ q|
+
+@Diffraction.Recovery.spacing_upper : ∀ {w h : ℕ},
+  0 < w →
+    0 < h →
+      ∀ (θ : ℝ),
+        ∃ p q,
+          Diffraction.General.Binary p ∧
+            Diffraction.General.InBox w h p ∧
+              Diffraction.General.Binary q ∧
+                Diffraction.General.InBox w h q ∧
+                  p ≠ q ∧
+                    |Diffraction.Recovery.contrast w θ p - Diffraction.Recovery.contrast w θ q| ≤
+                      4 * ↑(w * h) / (2 ^ (w * h) - 1)
+
+@Diffraction.Recovery.spacing_sharp_18 : ∀ {w h : ℕ} {θ : ℝ},
+  0 < w →
+    w * h = 18 →
+      Real.cos θ = 1 / 4 →
+        ∃ p q,
+          Diffraction.General.Binary p ∧
+            Diffraction.General.InBox w h p ∧
+              Diffraction.General.Binary q ∧
+                Diffraction.General.InBox w h q ∧
+                  p ≠ q ∧ |Diffraction.Recovery.contrast w θ p - Diffraction.Recovery.contrast w θ q| = 1 / 2 ^ 18
+
+
+Page 15 · From masks to signed and binary factors
+-------------------------------------------------
+
+@Diffraction.Enumeration.shared_spans : ∀ {ι : Type u_1} [inst : Fintype ι] {A B : Diffraction.Routing.Mask ι},
+  Diffraction.Routing.Homometric A B →
+    ∀ (ha : Finset.Nonempty A) (hb : Finset.Nonempty B) (i : ι),
+      Diffraction.Enumeration.span A ha i = Diffraction.Enumeration.span B hb i
+
+@Diffraction.Enumeration.factor_padded : ∀ {ι : Type u_1} {d : Diffraction.Enumeration.Index ι} {R : Type u_2}
+  [inst : CommRing R] [IsDomain R] {P Q : Diffraction.Enumeration.Poly ι R} [Fintype ι] [UniqueFactorizationMonoid R],
+  Diffraction.Enumeration.Fits d P →
+    Diffraction.Enumeration.Fits d Q →
+      Diffraction.Enumeration.TightPair d P Q →
+        P * (Diffraction.Enumeration.rev d) P = Q * (Diffraction.Enumeration.rev d) Q →
+          Diffraction.Enumeration.ones P = Diffraction.Enumeration.ones Q →
+            Diffraction.Enumeration.ones P ≠ 0 →
+              ∃ u v U V,
+                Diffraction.Enumeration.Factors d P Q u v U V ∧ IsRelPrime V ((Diffraction.Enumeration.rev v) V)
+
+@Diffraction.Enumeration.primitive_factor : ∀ {ι : Type u_1} {P Q : Diffraction.Enumeration.Poly ι ℤ}
+  {a : Diffraction.Enumeration.Index ι}, MvPolynomial.coeff a (P * Q) = 1 → Diffraction.Enumeration.Primitive P
+
+@Diffraction.Enumeration.signed_and_parity : ∀ {ι : Type u_1} {x : ι} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {w : Diffraction.Routing.Point ι} {A B : Diffraction.Routing.Mask ι},
+  Diffraction.Enumeration.Problem x w A B →
+    ∃ u v U V,
+      Diffraction.Enumeration.Factors (Diffraction.Enumeration.cap w) (Diffraction.Enumeration.code ℤ A)
+          (Diffraction.Enumeration.code ℤ B) u v U V ∧
+        Diffraction.Enumeration.Primitive U ∧
+          Diffraction.Enumeration.Primitive V ∧
+            IsRelPrime V ((Diffraction.Enumeration.rev v) V) ∧
+              Diffraction.Enumeration.Restrictions x u v U V ∧
+                Diffraction.Enumeration.Factors (Diffraction.Enumeration.cap w)
+                    (Diffraction.Enumeration.code Diffraction.Enumeration.Bit A)
+                    (Diffraction.Enumeration.code Diffraction.Enumeration.Bit B) u v (Diffraction.Enumeration.parity U)
+                    (Diffraction.Enumeration.parity V) ∧
+                  Diffraction.Enumeration.Restrictions x u v (Diffraction.Enumeration.parity U)
+                    (Diffraction.Enumeration.parity V)
+
+@Diffraction.Enumeration.covered : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {x : ι}
+  {w : Diffraction.Routing.Point ι} {A B : Diffraction.Routing.Mask ι},
+  Diffraction.Enumeration.Problem x w A B → (A, B) ∈ Diffraction.Enumeration.outputs x w
+
+
+Page 16 · Line groups, bands and two-dimensional sections
+---------------------------------------------------------
+
+@Diffraction.Enumeration.Problem.lines : ∀ {ι : Type u_1} {u v : Diffraction.Enumeration.Index ι}
+  {U V : Diffraction.Enumeration.Poly ι ℤ} {x : ι} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {w : Diffraction.Routing.Point ι} {A B : Diffraction.Routing.Mask ι},
+  Diffraction.Enumeration.Problem x w A B →
+    Diffraction.Enumeration.Factors (Diffraction.Enumeration.cap w) (Diffraction.Enumeration.code ℤ A)
+        (Diffraction.Enumeration.code ℤ B) u v U V →
+      (∀ (i : ι),
+          Diffraction.Enumeration.Along i v →
+            i = x ∧
+              Diffraction.Enumeration.LineJob (Diffraction.Enumeration.cap w) i (Diffraction.Enumeration.code ℤ A)
+                (Diffraction.Enumeration.code ℤ B)) ∧
+        ∀ (i : ι),
+          Diffraction.Enumeration.Along i u →
+            Diffraction.Enumeration.LineJob (Diffraction.Enumeration.cap w) i (Diffraction.Enumeration.code ℤ A)
+              (Diffraction.Enumeration.code ℤ (Diffraction.Enumeration.inverted w B))
+
+@Diffraction.Enumeration.Problem.plane_jobs : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {x i : ι}
+  {w : Diffraction.Routing.Point ι} {A B : Diffraction.Routing.Mask ι} {u v : Diffraction.Enumeration.Index ι}
+  {U V : Diffraction.Enumeration.Poly ι ℤ},
+  Diffraction.Enumeration.Problem x w A B →
+    Diffraction.Enumeration.Factors (Diffraction.Enumeration.cap w) (Diffraction.Enumeration.code ℤ A)
+        (Diffraction.Enumeration.code ℤ B) u v U V →
+      w i = 2 →
+        (v i = 0 ∧
+            ∀ j < 2,
+              Diffraction.Routing.Homometric (Diffraction.Enumeration.plane i (↑j) A)
+                (Diffraction.Enumeration.plane i (↑j) B)) ∨
+          u i = 0 ∧
+            ∀ j < 2,
+              Diffraction.Routing.Homometric (Diffraction.Enumeration.plane i (↑j) A)
+                (Diffraction.Enumeration.plane i (1 - ↑j) B)
+
+@Diffraction.Enumeration.fixed_lag : ∀ {ι : Type u_1} {i : ι} {k : ℕ} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {w t : Diffraction.Routing.Point ι} {A B : Diffraction.Routing.Mask ι},
+  A ⊆ Diffraction.Routing.box w →
+    B ⊆ Diffraction.Routing.box w →
+      Diffraction.Enumeration.Bands (Diffraction.Enumeration.cap w) i k
+          (Diffraction.Enumeration.code Diffraction.Enumeration.Bit A)
+          (Diffraction.Enumeration.code Diffraction.Enumeration.Bit B) →
+        w i - ↑k ≤ |t i| → Diffraction.Routing.correlation A t = Diffraction.Routing.correlation B t
+
+
+Page 17 · Exhaustive classification and recorded engine totals
+--------------------------------------------------------------
+
+@Diffraction.Enumeration.Manifest.coverage : ∀ {w : Diffraction.Routing.Point Diffraction.Enumeration.Manifest.Axis}
+  {A B : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis} {spatial : Bool} {lo hi : ℕ},
+  Diffraction.Enumeration.Robust 0 w A B →
+    Diffraction.Enumeration.Joint w A B →
+      Diffraction.Enumeration.Manifest.Model spatial w →
+        lo ≤ (Diffraction.Enumeration.Manifest.shape w).volume →
+          (Diffraction.Enumeration.Manifest.shape w).volume ≤ hi →
+            Diffraction.Enumeration.Manifest.shape w ∈ Diffraction.Enumeration.Manifest.boxes spatial lo hi ∧
+              (A, B) ∈ Diffraction.Enumeration.outputs 0 w ∧
+                ∃ u v U V,
+                  Diffraction.Enumeration.Manifest.Assigned w u v ∧
+                    Diffraction.Enumeration.Factors (Diffraction.Enumeration.cap w) (Diffraction.Enumeration.code ℤ A)
+                        (Diffraction.Enumeration.code ℤ B) u v U V ∧
+                      Diffraction.Enumeration.Factors (Diffraction.Enumeration.cap w)
+                          (Diffraction.Enumeration.code Diffraction.Enumeration.Bit A)
+                          (Diffraction.Enumeration.code Diffraction.Enumeration.Bit B) u v
+                          (Diffraction.Enumeration.parity U) (Diffraction.Enumeration.parity V) ∧
+                        Diffraction.Enumeration.Restrictions 0 u v (Diffraction.Enumeration.parity U)
+                            (Diffraction.Enumeration.parity V) ∧
+                          (∀ (s : Finset Diffraction.Enumeration.Manifest.Axis),
+                              Diffraction.Enumeration.Flat s v →
+                                Diffraction.Enumeration.Grouped (Diffraction.Enumeration.cap w) s
+                                  (Diffraction.Enumeration.code ℤ A) (Diffraction.Enumeration.code ℤ B)) ∧
+                            ∀ (s : Finset Diffraction.Enumeration.Manifest.Axis),
+                              Diffraction.Enumeration.Flat s u →
+                                Diffraction.Enumeration.Grouped (Diffraction.Enumeration.cap w) s
+                                  (Diffraction.Enumeration.code ℤ A)
+                                  (Diffraction.Enumeration.code ℤ (Diffraction.Enumeration.inverted w B))
+
+Diffraction.Enumeration.Manifest.spatial_split : have jobs :=
+  List.flatMap
+    (fun s => List.map (Diffraction.Enumeration.Manifest.full s) (Diffraction.Enumeration.Manifest.factors s))
+    (Diffraction.Enumeration.Manifest.boxes true 1 72);
+List.count false jobs = 1044 ∧
+  List.count true jobs = 38 ∧
+    (List.map (fun s => (Diffraction.Enumeration.Manifest.axes s).length)
+          (Diffraction.Enumeration.Manifest.boxes true 1 72)).sum =
+      76
+
+@Diffraction.Enumeration.classification : ∀ {s : Diffraction.Enumeration.Manifest.Shape}
+  {A B : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  A ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s) →
+    B ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s) →
+      (s.volume ≤ if min s.height s.depth = 1 then 55 else 72) →
+        (Diffraction.Enumeration.Robust 0 (Diffraction.Enumeration.Grid.dims s) A B ∧
+            Diffraction.Enumeration.Joint (Diffraction.Enumeration.Grid.dims s) A B ↔
+          ∃! x, Diffraction.Enumeration.Represented s A B x)
+
+@Diffraction.Enumeration.sorted_classification : ∀ {s : Diffraction.Enumeration.Manifest.Shape}
+  {A B : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  A ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s) →
+    B ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s) →
+      s.depth ≤ s.height →
+        (s.volume ≤ if s.depth = 1 then 55 else 72) →
+          (Diffraction.Enumeration.Robust 0 (Diffraction.Enumeration.Grid.dims s) A B ∧
+              Diffraction.Enumeration.Joint (Diffraction.Enumeration.Grid.dims s) A B ↔
+            (Diffraction.Enumeration.Grid.encode s A, Diffraction.Enumeration.Grid.encode s B) ∈
+              Diffraction.Atlas.atlas s)
+
+@Diffraction.Enumeration.Survey.all_pairs : ∀ {n : ℕ} {u : Diffraction.Enumeration.Survey.Pair},
+  u ∈ Diffraction.Enumeration.Survey.pairs n ↔ Diffraction.Enumeration.Survey.Valid n u
+
+@Diffraction.Enumeration.Survey.all_classes : ∀ {n : ℕ} (T : Finset Diffraction.Enumeration.Survey.Pair),
+  T ∈ Diffraction.Enumeration.Survey.classes n ↔
+    ∃ u,
+      Diffraction.Enumeration.Survey.Valid n u ∧
+        ∀ (v : Diffraction.Enumeration.Survey.Pair),
+          v ∈ T ↔ Diffraction.Enumeration.Survey.Valid n v ∧ Diffraction.Enumeration.Survey.Equivalent v u
+
+Diffraction.Enumeration.Survey.table : List.map Diffraction.Enumeration.Survey.statistics [54, 55, 60, 64, 66, 70, 72] =
+  [{ classes := 1, orientations := 4, axes := 0, survive := 0, cornersOff := 0, cornerSafe := 0 },
+    { classes := 1, orientations := 4, axes := 0, survive := 0, cornersOff := 0, cornerSafe := 0 },
+    { classes := 4, orientations := 16, axes := 0, survive := 0, cornersOff := 0, cornerSafe := 0 },
+    { classes := 8, orientations := 46, axes := 1, survive := 0, cornersOff := 0, cornerSafe := 0 },
+    { classes := 1, orientations := 4, axes := 0, survive := 0, cornersOff := 1, cornerSafe := 0 },
+    { classes := 66, orientations := 508, axes := 47, survive := 1, cornersOff := 0, cornerSafe := 0 },
+    { classes := 181, orientations := 1324, axes := 44, survive := 0, cornersOff := 3, cornerSafe := 1 }]
+
+Diffraction.Enumeration.Survey.totals : (List.map (fun n => (Diffraction.Enumeration.Survey.classes n).card)
+        Diffraction.Atlas.volumes).sum =
+    262 ∧
+  (List.map (fun n => (Diffraction.Enumeration.Survey.pairs n).card) Diffraction.Atlas.volumes).sum = 1906
+
+@Diffraction.Enumeration.Records.planar_jobs : ∀ {s : Diffraction.Enumeration.Manifest.Shape},
+  s ∈ Diffraction.Enumeration.Manifest.boxes false 1 55 →
+    ∀ {k : Diffraction.Enumeration.Records.Key},
+      k ∈ Diffraction.Enumeration.Records.jobs s →
+        ∃! t, t ∈ Diffraction.Enumeration.Records.planar ∧ t.main.key = k ∧ Diffraction.Enumeration.Records.Agrees t
+
+@Diffraction.Enumeration.Records.spatial_jobs : ∀ {s : Diffraction.Enumeration.Manifest.Shape},
+  s ∈ Diffraction.Enumeration.Manifest.boxes true 1 72 →
+    ∀ {k : Diffraction.Enumeration.Records.Key},
+      k ∈ Diffraction.Enumeration.Records.jobs s →
+        ∃! t, t ∈ Diffraction.Enumeration.Records.spatial ∧ t.main.key = k ∧ Diffraction.Enumeration.Records.Agrees t
+
+Diffraction.Enumeration.Records.recorded_counts : Diffraction.Enumeration.Records.bands.length = 619 ∧
+  Diffraction.Enumeration.Records.lines.length = 93 ∧
+    (List.map (fun t => t.main.generated) Diffraction.Enumeration.Records.bands).sum = 323660392 ∧
+      (List.map (fun t => t.main.examined) Diffraction.Enumeration.Records.bands).sum = 49856283444 ∧
+        (List.map (fun t => t.main.generated) Diffraction.Enumeration.Records.lines).sum = 506772884
+
+Diffraction.Enumeration.Records.recorded_hits : (List.map (fun t => t.main.hits.length)
+        Diffraction.Enumeration.Records.planar).sum =
+    14 ∧
+  (List.map (fun t => t.independent.hits.length) Diffraction.Enumeration.Records.planar).sum = 14 ∧
+    (List.map (fun t => t.main.hits.length) Diffraction.Enumeration.Records.spatial).sum = 2153 ∧
+      (List.map (fun t => t.independent.hits.length) Diffraction.Enumeration.Records.spatial).sum = 1342 ∧
+        (List.map (fun q => q.hits.length) Diffraction.Enumeration.Records.controls).sum = 36
+
+
+Page 18 · From encodings to sites and displacements
+---------------------------------------------------
+
+@Diffraction.Enumeration.Grid.pixels_encode : ∀ {s : Diffraction.Enumeration.Manifest.Shape}
+  {A : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  A ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s) →
+    Diffraction.Enumeration.Grid.pixels s (Diffraction.Enumeration.Grid.encode s A) = A
+
+@Diffraction.Enumeration.Grid.encode_pixels : ∀ {s : Diffraction.Enumeration.Manifest.Shape} {r : ℕ},
+  r < 2 ^ s.volume → Diffraction.Enumeration.Grid.encode s (Diffraction.Enumeration.Grid.pixels s r) = r
+
+@Diffraction.Recovery.stride2_inj : ∀ {w : Diffraction.Recovery.Site (Fin 2)},
+  (∀ (i : Fin 2), 0 < w i) →
+    Set.InjOn ⇑(Diffraction.Recovery.lagNumber (Diffraction.Recovery.stride2 w))
+      {u | Diffraction.Recovery.SignedRange w u}
+
+@Diffraction.Recovery.stride3_inj : ∀ {w : Diffraction.Recovery.Site (Fin 3)},
+  (∀ (i : Fin 3), 0 < w i) →
+    Set.InjOn ⇑(Diffraction.Recovery.lagNumber (Diffraction.Recovery.stride3 w))
+      {u | Diffraction.Recovery.SignedRange w u}
+
+
+Page 19 · Returns and exact identification
+------------------------------------------
+
+Diffraction.Returns.result10 : (∀ a ∈ Diffraction.Returns.labels 3,
+    ∀ b ∈ Diffraction.Returns.labels 3, Diffraction.Returns.sameLight a b → a = b ∨ a.2 = ∅ ∧ b.2 = ∅) ∧
+  (∀ (E G : Diffraction.Returns.Pattern), Diffraction.Returns.ReturnPair E G ↔ (E, G) ∈ Diffraction.Returns.twins) ∧
+    Diffraction.Returns.twins.card = 12 ∧
+      (∀ (E G : Diffraction.Returns.Pattern),
+          (E, G) ∈ Diffraction.Returns.twins → Finset.card E = 4 ∧ Finset.card G = 4) ∧
+        (∀ (E G : Diffraction.Returns.Pattern),
+            Diffraction.Returns.ReturnPair E G ∧ Diffraction.Returns.Keeps E G ↔ (E, G) ∈ Diffraction.Returns.working) ∧
+          Diffraction.Returns.working.card = 2
+
+Diffraction.Returns.identify_coordinates : ∀ (a b : Bool) {P Q : Diffraction.General.Changes},
+  P ∈ Diffraction.General.possible 6 9 3 →
+    Q ∈ Diffraction.General.possible 6 9 3 →
+      (∀ (u v : ℝ),
+          Diffraction.General.intensity
+              (Diffraction.General.editedMask (Diffraction.Returns.sheet (Diffraction.Returns.initial a)) P) u v =
+            Diffraction.General.intensity
+              (Diffraction.General.editedMask (Diffraction.Returns.sheet (Diffraction.Returns.initial b)) Q) u v) →
+        a = b ∧ P = Q ∨ P = ∅ ∧ Q = ∅
+
+Diffraction.Returns.spectra_three : (Finset.image Diffraction.Returns.spectrum (Diffraction.Returns.labels 3)).card =
+  52579
+
+Diffraction.Returns.spectra_four : (Finset.image Diffraction.Returns.spectrum (Diffraction.Returns.labels 4)).card =
+  685069
+
+Diffraction.Direct.changed_spectrum : Diffraction.General.intensity (Diffraction.Direct.image 6 9 Diffraction.pa) 0
+      (1 / 2) =
+    121 ∧
+  Diffraction.General.intensity
+        (Diffraction.Returns.sheet (Diffraction.Returns.paint false Diffraction.Direct.firstEdits)) 0 (1 / 2) =
+      81 ∧
+    Diffraction.General.intensity (Diffraction.Direct.image 6 9 Diffraction.pb) 0 (1 / 2) = 121 ∧
+      Diffraction.General.intensity
+          (Diffraction.Returns.sheet (Diffraction.Returns.paint true Diffraction.Direct.secondEdits)) 0 (1 / 2) =
+        81
+
+Diffraction.Direct.delete_tile : (Diffraction.Direct.marks 5 11 Diffraction.sa).Perm
+    ([(0, 0), (1, 1), (2, 3)] ++ Diffraction.Direct.reducedA) ∧
+  (Diffraction.Direct.marks 5 11 Diffraction.sb).Perm ([(2, 3), (1, 2), (0, 0)] ++ Diffraction.Direct.reducedB) ∧
+    Diffraction.Direct.reducedA.Nodup ∧
+      Diffraction.Direct.reducedB.Nodup ∧
+        Diffraction.Direct.reducedA.length = 21 ∧
+          Diffraction.Direct.reducedB.length = 21 ∧
+            ∀ (u v : ℝ),
+              Diffraction.General.intensity (Diffraction.Direct.poly Diffraction.Direct.reducedA) u v =
+                Diffraction.General.intensity (Diffraction.Direct.poly Diffraction.Direct.reducedB) u v
+
+
+Page 20 · RMS distance and the decoding boundary
+------------------------------------------------
+
+@Diffraction.General.grid_parseval : ∀ {w h : ℕ} {p q : Diffraction.General.XY},
+  1 ≤ w →
+    1 ≤ h →
+      Diffraction.General.InBox w h p →
+        Diffraction.General.InBox w h q →
+          Diffraction.General.meanSq (Diffraction.General.gridIntensity w h p)
+              (Diffraction.General.gridIntensity w h q) =
+            ↑(Diffraction.General.energy (Diffraction.General.corr p - Diffraction.General.corr q))
+
+Diffraction.General.integral_parseval : ∀ (p q : Diffraction.General.XY),
+  ∫ (v : ℝ) (u : ℝ) in 0..1, (Diffraction.General.intensity p u v - Diffraction.General.intensity q u v) ^ 2 =
+    ↑(Diffraction.General.energy (Diffraction.General.corr p - Diffraction.General.corr q))
+
+@Diffraction.General.grid_eq_integral : ∀ {w h : ℕ} {p q : Diffraction.General.XY},
+  1 ≤ w →
+    1 ≤ h →
+      Diffraction.General.InBox w h p →
+        Diffraction.General.InBox w h q →
+          Diffraction.General.meanSq (Diffraction.General.gridIntensity w h p)
+              (Diffraction.General.gridIntensity w h q) =
+            ∫ (v : ℝ) (u : ℝ) in 0..1, (Diffraction.General.intensity p u v - Diffraction.General.intensity q u v) ^ 2
+
+Diffraction.Margin.table : (Diffraction.Margin.Minimum 1 0 28 ∧
+    Diffraction.Margin.Minimum 1 1 24 ∧ Diffraction.Margin.Minimum 1 2 16) ∧
+  (Diffraction.Margin.Minimum 2 0 20 ∧ Diffraction.Margin.Minimum 2 1 20 ∧ Diffraction.Margin.Minimum 2 2 8) ∧
+    Diffraction.Margin.Minimum 3 0 20 ∧ Diffraction.Margin.Minimum 3 1 20 ∧ Diffraction.Margin.Minimum 3 2 8
+
+Diffraction.Margin.sharp_thresholds : Diffraction.Margin.Boundary 1 2 ∧
+  Diffraction.Margin.Boundary 2 √2 ∧ Diffraction.Margin.Boundary 3 √2
+
+
+Page 21 · The construction at arbitrary edit budget
+---------------------------------------------------
+
+structure Diffraction.General.Design (w h k : ℕ) (p : Bool → Diffraction.General.XY) : Prop
+number of parameters: 4
+fields:
+  Diffraction.General.Design.binary : ∀ (b : Bool), Diffraction.General.Binary (p b)
+  Diffraction.General.Design.box : ∀ (b : Bool), Diffraction.General.InBox w h (p b)
+  Diffraction.General.Design.contacts : ∀ (x y : ℤ),
+      x = 0 ∨ x = ↑w - 1 → Diffraction.General.atXY (p false) x y = Diffraction.General.atXY (p true) x y
+  Diffraction.General.Design.diffraction : ∀ (u v : ℝ),
+      Diffraction.General.intensity (p false) u v = Diffraction.General.intensity (p true) u v
+  Diffraction.General.Design.wire : ∀ E ∈ Diffraction.General.possible w h k,
+      Diffraction.Barrier.crosses (Diffraction.General.occupied (Diffraction.General.editedMask (p false) E)) w
+  Diffraction.General.Design.gap : ∀ E ∈ Diffraction.General.possible w h k,
+      ¬Diffraction.Family.diagCrosses (Diffraction.General.occupied (Diffraction.General.editedMask (p true) E)) w
+  Diffraction.General.Design.separation : ∀ (a b : Diffraction.General.Label w h k),
+      a ≠ b →
+        ¬(Diffraction.General.clean a ∧ Diffraction.General.clean b) →
+          √2 * ↑k < Diffraction.General.rms (Diffraction.General.signal p a) (Diffraction.General.signal p b)
+  Diffraction.General.Design.correct : ∀ (a : Diffraction.General.Label w h k)
+      (reading : Diffraction.General.Grid w h → ℝ),
+      Diffraction.General.rms reading (Diffraction.General.signal p a) ≤ ↑k / √2 →
+        Diffraction.General.decode (Diffraction.General.signal p) Diffraction.General.clean reading =
+          Diffraction.General.report Diffraction.General.clean a
+constructor:
+  Diffraction.General.Design.mk {w h k : ℕ} {p : Bool → Diffraction.General.XY}
+    (binary : ∀ (b : Bool), Diffraction.General.Binary (p b)) (box : ∀ (b : Bool), Diffraction.General.InBox w h (p b))
+    (contacts :
+      ∀ (x y : ℤ), x = 0 ∨ x = ↑w - 1 → Diffraction.General.atXY (p false) x y = Diffraction.General.atXY (p true) x y)
+    (diffraction :
+      ∀ (u v : ℝ), Diffraction.General.intensity (p false) u v = Diffraction.General.intensity (p true) u v)
+    (wire :
+      ∀ E ∈ Diffraction.General.possible w h k,
+        Diffraction.Barrier.crosses (Diffraction.General.occupied (Diffraction.General.editedMask (p false) E)) w)
+    (gap :
+      ∀ E ∈ Diffraction.General.possible w h k,
+        ¬Diffraction.Family.diagCrosses (Diffraction.General.occupied (Diffraction.General.editedMask (p true) E)) w)
+    (separation :
+      ∀ (a b : Diffraction.General.Label w h k),
+        a ≠ b →
+          ¬(Diffraction.General.clean a ∧ Diffraction.General.clean b) →
+            √2 * ↑k < Diffraction.General.rms (Diffraction.General.signal p a) (Diffraction.General.signal p b))
+    (correct :
+      ∀ (a : Diffraction.General.Label w h k) (reading : Diffraction.General.Grid w h → ℝ),
+        Diffraction.General.rms reading (Diffraction.General.signal p a) ≤ ↑k / √2 →
+          Diffraction.General.decode (Diffraction.General.signal p) Diffraction.General.clean reading =
+            Diffraction.General.report Diffraction.General.clean a) :
+    Diffraction.General.Design w h k p
+
+Diffraction.General.theorem11 : ∀ (k : ℕ),
+  0 < k → ∃ w h p, 0 < w ∧ 0 < h ∧ w * h = 108 * (1024 * k) ^ 2 ∧ Diffraction.General.Design w h k p
+
+@Diffraction.General.design_of_words : ∀ {k n : ℕ},
+  0 < k →
+    k < n →
+      ∀ (d s : Diffraction.General.Word n),
+        Diffraction.General.Ends d false →
+          Diffraction.General.HGood k d →
+            Diffraction.General.VGood k s →
+              Diffraction.General.Design (12 * n) (9 * n) k fun b => Diffraction.General.mask b d s
+
+
+Page 22 · Horizontal and vertical conditions
+--------------------------------------------
+
+def Diffraction.General.RationalColumns.FieldGood : {n : ℕ} → ℕ → Diffraction.General.Word n → Prop :=
+fun {n} k d =>
+  ∀ (u v : Diffraction.General.RationalColumns.X),
+    u ≠ 0 ∨ v ≠ 0 →
+      u.coeff.support.card + v.coeff.support.card ≤ 24 * k →
+        (∀ i ∈ u.coeff.support, -11 ≤ i ∧ i ≤ 12 * ↑n - 1) →
+          (∀ i ∈ v.coeff.support, -11 ≤ i ∧ i ≤ 12 * ↑n - 1) →
+            k <
+              (Diffraction.General.RationalColumns.embed (Diffraction.General.horizR d) * u +
+                      Diffraction.General.RationalColumns.embed (Diffraction.General.horiz d) * v).coeff.support.card
+
+@Diffraction.General.RationalColumns.field_iff : ∀ {n k : ℕ} {d : Diffraction.General.Word n},
+  Diffraction.General.RationalColumns.FieldGood k d ↔ Diffraction.General.HGood k d
+
+def Diffraction.General.VGood : {n : ℕ} → ℕ → Diffraction.General.Word n → Prop :=
+fun {n} k s =>
+  ∀ (f g : Diffraction.General.Y),
+    f ≠ 0 ∨ g ≠ 0 →
+      Diffraction.General.weight f + Diffraction.General.weight g ≤ 24 * k →
+        (∀ i ∈ f.coeff.support, -10 * ↑n ≤ i ∧ i ≤ 10 * ↑n) →
+          (∀ i ∈ g.coeff.support, -10 * ↑n ≤ i ∧ i ≤ 10 * ↑n) →
+            4 * k < Diffraction.General.weight (Diffraction.General.vertR s * f + Diffraction.General.vert s * g)
+
+@Diffraction.General.many_heavy : ∀ {k : ℕ} {L : Diffraction.General.XY} (S : Finset ℤ),
+  k < S.card → (∀ i ∈ S, 4 * k < Diffraction.General.weight (L.coeff i)) → 4 * k ^ 2 < Diffraction.General.mass L
+
+@Diffraction.General.grid_energy : ∀ {k n : ℕ},
+  2 ≤ n →
+    ∀ (d s : Diffraction.General.Word n),
+      Diffraction.General.HGood k d →
+        Diffraction.General.VGood k s →
+          ∀ (b c : Bool) {E G : Diffraction.General.Changes},
+            E ∈ Diffraction.General.possible (12 * n) (9 * n) k →
+              G ∈ Diffraction.General.possible (12 * n) (9 * n) k →
+                Diffraction.General.distinguish b c E G →
+                  2 * ↑k ^ 2 <
+                    Diffraction.General.energy
+                      (Diffraction.General.corr (Diffraction.General.editedMask (Diffraction.General.mask b d s) E) -
+                        Diffraction.General.corr (Diffraction.General.editedMask (Diffraction.General.mask c d s) G))
+
+
+Page 23 · Counting horizontal exceptions
+----------------------------------------
+
+@Diffraction.General.half_solutions : ∀ {n : ℕ} {R : Type u_1} [inst : CommRing R] [IsDomain R],
+  2 ∣ n →
+    ∀ (a b : ℤ) (t : ℕ),
+      0 < t →
+        ∀ (v : Bool → R),
+          Function.Injective v →
+            ∀ (f g h : AddMonoidAlgebra R ℤ),
+              f ≠ 0 ∨ g ≠ 0 →
+                ∀ (S : Finset (Diffraction.General.Word n)),
+                  (∀ s ∈ S,
+                      (∑ i, AddMonoidAlgebra.single (a - ↑t * ↑↑i) (v (s i))) * f +
+                          (∑ i, AddMonoidAlgebra.single (b + ↑t * ↑↑i) (v (s i))) * g =
+                        h) →
+                    S.card ≤ 2 ^ (n / 2)
+
+Diffraction.General.RationalColumns.exists_field_good : ∀ (k : ℕ),
+  0 < k → ∃ d, Diffraction.General.Ends d false ∧ Diffraction.General.RationalColumns.FieldGood k d
+
+Diffraction.General.RationalColumns.failure : ∀ (k : ℕ),
+  0 < k →
+    ∀ (S : Finset (Diffraction.General.Word (1024 * k))),
+      (∀ d ∈ S, ¬Diffraction.General.RationalColumns.FieldGood k d) → S.card ≤ 2 ^ (837 * k)
+
+
+Page 24 · Probability, scaling and the second decoder
+-----------------------------------------------------
+
+Diffraction.General.vertical_exists : ∀ (k : ℕ),
+  0 < k → ∃ s, Diffraction.General.Ends s true ∧ Diffraction.General.VGood k s
+
+Diffraction.General.sampling : ∀ (k : ℕ),
+  0 < k →
+    ↑(Diffraction.General.failedPairs k).card /
+        ↑(Diffraction.General.draws (1024 * k) false ×ˢ Diffraction.General.draws (1024 * k) true).card ≤
+      4 / 2 ^ (187 * k) + 4 / 2 ^ (92 * k)
+
+@Diffraction.General.area_necessary : ∀ {k w h : ℕ} {pair : Bool → Diffraction.General.XY},
+  0 < w → Diffraction.General.Design w h k pair → 4 * (k + 1) ^ 2 ≤ w * h
+
+@Diffraction.General.one_change_rms : ∀ {w h : ℕ} {p : Diffraction.General.XY},
+  1 ≤ w →
+    1 ≤ h →
+      Diffraction.General.Binary p →
+        Diffraction.General.InBox w h p →
+          ∀ (a : ℕ × ℕ),
+            a.1 < w ∧ a.2 < h →
+              Diffraction.General.rms (Diffraction.General.gridIntensity w h (Diffraction.General.editedMask p {a}))
+                      (Diffraction.General.gridIntensity w h p) ^
+                    2 ≤
+                  4 * ↑w * ↑h + 1 ∧
+                Diffraction.General.rms (Diffraction.General.gridIntensity w h (Diffraction.General.editedMask p {a}))
+                    (Diffraction.General.gridIntensity w h p) ≤
+                  2 * √(↑w * ↑h) + 1
+
+@Diffraction.General.decode_correct : ∀ {ι : Type u_1} {α : Type u_2} [inst : Fintype ι] [inst_1 : Fintype α]
+  [inst_2 : Nonempty α] {signal : α → ι → ℝ} {clean : α → Prop} {k : ℕ},
+  (∀ (a b : α), a ≠ b → ¬(clean a ∧ clean b) → √2 * ↑k < Diffraction.General.rms (signal a) (signal b)) →
+    ∀ {a : α} {reading : ι → ℝ},
+      Diffraction.General.rms reading (signal a) ≤ ↑k / √2 →
+        Diffraction.General.decode signal clean reading = Diffraction.General.report clean a
+
+Diffraction.Double.identify : ∀ (a b : Bool) {P Q : Diffraction.General.Changes},
+  P ∈ Diffraction.General.possible 26 9 2 →
+    Q ∈ Diffraction.General.possible 26 9 2 →
+      ((∀ (u v : ℝ),
+          Diffraction.General.intensity (Diffraction.General.editedMask (Diffraction.Double.start a) P) u v =
+            Diffraction.General.intensity (Diffraction.General.editedMask (Diffraction.Double.start b) Q) u v) ↔
+        a = b ∧ P = Q ∨ P = ∅ ∧ Q = ∅)
+
+Diffraction.Double.spectra : (Finset.image Diffraction.Double.spectrum Diffraction.Double.labels).card = 54991
+
+
+Page 25 · First returns for all 262 classes
+-------------------------------------------
+
+structure Diffraction.Atlas.Optical (x : Diffraction.Atlas.Entry) (k : ℕ)
+  (P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis) : Prop
+number of parameters: 4
+fields:
+  Diffraction.Atlas.Optical.insideP : P ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims x.s)
+  Diffraction.Atlas.Optical.insideQ : Q ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims x.s)
+  Diffraction.Atlas.Optical.same : Diffraction.Routing.Homometric P Q
+  Diffraction.Atlas.Optical.changed : P ≠ x.A ∨ Q ≠ x.B
+  Diffraction.Atlas.Optical.first : Diffraction.Atlas.distance x.A P ≤ k
+  Diffraction.Atlas.Optical.second : Diffraction.Atlas.distance x.B Q ≤ k
+constructor:
+  Diffraction.Atlas.Optical.mk {x : Diffraction.Atlas.Entry} {k : ℕ}
+    {P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis}
+    (insideP : P ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims x.s))
+    (insideQ : Q ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims x.s))
+    (same : Diffraction.Routing.Homometric P Q) (changed : P ≠ x.A ∨ Q ≠ x.B)
+    (first : Diffraction.Atlas.distance x.A P ≤ k) (second : Diffraction.Atlas.distance x.B Q ≤ k) :
+    Diffraction.Atlas.Optical x k P Q
+
+def Diffraction.Atlas.Constrained : Diffraction.Atlas.Entry →
+  ℕ →
+    Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis →
+      Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis → Prop :=
+fun x k P Q => Diffraction.Atlas.Optical x k P Q ∧ Diffraction.Atlas.Functional x.s P Q
+
+structure Diffraction.Atlas.RowResult (x : Diffraction.Atlas.Entry) : Prop
+number of parameters: 1
+fields:
+  Diffraction.Atlas.RowResult.optical : Diffraction.Atlas.OpticalRadius x (Diffraction.Atlas.radius x.id)
+  Diffraction.Atlas.RowResult.constrained : Diffraction.Atlas.ConstrainedRadius x (Diffraction.Atlas.target x.id)
+  Diffraction.Atlas.RowResult.membership : ∀ (P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+      (P, Q) ∈ Diffraction.Atlas.allReturns x ↔ Diffraction.Atlas.Optical x (Diffraction.Atlas.radius x.id) P Q
+  Diffraction.Atlas.RowResult.retained : ∀ (P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+      (P, Q) ∈ Diffraction.Atlas.workingReturns x ↔ Diffraction.Atlas.Constrained x (Diffraction.Atlas.radius x.id) P Q
+  Diffraction.Atlas.RowResult.balanced : ∀ (P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+      (P, Q) ∈ Diffraction.Atlas.allReturns x →
+        Diffraction.Atlas.distance x.A P = Diffraction.Atlas.radius x.id ∧
+          Diffraction.Atlas.distance x.B Q = Diffraction.Atlas.radius x.id
+  Diffraction.Atlas.RowResult.copies : Diffraction.Atlas.radius x.id = 6 →
+      ∀ (P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+        (P, Q) ∈ Diffraction.Atlas.copyReturns x ↔ Diffraction.Atlas.Optical x 6 P Q ∧ Diffraction.Atlas.TrivialPair P Q
+  Diffraction.Atlas.RowResult.exceptions : Diffraction.Atlas.radius x.id < Diffraction.Atlas.target x.id ↔
+      x.id = 82 ∨ x.id = 146
+constructor:
+  Diffraction.Atlas.RowResult.mk {x : Diffraction.Atlas.Entry}
+    (optical : Diffraction.Atlas.OpticalRadius x (Diffraction.Atlas.radius x.id))
+    (constrained : Diffraction.Atlas.ConstrainedRadius x (Diffraction.Atlas.target x.id))
+    (membership :
+      ∀ (P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+        (P, Q) ∈ Diffraction.Atlas.allReturns x ↔ Diffraction.Atlas.Optical x (Diffraction.Atlas.radius x.id) P Q)
+    (retained :
+      ∀ (P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+        (P, Q) ∈ Diffraction.Atlas.workingReturns x ↔
+          Diffraction.Atlas.Constrained x (Diffraction.Atlas.radius x.id) P Q)
+    (balanced :
+      ∀ (P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+        (P, Q) ∈ Diffraction.Atlas.allReturns x →
+          Diffraction.Atlas.distance x.A P = Diffraction.Atlas.radius x.id ∧
+            Diffraction.Atlas.distance x.B Q = Diffraction.Atlas.radius x.id)
+    (copies :
+      Diffraction.Atlas.radius x.id = 6 →
+        ∀ (P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+          (P, Q) ∈ Diffraction.Atlas.copyReturns x ↔
+            Diffraction.Atlas.Optical x 6 P Q ∧ Diffraction.Atlas.TrivialPair P Q)
+    (exceptions : Diffraction.Atlas.radius x.id < Diffraction.Atlas.target x.id ↔ x.id = 82 ∨ x.id = 146) :
+    Diffraction.Atlas.RowResult x
+
+@Diffraction.Atlas.page25 : ∀ {x : Diffraction.Atlas.Entry},
+  x ∈ Diffraction.Atlas.entries → Diffraction.Atlas.RowResult x
+
+Diffraction.Atlas.return_table : (∀ x ∈ Diffraction.Atlas.entries, Diffraction.Atlas.RowResult x) ∧
+  List.map Diffraction.Atlas.tally [3, 4, 6] = [(241, 3480, 3118, 241), (16, 215, 112, 16), (5, 951, 6, 3)] ∧
+    (List.map (fun x => (Diffraction.Atlas.copyReturns x).card) Diffraction.Atlas.six).sum = 939 ∧
+      List.map Diffraction.Atlas.withRadius [3, 4, 6, 9, 10] = [241, 16, 3, 1, 1] ∧
+        (Diffraction.Atlas.matchedReturns (Diffraction.Atlas.get 82) 8).ncard = 264144 ∧
+          (Diffraction.Atlas.matchedReturns (Diffraction.Atlas.get 146) 8).ncard = 208494
+
+@Diffraction.Atlas.optical_iff : ∀ {P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis} {k : ℕ}
+  {x : Diffraction.Atlas.Entry},
+  Diffraction.Atlas.Optical x k P Q ↔
+    P ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims x.s) ∧
+      Q ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims x.s) ∧
+        (∀ (u : Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis),
+            Diffraction.Recovery.power (Diffraction.Recovery.sites P) u =
+              Diffraction.Recovery.power (Diffraction.Recovery.sites Q) u) ∧
+          (P ≠ x.A ∨ Q ≠ x.B) ∧ max (Diffraction.Atlas.distance x.A P) (Diffraction.Atlas.distance x.B Q) ≤ k
+
+@Diffraction.Atlas.working_iff : ∀ {x : Diffraction.Atlas.Entry}
+  {P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Atlas.entries →
+    Diffraction.Atlas.Covers x →
+      ((P, Q) ∈ Diffraction.Atlas.workingReturns x ↔
+        Diffraction.Atlas.Constrained x (Diffraction.Atlas.radius x.id) P Q)
+
+@Diffraction.Atlas.copy_states : ∀ {P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis}
+  {w : Diffraction.Routing.Point Diffraction.Enumeration.Manifest.Axis},
+  Diffraction.Atlas.TrivialPair P Q →
+    P ⊆ Diffraction.Routing.box w →
+      Q ⊆ Diffraction.Routing.box w →
+        (Diffraction.Routing.Cross 0 Diffraction.Routing.Face w P ↔
+          Diffraction.Routing.Cross 0 Diffraction.Routing.Face w Q)
+
+@Diffraction.Atlas.same_toggles : ∀ {A B P Q : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis}
+  {s : Diffraction.Enumeration.Manifest.Shape},
+  Diffraction.Routing.Match 0 (Diffraction.Enumeration.Grid.dims s) A B →
+    P ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s) →
+      Q ⊆ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims s) →
+        (Diffraction.Routing.Match 0 (Diffraction.Enumeration.Grid.dims s) P Q ↔
+          Diffraction.Atlas.faceEdits s A P = Diffraction.Atlas.faceEdits s B Q)
+
+@Diffraction.Atlas.split_sizes : ∀ {x : Diffraction.Atlas.Entry},
+  x ∈ Diffraction.Atlas.entries →
+    x.id = 82 ∨ x.id = 146 →
+      Finset.card (Diffraction.Atlas.electrodes x.s) = 24 ∧
+        Finset.card (Diffraction.Atlas.interior x.s) = 48 ∧
+          ∀ (A : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+            (Diffraction.Atlas.perSide x.s A 8).card = 13613447560
+
+@Diffraction.Atlas.exclusion82 : ∀ {x : Diffraction.Atlas.Entry},
+  x ∈ Diffraction.Atlas.entries → x.id = 82 → Diffraction.Atlas.NoReturn x 8
+
+@Diffraction.Atlas.exclusion146 : ∀ {x : Diffraction.Atlas.Entry},
+  x ∈ Diffraction.Atlas.entries → x.id = 146 → Diffraction.Atlas.NoReturn x 9
+
+Diffraction.Atlas.result82 : Diffraction.Atlas.ConstrainedRadius (Diffraction.Atlas.get 82) 9
+
+Diffraction.Atlas.result146 : Diffraction.Atlas.ConstrainedRadius (Diffraction.Atlas.get 146) 10
+
+@Diffraction.Atlas.matchedStates : ∀ {x : Diffraction.Atlas.Entry}
+  {A B : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Atlas.entries →
+    x.id = 82 ∨ x.id = 146 →
+      (A, B) ∈ Diffraction.Atlas.matchedReturns x 8 →
+        (Diffraction.Routing.Cross 0 Diffraction.Routing.Face (Diffraction.Enumeration.Grid.dims x.s) A ↔
+          Diffraction.Routing.Cross 0 Diffraction.Routing.Face (Diffraction.Enumeration.Grid.dims x.s) B)
+
+Diffraction.Atlas.Nearby.schedule : (Diffraction.Atlas.Nearby.subboxes.length, Diffraction.Atlas.Nearby.singles,
+    Diffraction.Atlas.Nearby.mixed, Diffraction.Atlas.Nearby.singles + Diffraction.Atlas.Nearby.mixed) =
+  (12, 19, 189, 208)
+
+Diffraction.Atlas.Nearby.overlap : ∀ (A P : Diffraction.Routing.Mask Diffraction.Enumeration.Manifest.Axis),
+  Diffraction.Atlas.distance A P = Finset.card A + Finset.card P - 2 * Finset.card (A ∩ P)
+
+
+Page 26 · Finite and periodic measurements
+------------------------------------------
+
+@Diffraction.Recovery.Periodic.periodic_of_homometric : ∀ {D : Type u_1} [inst : Fintype D]
+  {A B : Diffraction.Routing.Mask D} (w : D → ℕ),
+  Diffraction.Routing.Homometric A B →
+    Diffraction.Recovery.Periodic.cyclic w (Diffraction.Recovery.sites A) =
+      Diffraction.Recovery.Periodic.cyclic w (Diffraction.Recovery.sites B)
+
+Diffraction.Recovery.Periodic.Three.converse_fails : Diffraction.Recovery.Periodic.cyclic
+      Diffraction.Recovery.Periodic.Three.period
+      (Diffraction.Recovery.sites (Diffraction.Recovery.Periodic.Three.ends 1)) =
+    Diffraction.Recovery.Periodic.cyclic Diffraction.Recovery.Periodic.Three.period
+      (Diffraction.Recovery.sites (Diffraction.Recovery.Periodic.Three.ends 2)) ∧
+  ¬Diffraction.Routing.Homometric (Diffraction.Recovery.Periodic.Three.ends 1)
+      (Diffraction.Recovery.Periodic.Three.ends 2)
+
+Diffraction.Recovery.Periodic.Three.boundary_changes_crossing : ¬Diffraction.Routing.Cross 0 Diffraction.Routing.Face
+      (Diffraction.Recovery.Periodic.Three.point 3) (Diffraction.Recovery.Periodic.Three.ends 2) ∧
+  Diffraction.Routing.Cross 0 Diffraction.Recovery.Periodic.Three.wrappedStep
+    (Diffraction.Recovery.Periodic.Three.point 3) (Diffraction.Recovery.Periodic.Three.ends 2)
+
+@Diffraction.Recovery.power_periodic : ∀ {D : Type u_1} [inst : Fintype D] (k : Diffraction.Recovery.Frequency D)
+  (n : Diffraction.Recovery.Site D) (a : Diffraction.Recovery.Mask D),
+  (Diffraction.Recovery.power a fun i => k i + ↑(n i)) = Diffraction.Recovery.power a k
+
+
+Page 27 · Two intensities identify a single change
+--------------------------------------------------
+
+def Diffraction.Twelfth.frame : Diffraction.Enumeration.Manifest.Shape :=
+{ width := 6, height := 9, depth := 1 }
+
+def Diffraction.Twelfth.frequency : ℕ → Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis :=
+fun c => ![↑(c % 12) / 12, ↑(c / 12) / 12, 0]
+
+def Diffraction.Twelfth.label : ℕ → Diffraction.Recovery.Mask Diffraction.Enumeration.Manifest.Axis :=
+fun t =>
+  if t = 0 then
+    Diffraction.Recovery.sites (Diffraction.Enumeration.Grid.pixels Diffraction.Twelfth.frame Diffraction.pa)
+  else
+    if t ≤ 54 then
+      Diffraction.Recovery.toggle
+        (Diffraction.Recovery.sites (Diffraction.Enumeration.Grid.pixels Diffraction.Twelfth.frame Diffraction.pa))
+        (Diffraction.Enumeration.Grid.voxel Diffraction.Twelfth.frame (t - 1))
+    else
+      Diffraction.Recovery.toggle
+        (Diffraction.Recovery.sites (Diffraction.Enumeration.Grid.pixels Diffraction.Twelfth.frame Diffraction.pb))
+        (Diffraction.Enumeration.Grid.voxel Diffraction.Twelfth.frame (t - 55))
+
+def Diffraction.Twelfth.reading : ℕ → ℕ → ℝ :=
+fun c t => Diffraction.Recovery.power (Diffraction.Twelfth.label t) (Diffraction.Twelfth.frequency c)
+
+def Diffraction.Twelfth.distance : ℕ → ℕ → ℕ → ℕ → ℝ :=
+fun c d i j =>
+  max |Diffraction.Twelfth.reading c i - Diffraction.Twelfth.reading c j|
+    |Diffraction.Twelfth.reading d i - Diffraction.Twelfth.reading d j|
+
+def Diffraction.Twelfth.gap : ℝ :=
+9 - 5 * √3
+
+Diffraction.Twelfth.frequencies : Diffraction.Twelfth.frequency 1 = ![1 / 12, 0, 0] ∧
+  Diffraction.Twelfth.frequency 12 = ![0, 1 / 12, 0]
+
+@Diffraction.Twelfth.reading_eq : ∀ {c t : ℕ},
+  t < 109 →
+    Diffraction.Twelfth.reading c t =
+      Diffraction.Twelfth.value
+        (Diffraction.Twelfth.code c (Diffraction.Twelfth.raw c Diffraction.pa)
+          (Diffraction.Twelfth.raw c Diffraction.pb) t)
+
+Diffraction.Twelfth.gap_range : 33974 / 100000 < Diffraction.Twelfth.gap ∧ Diffraction.Twelfth.gap < 33975 / 100000
+
+Diffraction.Twelfth.single_insufficient : ∀ (c : ℕ),
+  ∃ i < 54, ∃ j < 54, i ≠ j ∧ Diffraction.Twelfth.reading c (i + 1) = Diffraction.Twelfth.reading c (j + 1)
+
+Diffraction.Twelfth.grid_optimal : (∀ i < 109,
+    ∀ j < 109, i ≠ j → Diffraction.Twelfth.gap ≤ Diffraction.Twelfth.distance 1 12 i j) ∧
+  Diffraction.Twelfth.distance 1 12 15 21 = Diffraction.Twelfth.gap ∧
+    ∀ c < 144, ∀ d < 144, ∃ i < 109, ∃ j < 109, i ≠ j ∧ Diffraction.Twelfth.distance c d i j ≤ Diffraction.Twelfth.gap
+
+def Diffraction.Twelfth.error : Diffraction.Twelfth.Report → Diffraction.Twelfth.Report → ℝ :=
+fun r s => max |r.1 - s.1| |r.2 - s.2|
+
+def Diffraction.Twelfth.identify : Diffraction.Twelfth.Report →
+  Option (Bool × Diffraction.Routing.Point Diffraction.Enumeration.Manifest.Axis) :=
+fun z => Diffraction.Twelfth.unpack (Diffraction.Twelfth.decode z)
+
+Diffraction.Twelfth.identify_clean : ∀ (b : Bool) {z : Diffraction.Twelfth.Report},
+  Diffraction.Twelfth.error
+        (Diffraction.Twelfth.observe
+          (Diffraction.Recovery.sites
+            (Diffraction.Enumeration.Grid.pixels Diffraction.Twelfth.frame (Diffraction.Twelfth.side b))))
+        z <
+      Diffraction.Twelfth.gap / 2 →
+    Diffraction.Twelfth.identify z = none
+
+Diffraction.Twelfth.identify_toggle : ∀ (b : Bool)
+  {x : Diffraction.Routing.Point Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims Diffraction.Twelfth.frame) →
+    ∀ {z : Diffraction.Twelfth.Report},
+      Diffraction.Twelfth.error
+            (Diffraction.Twelfth.observe
+              (Diffraction.Recovery.toggle
+                (Diffraction.Recovery.sites
+                  (Diffraction.Enumeration.Grid.pixels Diffraction.Twelfth.frame (Diffraction.Twelfth.side b)))
+                x))
+            z <
+          Diffraction.Twelfth.gap / 2 →
+        Diffraction.Twelfth.identify z = some (b, x)
+
+@Diffraction.Twelfth.exact_recovery : ∀ {i : ℕ},
+  i < 109 →
+    ∀ {z : Diffraction.Twelfth.Report},
+      Diffraction.Twelfth.error (Diffraction.Twelfth.report 1 12 i) z < Diffraction.Twelfth.gap / 2 →
+        Diffraction.Twelfth.decode z = i
+
+Diffraction.Twelfth.ambiguity : ∀ (f : Diffraction.Twelfth.Report → ℕ),
+  ∃ i < 109,
+    ∃ z, Diffraction.Twelfth.error (Diffraction.Twelfth.report 1 12 i) z = Diffraction.Twelfth.gap / 2 ∧ f z ≠ i
+
+@Diffraction.Twelfth.grid_ambiguity : ∀ {c d : ℕ},
+  c < 144 →
+    d < 144 →
+      ∀ (f : Diffraction.Twelfth.Report → ℕ),
+        ∃ i < 109,
+          ∃ z, Diffraction.Twelfth.error (Diffraction.Twelfth.report c d i) z ≤ Diffraction.Twelfth.gap / 2 ∧ f z ≠ i
+
+def Diffraction.Twelfth.OffGrid.xroot : ℂ :=
+Diffraction.Twelfth.OffGrid.embed Diffraction.Twelfth.OffGrid.xpart / 1733
+
+def Diffraction.Twelfth.OffGrid.yroot : ℂ :=
+Diffraction.Twelfth.OffGrid.embed Diffraction.Twelfth.OffGrid.ypart / 2117
+
+def Diffraction.Twelfth.OffGrid.ray : Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis :=
+![Diffraction.Twelfth.OffGrid.xroot.arg / (2 * Real.pi), Diffraction.Twelfth.OffGrid.yroot.arg / (2 * Real.pi), 0]
+
+Diffraction.Twelfth.OffGrid.outside : ∀ (c : ℕ), Diffraction.Twelfth.OffGrid.ray ≠ Diffraction.Twelfth.frequency c
+
+Diffraction.Twelfth.OffGrid.margin_range : 6363 / 100000 < Diffraction.Twelfth.OffGrid.margin ∧
+  Diffraction.Twelfth.OffGrid.margin < 6364 / 100000
+
+@Diffraction.Twelfth.OffGrid.separation : ∀ {i j : ℕ},
+  i < 109 →
+    j < 109 →
+      i ≠ j →
+        Diffraction.Twelfth.OffGrid.margin ≤
+          |Diffraction.Twelfth.OffGrid.sample i - Diffraction.Twelfth.OffGrid.sample j|
+
+Diffraction.Twelfth.OffGrid.attained : |Diffraction.Twelfth.OffGrid.sample 63 - Diffraction.Twelfth.OffGrid.sample 52| =
+  Diffraction.Twelfth.OffGrid.margin
+
+Diffraction.Twelfth.OffGrid.clean : ∀ (b : Bool) {z : ℝ},
+  |Diffraction.Recovery.power
+            (Diffraction.Recovery.sites
+              (Diffraction.Enumeration.Grid.pixels Diffraction.Twelfth.frame (Diffraction.Twelfth.side b)))
+            Diffraction.Twelfth.OffGrid.ray -
+          z| <
+      Diffraction.Twelfth.OffGrid.margin / 2 →
+    Diffraction.Twelfth.unpack (Diffraction.Twelfth.OffGrid.decode z) = none
+
+Diffraction.Twelfth.OffGrid.changed : ∀ (b : Bool)
+  {x : Diffraction.Routing.Point Diffraction.Enumeration.Manifest.Axis},
+  x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims Diffraction.Twelfth.frame) →
+    ∀ {z : ℝ},
+      |Diffraction.Recovery.power
+                (Diffraction.Recovery.toggle
+                  (Diffraction.Recovery.sites
+                    (Diffraction.Enumeration.Grid.pixels Diffraction.Twelfth.frame (Diffraction.Twelfth.side b)))
+                  x)
+                Diffraction.Twelfth.OffGrid.ray -
+              z| <
+          Diffraction.Twelfth.OffGrid.margin / 2 →
+        Diffraction.Twelfth.unpack (Diffraction.Twelfth.OffGrid.decode z) = some (b, x)
+
+Diffraction.Twelfth.OffGrid.sharp : ∀ (f : ℝ → ℕ),
+  ∃ i < 109, ∃ z, |Diffraction.Twelfth.OffGrid.sample i - z| = Diffraction.Twelfth.OffGrid.margin / 2 ∧ f z ≠ i
+
+
+Page 28 · Adding the two diagonal readings
+------------------------------------------
+
+Diffraction.Twelfth.Four.diagonal : ∀ (m : Diffraction.Recovery.Mask Diffraction.Enumeration.Manifest.Axis),
+  Diffraction.Recovery.power m (Diffraction.Twelfth.frequency 13) = Diffraction.Recovery.power m ![1 / 12, 1 / 12, 0] ∧
+    Diffraction.Recovery.power m (Diffraction.Twelfth.frequency 133) =
+      Diffraction.Recovery.power m ![1 / 12, -1 / 12, 0]
+
+def Diffraction.Twelfth.Four.margin : ℝ :=
+√3 - 1
+
+def Diffraction.Twelfth.Four.dist4 : ℕ → ℕ → ℝ :=
+fun i j => max (Diffraction.Twelfth.distance 1 12 i j) (Diffraction.Twelfth.distance 13 133 i j)
+
+@Diffraction.Twelfth.Four.separation : ∀ {i j : ℕ},
+  i < 109 → j < 109 → i ≠ j → Diffraction.Twelfth.Four.margin ≤ Diffraction.Twelfth.Four.dist4 i j
+
+Diffraction.Twelfth.Four.closest4 : Diffraction.Twelfth.Four.dist4 15 16 = Diffraction.Twelfth.Four.margin
+
+Diffraction.Twelfth.Four.more_than_double : 2 * Diffraction.Twelfth.gap < Diffraction.Twelfth.Four.margin
+
+@Diffraction.Twelfth.Four.unique : ∀ {i j : ℕ},
+  i < 109 →
+    j < 109 →
+      ∀ (z w : Diffraction.Twelfth.Report),
+        max (Diffraction.Twelfth.error (Diffraction.Twelfth.report 1 12 i) z)
+              (Diffraction.Twelfth.error (Diffraction.Twelfth.report 13 133 i) w) <
+            Diffraction.Twelfth.Four.margin / 2 →
+          max (Diffraction.Twelfth.error (Diffraction.Twelfth.report 1 12 j) z)
+                (Diffraction.Twelfth.error (Diffraction.Twelfth.report 13 133 j) w) <
+              Diffraction.Twelfth.Four.margin / 2 →
+            i = j
+
+def Diffraction.Recovery.Cell.sinc : ℝ → ℝ :=
+fun u => if u = 0 then 1 else Real.sin (Real.pi * u) / (Real.pi * u)
+
+def Diffraction.Recovery.Cell.stripe : ℝ → ℝ → ℂ :=
+fun k d => ∫ (t : ℝ) in -(d / 2)..d / 2, Complex.exp (2 * ↑Real.pi * Complex.I * ↑k * ↑t)
+
+def Diffraction.Recovery.Cell.rectangle : ℂ → ℝ → ℝ → ℝ → ℝ → ℂ :=
+fun z f g a b =>
+  ∫ (v : ℝ) in -(b / 2)..b / 2,
+    ∫ (u : ℝ) in -(a / 2)..a / 2, z * Complex.exp (2 * ↑Real.pi * Complex.I * (↑f * ↑u + ↑g * ↑v))
+
+def Diffraction.Recovery.Cell.pixelsField : Diffraction.Recovery.Frequency (Fin 3) →
+  Diffraction.Routing.Mask (Fin 3) → ℂ :=
+fun q A => ∑ x ∈ A, Diffraction.Recovery.Cell.rectangle (Diffraction.Recovery.phasor q x) (q 0) (q 1) 1 1
+
+@Diffraction.Recovery.Cell.positive : ∀ {u : ℝ}, |u| < 1 → 0 < Diffraction.Recovery.Cell.sinc u
+
+Diffraction.Recovery.Cell.stripe_eq : ∀ (k d : ℝ),
+  Diffraction.Recovery.Cell.stripe k d = ↑(d * Diffraction.Recovery.Cell.sinc (k * d))
+
+Diffraction.Recovery.Cell.rectangle_eq : ∀ (z : ℂ) (f g a b : ℝ),
+  Diffraction.Recovery.Cell.rectangle z f g a b =
+    ↑(a * b * Diffraction.Recovery.Cell.sinc (f * a) * Diffraction.Recovery.Cell.sinc (g * b)) * z
+
+Diffraction.Recovery.Cell.translated : ∀ (x y f g a b : ℝ),
+  ∫ (v : ℝ) in -(b / 2)..b / 2,
+      ∫ (u : ℝ) in -(a / 2)..a / 2, Complex.exp (2 * ↑Real.pi * Complex.I * (↑f * (↑x + ↑u) + ↑g * (↑y + ↑v))) =
+    ↑(a * b * Diffraction.Recovery.Cell.sinc (f * a) * Diffraction.Recovery.Cell.sinc (g * b)) *
+      Complex.exp (2 * ↑Real.pi * Complex.I * (↑f * ↑x + ↑g * ↑y))
+
+Diffraction.Recovery.Cell.square_field : ∀ (q : Diffraction.Recovery.Frequency (Fin 3))
+  (A : Diffraction.Routing.Mask (Fin 3)),
+  Diffraction.Recovery.Cell.pixelsField q A =
+    ↑(Diffraction.Recovery.Cell.sinc (q 0) * Diffraction.Recovery.Cell.sinc (q 1)) *
+      (Diffraction.Recovery.evaluate q) (Diffraction.Recovery.sites A)
+
+@Diffraction.Recovery.Cell.reduced : ∀ {q : Diffraction.Recovery.Frequency (Fin 3)},
+  |q 0| < 1 →
+    |q 1| < 1 →
+      ∀ (A : Diffraction.Routing.Mask (Fin 3)),
+        ‖Diffraction.Recovery.Cell.pixelsField q A‖ ^ 2 /
+            (Diffraction.Recovery.Cell.sinc (q 0) * Diffraction.Recovery.Cell.sinc (q 1)) ^ 2 =
+          Diffraction.Recovery.power (Diffraction.Recovery.sites A) q
+
+
+Page 29 · One fault in a finite panel
+-------------------------------------
+
+def Diffraction.Twelfth.Copies.pattern : Finset Diffraction.Twelfth.Copies.Index →
+  Bool → Diffraction.Recovery.Mask Diffraction.Enumeration.Manifest.Axis :=
+fun S b => ∑ r ∈ S, AddMonoidAlgebra.single (Diffraction.Twelfth.Copies.shift r) 1 * Diffraction.Twelfth.Copies.motif b
+
+def Diffraction.Twelfth.Copies.rawOrder : ℝ → ℕ → ℕ → ℝ :=
+fun n c t =>
+  n ^ 2 * Diffraction.Twelfth.reading c 0 +
+    if t = 0 then 0 else n * (Diffraction.Twelfth.reading c t - Diffraction.Twelfth.reading c 0 - 1) + 1
+
+def Diffraction.Twelfth.Copies.scaled : ℝ → ℕ → ℕ → ℝ :=
+fun n c t => Diffraction.Twelfth.Copies.rawOrder n c t / n ^ 2
+
+Diffraction.Twelfth.Copies.binary : ∀ (S : Finset Diffraction.Twelfth.Copies.Index) (b : Bool),
+  Diffraction.Recovery.Binary (Diffraction.Twelfth.Copies.pattern S b)
+
+@Diffraction.Twelfth.Copies.cannot_locate : ∀ {S : Finset Diffraction.Twelfth.Copies.Index}
+  {r s : Diffraction.Twelfth.Copies.Index} {x : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis}
+  (b : Bool),
+  r ∈ S →
+    s ∈ S →
+      r ≠ s →
+        x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims Diffraction.Twelfth.frame) →
+          Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern S b)
+                (Diffraction.Twelfth.Copies.shift r + x) ≠
+              Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern S b)
+                (Diffraction.Twelfth.Copies.shift s + x) ∧
+            ∀ (c : ℕ),
+              (Diffraction.Recovery.evaluate (Diffraction.Twelfth.frequency c))
+                  (Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern S b)
+                    (Diffraction.Twelfth.Copies.shift r + x)) =
+                (Diffraction.Recovery.evaluate (Diffraction.Twelfth.frequency c))
+                  (Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern S b)
+                    (Diffraction.Twelfth.Copies.shift s + x))
+
+Diffraction.Twelfth.Copies.clean_array : ∀ (S : Finset Diffraction.Twelfth.Copies.Index) (b : Bool) (c : ℕ),
+  Diffraction.Recovery.power (Diffraction.Twelfth.Copies.pattern S b) (Diffraction.Twelfth.frequency c) =
+    Diffraction.Twelfth.Copies.rawOrder (↑S.card) c 0
+
+@Diffraction.Twelfth.Copies.single_fault : ∀ {S : Finset Diffraction.Twelfth.Copies.Index}
+  {r : Diffraction.Twelfth.Copies.Index} {x : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis}
+  (b : Bool),
+  r ∈ S →
+    x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims Diffraction.Twelfth.frame) →
+      ∀ (c : ℕ),
+        Diffraction.Recovery.power
+            (Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern S b)
+              (Diffraction.Twelfth.Copies.shift r + x))
+            (Diffraction.Twelfth.frequency c) =
+          Diffraction.Twelfth.Copies.rawOrder (↑S.card) c (Diffraction.Twelfth.ticket b x)
+
+@Diffraction.Twelfth.Copies.margins : ∀ {i j : ℕ} {n : ℝ},
+  1 ≤ n →
+    i < 109 →
+      j < 109 →
+        i ≠ j →
+          Diffraction.Twelfth.gap / n ≤ Diffraction.Twelfth.Copies.two n 1 12 i j ∧
+            Diffraction.Twelfth.Four.margin / n ≤ Diffraction.Twelfth.Copies.four n i j
+
+@Diffraction.Twelfth.Copies.sharp : ∀ {n : ℝ},
+  1 ≤ n →
+    Diffraction.Twelfth.Copies.two n 1 12 15 21 = Diffraction.Twelfth.gap / n ∧
+      Diffraction.Twelfth.Copies.four n 15 16 = Diffraction.Twelfth.Four.margin / n
+
+def Diffraction.Twelfth.Copies.signal : Finset Diffraction.Twelfth.Copies.Index →
+  Bool → Diffraction.Twelfth.Copies.Patch → Diffraction.Recovery.Mask Diffraction.Enumeration.Manifest.Axis :=
+fun S b x =>
+  match x with
+  | none => Diffraction.Twelfth.Copies.pattern S b
+  | some (r, x) =>
+    Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern S b) (Diffraction.Twelfth.Copies.shift r + x)
+
+def Diffraction.Twelfth.Copies.result : Bool →
+  Diffraction.Twelfth.Copies.Patch →
+    Option
+      (Bool × Diffraction.Twelfth.Copies.Index × Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis) :=
+fun b x =>
+  match x with
+  | none => none
+  | some (r, x) => some (b, r, x)
+
+def Diffraction.Twelfth.Copies.allowed : Finset Diffraction.Twelfth.Copies.Index →
+  Diffraction.Twelfth.Copies.Patch → Prop :=
+fun S x =>
+  match x with
+  | none => True
+  | some (r, x) => r ∈ S ∧ x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims Diffraction.Twelfth.frame)
+
+@Diffraction.Twelfth.Copies.no_reflection : ∀ {S : Finset Diffraction.Twelfth.Copies.Index}
+  {r : Diffraction.Twelfth.Copies.Index} (b : Bool),
+  r ∈ S →
+    ∀ (s : Diffraction.Twelfth.Copies.Index) (x : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis),
+      ¬∀ (z : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis),
+          (Diffraction.Twelfth.Copies.pattern S b).coeff z =
+            (Diffraction.Twelfth.Copies.pattern S b).coeff
+              (Diffraction.Twelfth.Copies.shift r + x + (Diffraction.Twelfth.Copies.shift s + x) - z)
+
+@Diffraction.Twelfth.Copies.locate_full : ∀ {S : Finset Diffraction.Twelfth.Copies.Index}
+  {r : Diffraction.Twelfth.Copies.Index} {x : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis}
+  (b : Bool),
+  r ∈ S →
+    ∀ (s : Diffraction.Twelfth.Copies.Index),
+      x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims Diffraction.Twelfth.frame) →
+        (∀ (k : Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis),
+            Diffraction.Recovery.power
+                (Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern S b)
+                  (Diffraction.Twelfth.Copies.shift r + x))
+                k =
+              Diffraction.Recovery.power
+                (Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern S b)
+                  (Diffraction.Twelfth.Copies.shift s + x))
+                k) →
+          r = s
+
+@Diffraction.Twelfth.Copies.unique_full : ∀ {S : Finset Diffraction.Twelfth.Copies.Index}
+  {u v : Diffraction.Twelfth.Copies.Patch} {b d : Bool},
+  S.Nonempty →
+    Diffraction.Twelfth.Copies.allowed S u →
+      Diffraction.Twelfth.Copies.allowed S v →
+        (∀ (k : Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis),
+            Diffraction.Recovery.power (Diffraction.Twelfth.Copies.signal S b u) k =
+              Diffraction.Recovery.power (Diffraction.Twelfth.Copies.signal S d v) k) →
+          Diffraction.Twelfth.Copies.result b u = Diffraction.Twelfth.Copies.result d v
+
+def Diffraction.Recovery.Cone.point : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis →
+  ℤ → ℤ → Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis :=
+fun w m j =>
+  ![Diffraction.Recovery.Cone.step m j, ↑(Diffraction.Recovery.Cone.slope w) * Diffraction.Recovery.Cone.step m j, 0]
+
+@Diffraction.Recovery.Cone.complete : ∀ {w : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis} {m : ℤ},
+  (∀ (i : Diffraction.Enumeration.Manifest.Axis), 0 < w i) →
+    w 2 = 1 →
+      0 < m →
+        ∀ (j : ℤ) {a b : Diffraction.Recovery.Mask Diffraction.Enumeration.Manifest.Axis},
+          a.coeff.support ⊆ Diffraction.Routing.box w →
+            b.coeff.support ⊆ Diffraction.Routing.box w →
+              Diffraction.Recovery.Cone.bounded a b →
+                (Diffraction.Recovery.power a (Diffraction.Recovery.Cone.point w m j) =
+                    Diffraction.Recovery.power b (Diffraction.Recovery.Cone.point w m j) ↔
+                  ∀ (q : Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis),
+                    Diffraction.Recovery.power a q = Diffraction.Recovery.power b q)
+
+@Diffraction.Recovery.Cone.tilt : ∀ {w : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  (∀ (i : Diffraction.Enumeration.Manifest.Axis), 0 < w i) →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ∃ m j,
+          0 < m ∧
+            |Diffraction.Recovery.Cone.point w m j 0| + |Diffraction.Recovery.Cone.point w m j 1| < ε ∧
+              Diffraction.Recovery.Cone.point w m j 2 = 0
+
+@Diffraction.Recovery.Cone.universal : ∀ {w : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  (∀ (i : Diffraction.Enumeration.Manifest.Axis), 0 < w i) →
+    w 2 = 1 →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∃ k,
+            |k 0| + |k 1| < ε ∧
+              k 2 = 0 ∧
+                ∀ (a b : Diffraction.Recovery.Mask Diffraction.Enumeration.Manifest.Axis),
+                  a.coeff.support ⊆ Diffraction.Routing.box w →
+                    b.coeff.support ⊆ Diffraction.Routing.box w →
+                      Diffraction.Recovery.Cone.bounded a b →
+                        (Diffraction.Recovery.power a k = Diffraction.Recovery.power b k ↔
+                          ∀ (q : Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis),
+                            Diffraction.Recovery.power a q = Diffraction.Recovery.power b q)
+
+def Diffraction.Twelfth.Copies.resolves : Finset Diffraction.Twelfth.Copies.Index →
+  Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis → Prop :=
+fun S k =>
+  ∀ (b d : Bool) (u v : Diffraction.Twelfth.Copies.Patch),
+    Diffraction.Twelfth.Copies.allowed S u →
+      Diffraction.Twelfth.Copies.allowed S v →
+        Diffraction.Recovery.power (Diffraction.Twelfth.Copies.signal S b u) k =
+            Diffraction.Recovery.power (Diffraction.Twelfth.Copies.signal S d v) k →
+          Diffraction.Twelfth.Copies.result b u = Diffraction.Twelfth.Copies.result d v
+
+@Diffraction.Twelfth.Copies.solves : ∀ {S : Finset Diffraction.Twelfth.Copies.Index}
+  {w : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  S.Nonempty →
+    (∀ (i : Diffraction.Enumeration.Manifest.Axis), 0 < w i) →
+      w 2 = 1 →
+        Diffraction.Twelfth.Copies.fits S w →
+          ∀ {m : ℤ}, 0 < m → ∀ (j : ℤ), Diffraction.Twelfth.Copies.resolves S (Diffraction.Recovery.Cone.point w m j)
+
+@Diffraction.Twelfth.Copies.near_axis : ∀ {S : Finset Diffraction.Twelfth.Copies.Index}
+  {w : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis},
+  S.Nonempty →
+    (∀ (i : Diffraction.Enumeration.Manifest.Axis), 0 < w i) →
+      w 2 = 1 →
+        Diffraction.Twelfth.Copies.fits S w →
+          ∀ {ε : ℝ}, 0 < ε → ∃ k, |k 0| + |k 1| < ε ∧ k 2 = 0 ∧ Diffraction.Twelfth.Copies.resolves S k
+
+@Diffraction.Twelfth.Copies.rectangular : ∀ {a b : ℕ},
+  0 < a →
+    0 < b →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∃ k,
+            |k 0| + |k 1| < ε ∧ k 2 = 0 ∧ Diffraction.Twelfth.Copies.resolves (Diffraction.Twelfth.Copies.panel a b) k
+
+@Diffraction.Twelfth.Copies.off_order : ∀ {S : Finset Diffraction.Twelfth.Copies.Index},
+  1 < S.card →
+    ∀ {k : Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis},
+      Diffraction.Twelfth.Copies.resolves S k → ∀ (c : ℕ), k ≠ Diffraction.Twelfth.frequency c
+
+
+Page 30 · Six readings on the nine-copy panel
+---------------------------------------------
+
+def Diffraction.Twelfth.Tenths.ray : Bool → Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis :=
+fun d i => if i = Diffraction.Twelfth.Tenths.axis d then 1 / 10 else 0
+
+Diffraction.Twelfth.Tenths.cosine_exact : ∀ (i : ℤ),
+  4 * Real.cos (↑i * Real.pi / 5) = Diffraction.Twelfth.Tenths.val (Diffraction.Twelfth.Tenths.cosine i)
+
+Diffraction.Twelfth.Tenths.projection_sum : ∀ (b d : Bool)
+  (x : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis),
+  4 *
+      (Diffraction.Recovery.phasor (Diffraction.Twelfth.Tenths.ray d) x *
+          (starRingEnd ℂ)
+            ((Diffraction.Recovery.evaluate (Diffraction.Twelfth.Tenths.ray d))
+              (Diffraction.Twelfth.Copies.pattern Diffraction.Twelfth.Tenths.nine b))).re =
+    Diffraction.Twelfth.Tenths.val (Diffraction.Twelfth.Tenths.record b d (x (Diffraction.Twelfth.Tenths.axis d)))
+
+Diffraction.Twelfth.Tenths.slot_separation : ∀ (b d : Bool) {x i j : ℤ},
+  0 ≤ x →
+    (x < if d = true then 9 else 6) →
+      0 ≤ i ∧ i < 3 →
+        0 ≤ j ∧ j < 3 →
+          i ≠ j →
+            18 ≤
+              |Diffraction.Twelfth.Tenths.val (Diffraction.Twelfth.Tenths.slot b d x i) -
+                  Diffraction.Twelfth.Tenths.val (Diffraction.Twelfth.Tenths.slot b d x j)|
+
+@Diffraction.Twelfth.Tenths.value_at : ∀ {r : Diffraction.Twelfth.Copies.Index}
+  {x : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis} (b d : Bool),
+  r ∈ Diffraction.Twelfth.Tenths.nine →
+    x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims Diffraction.Twelfth.frame) →
+      Diffraction.Recovery.power
+          (Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern Diffraction.Twelfth.Tenths.nine b)
+            (Diffraction.Twelfth.Copies.shift r + x))
+          (Diffraction.Twelfth.Tenths.ray d) =
+        Diffraction.Recovery.power (Diffraction.Twelfth.Copies.pattern Diffraction.Twelfth.Tenths.nine b)
+              (Diffraction.Twelfth.Tenths.ray d) +
+            1 +
+          Diffraction.Recovery.editSign (Diffraction.Twelfth.Copies.motif b) x *
+              Diffraction.Twelfth.Tenths.val
+                (Diffraction.Twelfth.Tenths.slot b d (x (Diffraction.Twelfth.Tenths.axis d))
+                  (Diffraction.Twelfth.Tenths.along r d)) /
+            2
+
+@Diffraction.Twelfth.Tenths.distinct_copy : ∀ {r s : Diffraction.Twelfth.Copies.Index}
+  {x : Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis} (b : Bool),
+  r ∈ Diffraction.Twelfth.Tenths.nine →
+    s ∈ Diffraction.Twelfth.Tenths.nine →
+      x ∈ Diffraction.Routing.box (Diffraction.Enumeration.Grid.dims Diffraction.Twelfth.frame) →
+        ∀ (d : Bool),
+          Diffraction.Twelfth.Tenths.along r d ≠ Diffraction.Twelfth.Tenths.along s d →
+            1 / 9 ≤
+              Diffraction.Twelfth.Tenths.discrepancy
+                (Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern Diffraction.Twelfth.Tenths.nine b)
+                  (Diffraction.Twelfth.Copies.shift r + x))
+                (Diffraction.Recovery.toggle (Diffraction.Twelfth.Copies.pattern Diffraction.Twelfth.Tenths.nine b)
+                  (Diffraction.Twelfth.Copies.shift s + x))
+                (Diffraction.Twelfth.Tenths.ray d)
+
+def Diffraction.Twelfth.Tenths.sensors : List (Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis) :=
+[Diffraction.Twelfth.frequency 1, Diffraction.Twelfth.frequency 12, Diffraction.Twelfth.frequency 13,
+  Diffraction.Twelfth.frequency 133, Diffraction.Twelfth.Tenths.ray false, Diffraction.Twelfth.Tenths.ray true]
+
+def Diffraction.Twelfth.Tenths.level : Diffraction.Recovery.Mask Diffraction.Enumeration.Manifest.Axis →
+  Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis → ℝ :=
+fun p k => Diffraction.Recovery.power p k / 81
+
+def Diffraction.Twelfth.Tenths.six : Diffraction.Recovery.Mask Diffraction.Enumeration.Manifest.Axis →
+  Diffraction.Recovery.Mask Diffraction.Enumeration.Manifest.Axis → ℝ :=
+fun p q => max (Diffraction.Twelfth.Tenths.orders p q) (Diffraction.Twelfth.Tenths.extra p q)
+
+@Diffraction.Twelfth.Tenths.orders_exact : ∀ {u v : Diffraction.Twelfth.Copies.Patch} (b a : Bool),
+  Diffraction.Twelfth.Copies.allowed Diffraction.Twelfth.Tenths.nine u →
+    Diffraction.Twelfth.Copies.allowed Diffraction.Twelfth.Tenths.nine v →
+      Diffraction.Twelfth.Tenths.orders (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine b u)
+          (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine a v) =
+        Diffraction.Twelfth.Copies.four 9 (Diffraction.Twelfth.Copies.localCode b u)
+          (Diffraction.Twelfth.Copies.localCode a v)
+
+Diffraction.Twelfth.Tenths.all_answers : ∀
+  (z :
+    Option (Bool × Diffraction.Twelfth.Copies.Index × Diffraction.Recovery.Site Diffraction.Enumeration.Manifest.Axis)),
+  z ∈ Diffraction.Twelfth.Tenths.answers ↔
+    ∃ b p,
+      Diffraction.Twelfth.Copies.allowed Diffraction.Twelfth.Tenths.nine p ∧ z = Diffraction.Twelfth.Copies.result b p
+
+Diffraction.Twelfth.Tenths.answer_count : Diffraction.Twelfth.Tenths.answers.card = 973
+
+@Diffraction.Twelfth.Tenths.separation : ∀ {b a : Bool} {u v : Diffraction.Twelfth.Copies.Patch},
+  Diffraction.Twelfth.Copies.allowed Diffraction.Twelfth.Tenths.nine u →
+    Diffraction.Twelfth.Copies.allowed Diffraction.Twelfth.Tenths.nine v →
+      Diffraction.Twelfth.Copies.result b u ≠ Diffraction.Twelfth.Copies.result a v →
+        Diffraction.Twelfth.Four.margin / 9 ≤
+          Diffraction.Twelfth.Tenths.six (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine b u)
+            (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine a v)
+
+Diffraction.Twelfth.Tenths.attained : Diffraction.Twelfth.Copies.result false Diffraction.Twelfth.Tenths.first ≠
+    Diffraction.Twelfth.Copies.result false Diffraction.Twelfth.Tenths.second ∧
+  Diffraction.Twelfth.Tenths.six
+      (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine false Diffraction.Twelfth.Tenths.first)
+      (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine false Diffraction.Twelfth.Tenths.second) =
+    Diffraction.Twelfth.Four.margin / 9
+
+@Diffraction.Twelfth.Tenths.tolerance : ∀ {b a : Bool} {u v : Diffraction.Twelfth.Copies.Patch},
+  Diffraction.Twelfth.Copies.allowed Diffraction.Twelfth.Tenths.nine u →
+    Diffraction.Twelfth.Copies.allowed Diffraction.Twelfth.Tenths.nine v →
+      ∀ (z : Diffraction.Recovery.Frequency Diffraction.Enumeration.Manifest.Axis → ℝ),
+        (∀ k ∈ Diffraction.Twelfth.Tenths.sensors,
+            |Diffraction.Twelfth.Tenths.level (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine b u)
+                    k -
+                  z k| <
+              Diffraction.Twelfth.Four.margin / 18) →
+          (∀ k ∈ Diffraction.Twelfth.Tenths.sensors,
+              |Diffraction.Twelfth.Tenths.level (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine a v)
+                      k -
+                    z k| <
+                Diffraction.Twelfth.Four.margin / 18) →
+            Diffraction.Twelfth.Copies.result b u = Diffraction.Twelfth.Copies.result a v
+
+Diffraction.Twelfth.Tenths.tie : ∃ z,
+  ∀ k ∈ Diffraction.Twelfth.Tenths.sensors,
+    |Diffraction.Twelfth.Tenths.level
+              (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine false Diffraction.Twelfth.Tenths.first)
+              k -
+            z k| ≤
+        Diffraction.Twelfth.Four.margin / 18 ∧
+      |Diffraction.Twelfth.Tenths.level
+              (Diffraction.Twelfth.Copies.signal Diffraction.Twelfth.Tenths.nine false
+                Diffraction.Twelfth.Tenths.second)
+              k -
+            z k| ≤
+        Diffraction.Twelfth.Four.margin / 18
+
+Diffraction.Twelfth.Tenths.one_reading : Diffraction.Twelfth.Copies.resolves (Diffraction.Twelfth.Copies.panel 3 3)
+  (Diffraction.Recovery.Cone.point (Diffraction.Twelfth.Copies.panelBox 3 3) 25 6)

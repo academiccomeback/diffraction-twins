@@ -3,7 +3,7 @@
 This section justifies completeness of the search space. It is important that a search never presume a representation by disjoint copies. Page 3 gives a case that would be lost.
 
 \minor{Normalizing the box}
-Use the smallest axis-aligned box containing the union. Outside empty layers can be deleted without creating paths or introducing new allowed edits. Both masks already span $x$ because they have the same contacts. In three dimensions require both transverse extents of the joint box to be at least two. Interchanging the transverse axes allows $h\ge d$.
+First use the smallest axis-aligned box containing the union. Deleting empty outer layers creates no occupied path and removes available edits. Matched contacts make both masks span $x$. If removing padding makes a spatial pair planar, the original volume is at least twice the planar minimum, hence at least 108. A single line cannot give opposite states. Thus, after solving the planar problem, it suffices through volume 72 to test jointly tight boxes with both transverse lengths at least two. Order them so $h\ge d$.
 
 The projection of the difference support onto each coordinate determines that coordinate's span. The two masks therefore have equal individual spans, although their lower corners can differ. Translate each separately to lower corner zero, obtaining polynomials $A_0,B_0$. For a tight polynomial $P$ define $P^*=\mathbf x^{\deg P}P(\mathbf x^{-1})$, using coordinatewise degrees. This reversal is multiplicative since degrees add in an integral domain.
 
@@ -56,7 +56,7 @@ Spatial, volume 64 to 72 &16&27&485&512&256\\
 \bottomrule
 \end{tabular*}
 \tabclose
-Each independent planar implementation returned exactly the same two classes. The band search visited $49\,856\,283\,444$ interior candidates and the companion line search visited $506\,772\,884$ leaves. These counts include multiplicities. Neither number measures distinct binary images. The spatial search used 1,044 thin-factor jobs, 38 full-dimensional jobs and 76 axis jobs. The independent implementations agreed on the classes in each of the 1,158 jobs. The depth-two shortcut also reproduced five recursive jobs, including two with solutions.
+Both planar implementations returned the same two classes. Their logs record $49\,856\,283\,444$ interior candidates in the band search and $506\,772\,884$ leaves in the line search, with multiplicities. Both spatial programs agreed on the classes in each of the 1,158 jobs (1,044 thin, 38 full, 76 axis). The depth-two shortcut also reproduced five recursive jobs, including two with solutions.
 
 \minor{Complete list of nonempty sizes in these ranges}
 The masks are labeled by electrical role. Quotient by simultaneous coordinate reflections and, for equal transverse dimensions, their interchange. The choice $h\ge d$ already removes the redundant order for unequal dimensions. Do not rotate a planar mask to change the prescribed electrode axis.
@@ -82,32 +82,35 @@ The all-axes columns refer to $A$ before and after allowing one edit. The last c
 \aside{All 262 representatives were independently checked by explicit ordered differences, paths, toggles, a vertex-capacitated flow and a minimum-cost addition path. The latter two computations also supply a cut and a repair for each entry in the atlas.}
 \newpage
 
-\topic{What was checked, and how to repeat it}
+\topic{From a search to a checked minimum}
 
-\minor{What the proof assistant certifies}
-The accompanying Lean 4.33.1 project contains 85 named theorems. The concrete masks, counts, face tests and single-site tests use kernel reduction. They do not import results from the C++ searches. The abstract proofs use a pinned Mathlib revision. The complete development was replayed in a fresh kernel environment, including imported declarations [10].
+The first question about a list of answers is whether each entry works. The harder question is whether an entire class of answers could have escaped the list. Both directions are proved in Lean 4.33.1 [10].
 
-The concrete checker maps $(x,y,z)$ to $x+(2w-1)(y+(2h-1)z)$ before counting bit overlaps. No two displacement triples collide. Indeed the difference of two $x$ lags has absolute value strictly less than $2w-1$. If it is a multiple of that base it must vanish. Cancel the equal digits and repeat for $y$. Negative lags follow by symmetry. Reachability starts on occupied left contacts and repeatedly adjoins occupied face neighbors. A finite graph of $N$ vertices needs at most $N$ such rounds. The code masks out false neighbors at row and layer boundaries.
+\minor{Why the encodings mean what they say}
+Encode each site by its row-major index. The inverse map recovers the coordinates by successive remainders. For correlations use padded strides, with index $x+(2w-1)(y+(2h-1)z)$. If two displacements collide, the difference of their first coordinates is a multiple of $2w-1$ of smaller absolute value. It vanishes. Divide out that base and repeat. Signed lags therefore retain every displacement count. For the crossing test, iteratively adjoin occupied face neighbors, suppressing steps across row and layer boundaries. A reachable site has a simple path, so the number of sites bounds the rounds needed.
+
+\minor{Why an omitted solution would be impossible}
+A robust pair in a jointly tight box gives a signed factorization, then a parity instance with the restrictions of page 15. Each possible split occurs in a checked list. A plan orders the free bits and schedules the tests whose inputs are already fixed. The proof shows that rejection at such a test excludes a valid completion. Fixing initial bits partitions the work. Every prefix is covered. At a surviving assignment, the two encodings must occur together in the oriented list for that box.
+
+This proof uses 2,635 plans on 105 boxes, split into 15,359 checked blocks across 665 batches. These are separate from the search jobs on page 17. Kernel reduction checks the blocks. The aggregate implication and its converse yield the classification. Cropping, the planar bound and the explicit witnesses give all six minima without assuming the original box was tight.
+
+\minor{Following a particular result}
+For example, start with \texttt{Enumeration.result1}. Its conclusion is \texttt{ExactMinima}, six least-element statements. The proof combines attained bounds with \texttt{Enumeration.census}. The latter proves the oriented membership implication for every eligible input. The equality of the generated list with precisely the allowed pairs, and the passage to reflection classes, appear separately in \texttt{Enumeration.Survey}. All names here are relative to the \texttt{Diffraction} namespace.
+
+\minor{How to inspect the scope}
+The project has 1,496 modules and 24,580 public theorem entries, including generated certificates and supporting lemmas. The proof audit traverses private proofs as well. Its only permitted axioms are propositional extensionality, classical choice and quotient soundness. The archive prints 241 theorem statements and 46 definitions in page order.
 
 \tabopen
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{108bp}p{360bp}@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
 \toprule
-Module & Scope of the formal result\\
+Question & Where to start in the archive\\
 \midrule
-\texttt{Concrete} & Six finite robust pairs, direction restrictions, corner stress test, a two-edit example, and the small strip's optics.\\
-\texttt{Examples}, \texttt{Optics} & The 54- and 55-site polynomial products, the $12\times3$ construction, its scaling identity and the padded lag encoding.\\
-\texttt{Algebra}, \texttt{Fault} & Factor reversal up to associates, reference rigidity, the one-edit theorem, exact level membership for two mask pairs and the quarter-turn separation inequality.\\
-\texttt{Barrier}, \texttt{Repeater} & Explicit interval and residue predicates for the two families, electrode equality, tolerance of arbitrary finite edit sets below the thresholds and matching upper witnesses.\\
-\texttt{Counts}, \texttt{Geometry} & The integer deductions from projected counts and the arithmetic estimates used to convert fine path lengths to coarse ones.\\
-\texttt{Decoder}, \texttt{Return} & Cosine recurrence in reciprocal variables, parity decoding and injectivity at fixed length. Concrete four-edit return and the pair attaining squared distance eight.\\
-\texttt{HalfWord}, \texttt{Packing} & Bounds on solutions of a binary word equation and on the number of sorted address lists. Exact budgets for both counting arguments on pages 23--24.\\
-\texttt{Coding} & Union bound for a family of such equations, existence given a cardinality gap, autocorrelation expansion and the final integer energy estimate.\\
+What does a particular statement quantify over? & \texttt{results/lean/statements.txt}\\
+Which file proves it, with which axioms? & \texttt{results/lean/index.txt}\\
+How can I rerun the checks? & \texttt{PROOFS.md} and \texttt{REVIEW.md}\\
 \bottomrule
 \end{tabular*}
 \tabclose
 
-\minor{Limits of the checks}
-The identification of the code's bit operations with the stated graph model, the passage from the symbolic polynomial expansions to tiled arrays, the specialization of the horizontal matrix, the geometric routing and the functional analysis are explained in the text. The search engines, their coverage arguments, finite-element bounds and Poisson estimates are outside the Lean proof. No assertion of global minimality is imported as an axiom. The formal audit lists only propositional extensionality, classical choice and quotient soundness.
-
-\aside{The package README gives commands for a short verification, a full rerun of both search engines, a fresh Lean replay and a check of the continuum certificates using only the Python standard library. The study is computational and mathematical. Independent peer review and physical replication remain open.}
+\aside{The kernel checks the mathematics of the models. Historical search counters and solver diagnostics describe recorded runs. The optical simulations on pages 28--31 are reproducible numerical experiments. A proof of the model cannot establish that an instrument obeys it.}
 \newpage

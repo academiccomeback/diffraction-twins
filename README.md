@@ -1,17 +1,23 @@
 # Diffraction twins
 
 **Equal Fourier intensities, different electrical paths**  
-Published by **Saarang Panth** · 13 December 2026 · AI-assisted computational preprint
+Published by **Saarang Panth** · Second edition · 14 December 2026 · AI-assisted computational preprint
 
-Two circuits have the same clean diffraction pattern at every frequency. They even touch the electrodes in the same places. One conducts and the other stays open after any one cell changes. That single change can also tell an optical observer which circuit they have.
+Two patterns have identical diffraction intensities at every frequency in a scalar model. They even meet the electrodes at exactly the same sites. One conducts and the other stays open after any one cell changes. Yet that same change can reveal the design to a detector that could never distinguish the clean patterns.
 
 ![Two six-by-nine masks with their shared intensity pattern. The amber circuit has two independent paths, while the teal circuit has no crossing.](output/overview.png)
 
-[Read the paper](output/pdf/diffraction-twins.pdf) · [Download the experiment](https://github.com/academiccomeback/diffraction-twins/releases/download/v1.0.0/experiment.html) · [Original v1.0.0 archive](https://github.com/academiccomeback/diffraction-twins/releases/download/v1.0.0/diffraction-twins.zip) · [Lean proofs](PROOFS.md) · [Review the evidence](REVIEW.md)
+[Study guide](https://diffraction.academiccomeback.com/) · [Read the paper](output/pdf/diffraction-twins.pdf) · [Download the experiment](https://github.com/academiccomeback/diffraction-twins/releases/download/v2.0.0/experiment.html) · [Research archive](https://github.com/academiccomeback/diffraction-twins/releases/download/v2.0.0/diffraction-twins.zip) · [Lean proofs](PROOFS.md) · [Optical inspection](INSPECTION.md) · [Wafer simulations](WAFER.md) · [Review guide](REVIEW.md)
 
-**Formal proofs.** This branch extends the original release with Lean proofs of Theorems 2–9 and 11 and the full edit classification in Result 10. [The proof guide](PROOFS.md) links each statement, gives replay instructions and explains which finite searches have a kernel proof. A [second kernel check](PROOFS.md#independent-checks-of-results-211) covers all ten results numbered 2–11. The PDF retains its original account of the first 85 dependency checks.
+**How small can the patterns be?** A 6 × 9 rectangle suffices. It has 54 sites and each design occupies 27 of them. The smaller boxes are ruled out by proof. [Result 1](output/pdf/diffraction-twins.pdf#page=2) gives six exact minima and the [proof guide](PROOFS.md) explains how the classification checks every case.
 
-Open the downloaded [experiment.html](output/experiment.html) in a browser. It works offline without a server or installation. The [review guide](REVIEW.md) maps each claim to its computational evidence, formal proof boundaries and outstanding questions.
+**Can this help locate a fault?** On a finite panel of nine copies, an edit at the same local site in different copies gives identical data at every reciprocal order, even with phase. Two additional directions break that tie. In one simulated test at a fixed expected clean count, four orders recover the source, site and copy in 10.63% of trials. Six spots recover them in 90.24%. [See the worked example](INSPECTION.md) and explore how a wave simulation with depth can distinguish even the pristine patterns.
+
+**What happens on silicon?** The isolated fault, the light source and the camera now have a size. The [wafer study](WAFER.md) follows a known local deletion through the wave calculation and shows how to read the six measurements from one exposure. [Give the camera an intact option](WAFER.md#what-if-nothing-is-missing) and see how often it sounds a false alarm. [Move the cutoff](https://diffraction.academiccomeback.com/#cutoff) to see why a clean panel can score higher than a damaged one. A separate transparent-conductor experiment asks whether the intended open circuit can have a buried connection. Moving a narrow connection closer to the pads lowers resistance in a uniform model. Allowing conductivity to increase with depth can reverse the answer.
+
+**What is proved?** The 50-page second edition includes Lean proofs for the mathematical results numbered 1–15, including the six minima, the atlas, the arbitrary-edit-budget construction and the detector bounds. A [page-ordered transcript](results/lean/statements.txt) displays the exact hypotheses and definitions. Page 18 describes the audit. The three-row width formula for all gaps remains a conjecture beyond the eleven certified cases. Photon trials and wave calculations are numerical experiments. No physical device was tested.
+
+Open the downloaded [experiment.html](output/experiment.html) locally in a browser. All seven tools work offline. The [first edition](https://github.com/academiccomeback/diffraction-twins/releases/tag/v1.0.0) remains available.
 
 ## A five-minute experiment
 
@@ -20,6 +26,8 @@ Open the downloaded [experiment.html](output/experiment.html) in a browser. It w
 3. Try **Find edits**. It uses 187 intensity samples to recover up to three changed cells in the known pair. Try the four-edit example and the ambiguity at the midpoint of two noisy measurements.
 4. Switch to the 26 × 9 pair in **Conductance**. The continuum bounds and mesh approximations refer to an ideal two-material rectangle. They are predictions. There was no physical measurement.
 5. Browse **Atlas** for all 262 equivalence classes. **Decoder** is a separate two-exposure idealization using a point reference and extreme numerical precision.
+6. Choose **Inspection**. Keep the missing square in the same local position and switch copies. Then change from *Four orders* to *Six spots*. Watch the last two readings.
+7. In **Wafer**, compare the two predicted diffraction patterns for a material stack. Try the camera example. Then choose *Look below the surface* and move down through the conductor to find a hidden bridge.
 
 Horizontal position x runs fastest, then y down the picture, then z through layers. Sites are numbered from zero. For width w and height h, the index is x + w(y + hz). A numbered row uses its least significant bit at the left. An occupied site is written as # and an empty site as a dot. A is the conducting mask, B the open one. Electrode contacts may themselves be edited. Optical equivalence is only required before editing unless a return is specified.
 
@@ -32,9 +40,9 @@ python -B release.py verify
 python -B reproduce.py check
 ```
 
-Use a 64-bit installation of Python 3.10 or later. The two commands above use only the standard library. The second takes roughly a minute on the development machine, depending on concurrent work. It recreates derived JSON files in results. No compilation, network, GPU, Lean, Python packages or API key is needed for this check.
+Use a 64-bit installation of Python 3.10 or later. The two commands above use only the standard library. The second recreates derived JSON files in results. No compilation, network, GPU, Lean, Python packages or API key is needed for this check.
 
-The short check independently constructs the job manifests. It compares all planar classes and the 3D outputs job by job, validates every representative, tests the examples and cut sets, reconstructs the edit tables to radius three and checks the larger-radius witnesses. It also recomputes all 32 exact trial energies, verifies the two clean ambiguities for the small and repeated designs, checks the nine minimum-distance witnesses, and checks the archived Lean and search records for consistency.
+The short check independently constructs the job manifests. It compares all planar classes and the 3D outputs job by job, validates every representative, tests the examples and cut sets, reconstructs the edit tables to radius three and checks the larger-radius witnesses. It also recomputes all 32 exact trial energies, verifies the two clean ambiguities for the small and repeated designs, checks the nine minimum-distance witnesses, and checks the archived Lean and search records for consistency. The inspection checks recalculate all ideal signatures, rescore the noiseless wave predictions and match the printed tables to archived counts. The wafer checks cover the material data, camera settings, confusion matrices, terminal currents, sidewalls and numerical diagnostics.
 
 Reading a transcript cannot prove that a program found every solution. To regenerate the searches or replay Lean use the commands below. The [review guide](REVIEW.md) distinguishes these different levels of verification.
 
@@ -45,7 +53,11 @@ Reading a transcript cannot prove that a program found every solution. To regene
 | `python -B src/certify.py` | Recompute the eight continuum intervals from the exact stored trial fields, using integers and fractions. |
 | `python -B tests/returns.py --all` | Compare complete integer products for every radius-three cross-source return in the atlas and the radius-four returns in the 6 × 9 pair. |
 | `python -B tests/gaps.py` | Audit all nine minimum squared distances with an independent Euclidean search tree. Requires NumPy and SciPy. |
-| `python -B reproduce.py demo` | Rebuild the standalone HTML from ui and results. Run the JavaScript optical and path tests and all 52,580 blind classifications with Node.js. |
+| `python -B reproduce.py inputs` | Match Lean inputs to the archived data and regenerate deterministic proof inputs in a temporary tree. |
+| `python -B reproduce.py coupon -j 1` | Repeat scalar, finite-panel and periodic photon trials with NumPy and SciPy. |
+| `python -B reproduce.py coupon --solve -j 2` | Also repeat the wave solver and numerical controls. See [dependencies and tolerances](INSPECTION.md#replay-and-data-dictionary). |
+| `python -B reproduce.py wafer -j 1` | Repeat the camera decisions and numerical controls from archived powers. The optional `--solve` also needs an OpenCL device with sufficient memory. See [wafer replay](WAFER.md#replay). |
+| `python -B reproduce.py demo` | Rebuild the standalone HTML from ui and results. Run the JavaScript optical and path tests and all 52,580 blind classifications with Node.js. Check all three inspection modes and compare the wafer displays with the archived records. |
 | `python -B reproduce.py analysis` | Regenerate the Poisson predictions, tile checks, finite-volume solutions and trial fields using NumPy and SciPy. Run in a copy if retaining the supplied certificates. |
 | `python -B reproduce.py paper` | Regenerate the figures and PDF, check links, page structure and text bounds, and render every page to tmp/pdfs. |
 
@@ -80,8 +92,10 @@ python -B reproduce.py cache
 python -B reproduce.py lean
 ```
 
-The first command fetches the pinned dependencies and relevant Mathlib build cache. The second builds the [full import tree](lean/Diffraction.lean), repeats the 85 original queries, audits the new modules and invokes leanchecker in normal and fresh modes. See the [current proof index](results/lean/index.txt) and [claim-by-claim guide](PROOFS.md). The proofs include all eight continuum enclosures, the nine minimum squared RMS distances, the sharp error thresholds and the 26 × 9 two-edit classification. Lean also proves the reduction to a finite factor search and the job counts. The exclusions of smaller boxes still depend on the search calculations in this revision.
+The first command fetches the pinned dependencies and relevant Mathlib build cache. The second builds the [full import tree](lean/Diffraction.lean), repeats the [85 original queries](lean/Audit.lean), checks the [dependency index](results/lean/index.txt) and [printed statements](results/lean/statements.txt) against live Lean output, then runs the pinned Lean checker in a [separate process for each module](tests/lean_modules.py). Sixty additional groups run with `--fresh`. These include the 665 enumeration batches and other major computations. The [proof guide](PROOFS.md) details exactly which checks cover which modules.
+
+**Allow substantial memory, disk space and time.** The 1,496 project modules include large generated certificates. A complete build and both replay passes can take many hours or longer. Use `-j 1` on a machine with limited memory. The runner defaults to two threads for the build and two single-threaded checker processes for the per-module replay. For just the full build, dependency audit and per-module replay use `python -B reproduce.py lean --fresh none`. You can then replay selected groups individually. The short archived-record check above uses no Lean installation.
 
 ## Environment and provenance
 
-The reference run used Windows x86-64, Python 3.12.7, NumPy 1.26.4, SciPy 1.13.1, Clang 20.1.0-rc2, Node.js 22.13.0 and Tectonic 0.17.0. Python 3.12 with ReportLab 4.4.9 and pypdf 6.21.4 was used for PDF production. Sources and data are generated from the displayed integer masks. The bibliography on page 27 links the literature and software. The mathematical scope and the direct predecessor on periodic transport are discussed on page 26. No claim of historical priority, independent peer review or laboratory validation is made.
+The original run used Windows x86-64, Python 3.12.7, NumPy 1.26.4, SciPy 1.13.1, Clang 20.1.0-rc2, Node.js 22.13.0 and Tectonic 0.17.0. Python 3.12 with ReportLab 4.4.9 and pypdf 6.21.4 was used for PDF production. Sources and data are generated from the displayed integer masks. The optical calculations used grcwa 0.1.2 and PyOpenCL 2026.1.5. See [materials, sources, credit and license](WAFER.md) for the external inputs. For the [wafer replay](WAFER.md#replay), install SciPy 1.15.3 to satisfy PyAMG 5.4.1. The wafer notes explain the original environment, the compatibility checks and the computing requirements. The bibliography on pages 48–50 links the literature and software. The mathematical scope and the direct predecessor on periodic transport are discussed on page 26. No claim of historical priority, independent peer review or laboratory validation is made.

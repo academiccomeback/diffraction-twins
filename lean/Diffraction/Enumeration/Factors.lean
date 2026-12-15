@@ -103,7 +103,7 @@ private theorem constant_quotient {W H : Poly ι R}
 
 /-- After canceling the common factor, coprimality forces exact reversal.
 The equality of nonzero evaluations at all ones fixes the constant. -/
-private theorem reduced_reverse [UniqueFactorizationMonoid R] {W : Poly ι R}
+theorem reduced_reverse [UniqueFactorizationMonoid R] {W : Poly ι R}
     (hv : V ≠ 0) (hw : W ≠ 0) (fitW : Fits v W)
     (full : ∀ i, v i ≤ degreeOf i V ∨ v i ≤ degreeOf i W)
     (cp : IsRelPrime V W) (eq : V*rev v V = W*rev v W)
@@ -196,3 +196,4 @@ theorem primitive_factor {P Q : Poly ι ℤ} {a : Index ι} (h : coeff a (P*Q) =
   exact isUnit_of_dvd_one ⟨coeff a T,h.symm⟩
 
 end Diffraction.Enumeration
+

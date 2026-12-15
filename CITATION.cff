@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Panth
     given-names: Saarang
-version: "1.0.0"
-date-released: 2026-12-13
+version: "2.0.0"
+date-released: 2026-12-14
 repository-code: "https://github.com/academiccomeback/diffraction-twins"
 preferred-citation:
   type: report
@@ -17,6 +17,6 @@ preferred-citation:
   publisher:
     name: "Saarang Panth"
   year: 2026
-  version: "1.0.0"
-  url: "https://github.com/academiccomeback/diffraction-twins/releases/tag/v1.0.0"
+  version: "2.0.0"
+  url: "https://github.com/academiccomeback/diffraction-twins/releases/tag/v2.0.0"
   notes: "AI-assisted computational preprint. Independent review remains open."

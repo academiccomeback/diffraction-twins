@@ -298,8 +298,105 @@ def code_diagram():
         p.line(x+222,22,x+222,108,INK,1)
     p.finish()
 
+def few():
+    p=Plate("few",126)
+    p.rect(0,0,W,126,SOFT,5)
+    p.board(EXAMPLES["plane"],0,20,9,12,rails=False)
+    for k,mark in [(15,"X"),(16,"Y"),(21,"Z")]:
+        i=k-1
+        require(EXAMPLES["plane"][1][i]=="#","marked site")
+        x,y=20+12*(i%6),9+12*(i//6)
+        p.rect(x+.4,y+.4,11.2,11.2,NIGHT,1)
+        p.label(x+6,y+9,mark,8.4,"Bold",WHITE,"center")
+    p.label(114,20,"A   /   Remove just one square",10.5,"Bold",INK)
+    raw=json.loads((ROOT/"results/coupon/positions.json").read_text(encoding="utf-8"))
+    fields=[(270,"Horizontal"),(342,"Vertical"),(414,"Diagonal +"),(486,"Diagonal −")]
+    for x,caption in fields:p.label(x,43,caption,8.85,"Bold",SUB,"right")
+    p.label(114,43,"Outcome",8.85,"Bold",SUB)
+    for j,(k,mark) in enumerate([(15,"X"),(16,"Y"),(21,"Z")]):
+        y=65+22*j
+        p.line(114,y-14,486,y-14,LINE,.6)
+        p.label(114,y,f"{mark}     {k}   /   ({(k-1)%6}, {(k-1)//6})",9.1,"Bold",INK)
+        for m,((x,_),(a,b)) in enumerate(zip(fields,raw["quadratic_powers"][k])):
+            z=a+b*math.sqrt(3)
+            color=TEAL if (m==0 and k in (15,21)) or (m==1 and k in (15,16)) else INK
+            p.label(x,y,f"{z:.4f}",10.1,"Mono",color,"right")
+    p.finish()
+
+
+def copy_phase():
+    p=Plate("copy_phase",134)
+    p.rect(0,0,W,134,SOFT,5)
+    cols=[COPPER,TEAL,"#5747A2"]
+    x0,y0,s=15,11,3.35
+    p.rect(x0-5,y0-4,30*s+10,33*s+8,WHITE,3)
+    for j in range(3):
+        for i in range(3):
+            x,y=x0+12*i*s,y0+12*j*s
+            p.board(EXAMPLES["plane"],0,x,y,s,rails=False)
+            if not j:
+                ox,oy=x+2.5*s,y+2.5*s
+                p.dot(ox,oy,5.65,WHITE);p.dot(ox,oy,4.5,cols[i]);p.dot(ox,oy,1.6,WHITE)
+    p.label(144,22,"One step across the array",10.3,"Bold",INK)
+    p.label(144,42,"A shift of 12 cells adds",9.55,"UI",SUB)
+    p.label(144,56,"one turn at 1/12 and",9.55,"UI",SUB)
+    p.label(144,70,"1.2 turns at 1/10.",9.55,"UI",SUB)
+    for j in range(3):
+        p.dot(149+49*j,101,3.8,cols[j])
+        p.label(157+49*j,104,f"i = {j}",8.7,"Mono",INK)
+    p.line(295,13,295,121,LINE)
+    for j,den in enumerate((12,10)):
+        x,y=350+97*j,61
+        p.dot(x,y,30.8,LINE);p.dot(x,y,30,WHITE)
+        p.line(x-25,y,x+25,y,LINE,.45);p.line(x,y-25,x,y+25,LINE,.45)
+        p.label(x,18,"1/"+str(den),10,"Bold",INK,"center")
+        for k in reversed(range(3)):
+            a=math.tau*(12*k/den)
+            end=x+30*math.cos(a),y-30*math.sin(a)
+            p.line(x,y,*end,cols[k],1.1)
+            p.dot(*end,(2.1+2.2*k) if not j else 3.7,cols[k])
+        p.dot(x,y,1.9,INK)
+        p.label(x,114,("All coincide","72° apart")[j],9.65,"Bold",TEAL,"center")
+    p.finish()
+
+
+def relief():
+    p=Plate("relief",136)
+    p.rect(0,0,W,136,SOFT,5)
+    p.label(13,19,"Periodic relief   /   cross-section",9.8,"Bold",INK)
+    p.label(13,39,"Air",9.2,"UI",SUB)
+    p.rect(14,74,173,25,"#C7D9DC")
+    # First occupied row, motif A, with a three-cell rim at each end.
+    step=173/12
+    p.rect(14+3*step,74-.8*step,6*step,.8*step,WARM)
+    p.label(14+6*step,55,"80 nm",9.1,"Bold",WARM,"center")
+    p.label(100.5,90,"Substrate   n = 1.46",9.15,"UI",INK,"center")
+    p.line(14,112,187,112,INK,.65)
+    for x in (14,187):p.line(x,108,x,116,INK,.9)
+    p.rect(68,105,65,15,SOFT)
+    p.label(100.5,116,"1,200 nm",9.25,"Mono",INK,"center")
+    p.line(202,12,202,124,LINE)
+    p.label(218,19,"Clean reflected power ratio   /   B divided by A",9.85,"Bold",INK)
+    data=list(csv.DictReader((ROOT/"results/coupon/sweep.csv").open(encoding="ascii")))[:16]
+    atx=lambda n:257+224*(n-1)/.6
+    aty=lambda z:96-82*(z-1)
+    for z in (1.,1.25,1.5,1.75):
+        p.line(257,aty(z),481,aty(z),LINE,.55)
+        p.label(247,aty(z)+3,f"{z:.2f}",8.7,"Mono",SUB,"right")
+    prev=None
+    for a,b in zip(data[::2],data[1::2]):
+        n=float(a["ridge_n"]);z=float(b["R2"])/float(a["R2"])
+        require(a["label"]=="0" and b["label"]=="109" and int(a["h"])==9,"sweep")
+        xy=atx(n),aty(z)
+        if prev:p.line(*prev,*xy,TEAL,1.5)
+        p.dot(*xy,2.55,TEAL);prev=xy
+    for n in (1.,1.2,1.4,1.6):p.label(atx(n),110,f"{n:.1f}",8.8,"Mono",SUB,"center")
+    p.label(369,127,"Ridge refractive index",9.1,"UI",SUB,"center")
+    p.finish()
+
+
 def figures():
-    for f in (finite,detector,gapfig,symbols,layers,tiles,comparefig,enclosure,return_figure,margin_diagram,code_diagram):f()
+    for f in (finite,detector,gapfig,symbols,layers,tiles,comparefig,enclosure,return_figure,margin_diagram,code_diagram,few,copy_phase,relief):f()
 
 if __name__=="__main__":
     T.mkdir(parents=True,exist_ok=True);register();figures()

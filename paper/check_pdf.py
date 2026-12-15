@@ -4,14 +4,19 @@ from PIL import Image
 import pdfplumber
 from pypdf import PdfReader
 from art import ROOT,T,OUT
-import subprocess
+import re,subprocess
 
 
 def inspect():
     path=OUT/"diffraction-twins.pdf"
     reader=PdfReader(path)
-    sources=reader.pages[-1].get("/Annots",[])
-    if len(sources)!=13:raise ValueError("external links")
+    sources=[item for page in reader.pages[-3:] for item in page.get("/Annots",[])]
+    if len(reader.pages)!=50:raise ValueError("second-edition page count")
+    if len(sources)!=38:raise ValueError("external links")
+    if len({a.get_object()["/A"]["/URI"] for a in sources})!=38:
+        raise ValueError("duplicate reference or resource link")
+    if [reader.get_destination_page_number(mark) for mark in reader.outline]!=list(range(50)):
+        raise ValueError("bookmark destinations")
     with pdfplumber.open(str(path)) as doc:
         words=[]
         for j,p in enumerate(doc.pages,1):
@@ -28,6 +33,10 @@ def inspect():
                 if max(c["bottom"] for c in body)>744:raise ValueError(("footer",j))
         text="\n\n".join(words)
         (T/"extracted.txt").write_text(text,"utf-8")
+        if re.search("LAYOUT[ ]*ONLY|PLACEHOLDER|XXXX+|@@|NOT DATA",text):
+            raise ValueError("unexpected draft material")
+        captions=[int(n) for n in re.findall(r"(?m)^Figure\s*(\d+)\.",text)]
+        if captions!=list(range(1,24)):raise ValueError(("check caption sequence",captions))
         if "Diffraction twins" not in text or "The 54-site pair" not in text:raise ValueError("text")
     if len(reader.outline)!=len(reader.pages):raise ValueError("outlines")
     dest=T/"page"

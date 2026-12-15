@@ -1,0 +1,115 @@
+import Diffraction.Atlas.Ops
+
+/-! Boundary masks and face adjacency for every box in the census. -/
+set_option autoImplicit false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+namespace Diffraction.Enumeration.Checks
+
+theorem grid4x2x2 : Atlas.graphs ⟨4,2,2⟩ = true := by decide +kernel
+theorem grid4x3x2 : Atlas.graphs ⟨4,3,2⟩ = true := by decide +kernel
+theorem grid4x3x3 : Atlas.graphs ⟨4,3,3⟩ = true := by decide +kernel
+theorem grid4x4x1 : Atlas.graphs ⟨4,4,1⟩ = true := by decide +kernel
+theorem grid4x4x2 : Atlas.graphs ⟨4,4,2⟩ = true := by decide +kernel
+theorem grid4x4x3 : Atlas.graphs ⟨4,4,3⟩ = true := by decide +kernel
+theorem grid4x4x4 : Atlas.graphs ⟨4,4,4⟩ = true := by decide +kernel
+theorem grid4x5x1 : Atlas.graphs ⟨4,5,1⟩ = true := by decide +kernel
+theorem grid4x5x2 : Atlas.graphs ⟨4,5,2⟩ = true := by decide +kernel
+theorem grid4x5x3 : Atlas.graphs ⟨4,5,3⟩ = true := by decide +kernel
+theorem grid4x6x1 : Atlas.graphs ⟨4,6,1⟩ = true := by decide +kernel
+theorem grid4x6x2 : Atlas.graphs ⟨4,6,2⟩ = true := by decide +kernel
+theorem grid4x6x3 : Atlas.graphs ⟨4,6,3⟩ = true := by decide +kernel
+theorem grid4x7x1 : Atlas.graphs ⟨4,7,1⟩ = true := by decide +kernel
+theorem grid4x7x2 : Atlas.graphs ⟨4,7,2⟩ = true := by decide +kernel
+theorem grid4x8x1 : Atlas.graphs ⟨4,8,1⟩ = true := by decide +kernel
+theorem grid4x8x2 : Atlas.graphs ⟨4,8,2⟩ = true := by decide +kernel
+theorem grid4x9x1 : Atlas.graphs ⟨4,9,1⟩ = true := by decide +kernel
+theorem grid4x9x2 : Atlas.graphs ⟨4,9,2⟩ = true := by decide +kernel
+theorem grid4x10x1 : Atlas.graphs ⟨4,10,1⟩ = true := by decide +kernel
+theorem grid4x11x1 : Atlas.graphs ⟨4,11,1⟩ = true := by decide +kernel
+theorem grid4x12x1 : Atlas.graphs ⟨4,12,1⟩ = true := by decide +kernel
+theorem grid4x13x1 : Atlas.graphs ⟨4,13,1⟩ = true := by decide +kernel
+theorem grid5x2x2 : Atlas.graphs ⟨5,2,2⟩ = true := by decide +kernel
+theorem grid5x3x2 : Atlas.graphs ⟨5,3,2⟩ = true := by decide +kernel
+theorem grid5x3x3 : Atlas.graphs ⟨5,3,3⟩ = true := by decide +kernel
+theorem grid5x4x1 : Atlas.graphs ⟨5,4,1⟩ = true := by decide +kernel
+theorem grid5x4x2 : Atlas.graphs ⟨5,4,2⟩ = true := by decide +kernel
+theorem grid5x4x3 : Atlas.graphs ⟨5,4,3⟩ = true := by decide +kernel
+theorem grid5x5x1 : Atlas.graphs ⟨5,5,1⟩ = true := by decide +kernel
+theorem grid5x5x2 : Atlas.graphs ⟨5,5,2⟩ = true := by decide +kernel
+theorem grid5x6x1 : Atlas.graphs ⟨5,6,1⟩ = true := by decide +kernel
+theorem grid5x6x2 : Atlas.graphs ⟨5,6,2⟩ = true := by decide +kernel
+theorem grid5x7x1 : Atlas.graphs ⟨5,7,1⟩ = true := by decide +kernel
+theorem grid5x7x2 : Atlas.graphs ⟨5,7,2⟩ = true := by decide +kernel
+theorem grid5x8x1 : Atlas.graphs ⟨5,8,1⟩ = true := by decide +kernel
+theorem grid5x9x1 : Atlas.graphs ⟨5,9,1⟩ = true := by decide +kernel
+theorem grid5x10x1 : Atlas.graphs ⟨5,10,1⟩ = true := by decide +kernel
+theorem grid5x11x1 : Atlas.graphs ⟨5,11,1⟩ = true := by decide +kernel
+theorem grid6x2x2 : Atlas.graphs ⟨6,2,2⟩ = true := by decide +kernel
+theorem grid6x3x1 : Atlas.graphs ⟨6,3,1⟩ = true := by decide +kernel
+theorem grid6x3x2 : Atlas.graphs ⟨6,3,2⟩ = true := by decide +kernel
+theorem grid6x3x3 : Atlas.graphs ⟨6,3,3⟩ = true := by decide +kernel
+theorem grid6x4x1 : Atlas.graphs ⟨6,4,1⟩ = true := by decide +kernel
+theorem grid6x4x2 : Atlas.graphs ⟨6,4,2⟩ = true := by decide +kernel
+theorem grid6x4x3 : Atlas.graphs ⟨6,4,3⟩ = true := by decide +kernel
+theorem grid6x5x1 : Atlas.graphs ⟨6,5,1⟩ = true := by decide +kernel
+theorem grid6x5x2 : Atlas.graphs ⟨6,5,2⟩ = true := by decide +kernel
+theorem grid6x6x1 : Atlas.graphs ⟨6,6,1⟩ = true := by decide +kernel
+theorem grid6x6x2 : Atlas.graphs ⟨6,6,2⟩ = true := by decide +kernel
+theorem grid6x7x1 : Atlas.graphs ⟨6,7,1⟩ = true := by decide +kernel
+theorem grid6x8x1 : Atlas.graphs ⟨6,8,1⟩ = true := by decide +kernel
+theorem grid6x9x1 : Atlas.graphs ⟨6,9,1⟩ = true := by decide +kernel
+theorem grid7x2x2 : Atlas.graphs ⟨7,2,2⟩ = true := by decide +kernel
+theorem grid7x3x1 : Atlas.graphs ⟨7,3,1⟩ = true := by decide +kernel
+theorem grid7x3x2 : Atlas.graphs ⟨7,3,2⟩ = true := by decide +kernel
+theorem grid7x3x3 : Atlas.graphs ⟨7,3,3⟩ = true := by decide +kernel
+theorem grid7x4x1 : Atlas.graphs ⟨7,4,1⟩ = true := by decide +kernel
+theorem grid7x4x2 : Atlas.graphs ⟨7,4,2⟩ = true := by decide +kernel
+theorem grid7x5x1 : Atlas.graphs ⟨7,5,1⟩ = true := by decide +kernel
+theorem grid7x5x2 : Atlas.graphs ⟨7,5,2⟩ = true := by decide +kernel
+theorem grid7x6x1 : Atlas.graphs ⟨7,6,1⟩ = true := by decide +kernel
+theorem grid7x7x1 : Atlas.graphs ⟨7,7,1⟩ = true := by decide +kernel
+theorem grid8x2x2 : Atlas.graphs ⟨8,2,2⟩ = true := by decide +kernel
+theorem grid8x3x1 : Atlas.graphs ⟨8,3,1⟩ = true := by decide +kernel
+theorem grid8x3x2 : Atlas.graphs ⟨8,3,2⟩ = true := by decide +kernel
+theorem grid8x3x3 : Atlas.graphs ⟨8,3,3⟩ = true := by decide +kernel
+theorem grid8x4x1 : Atlas.graphs ⟨8,4,1⟩ = true := by decide +kernel
+theorem grid8x4x2 : Atlas.graphs ⟨8,4,2⟩ = true := by decide +kernel
+theorem grid8x5x1 : Atlas.graphs ⟨8,5,1⟩ = true := by decide +kernel
+theorem grid8x6x1 : Atlas.graphs ⟨8,6,1⟩ = true := by decide +kernel
+theorem grid9x2x2 : Atlas.graphs ⟨9,2,2⟩ = true := by decide +kernel
+theorem grid9x3x1 : Atlas.graphs ⟨9,3,1⟩ = true := by decide +kernel
+theorem grid9x3x2 : Atlas.graphs ⟨9,3,2⟩ = true := by decide +kernel
+theorem grid9x4x1 : Atlas.graphs ⟨9,4,1⟩ = true := by decide +kernel
+theorem grid9x4x2 : Atlas.graphs ⟨9,4,2⟩ = true := by decide +kernel
+theorem grid9x5x1 : Atlas.graphs ⟨9,5,1⟩ = true := by decide +kernel
+theorem grid9x6x1 : Atlas.graphs ⟨9,6,1⟩ = true := by decide +kernel
+theorem grid10x2x2 : Atlas.graphs ⟨10,2,2⟩ = true := by decide +kernel
+theorem grid10x3x1 : Atlas.graphs ⟨10,3,1⟩ = true := by decide +kernel
+theorem grid10x3x2 : Atlas.graphs ⟨10,3,2⟩ = true := by decide +kernel
+theorem grid10x4x1 : Atlas.graphs ⟨10,4,1⟩ = true := by decide +kernel
+theorem grid10x5x1 : Atlas.graphs ⟨10,5,1⟩ = true := by decide +kernel
+theorem grid11x2x2 : Atlas.graphs ⟨11,2,2⟩ = true := by decide +kernel
+theorem grid11x3x1 : Atlas.graphs ⟨11,3,1⟩ = true := by decide +kernel
+theorem grid11x3x2 : Atlas.graphs ⟨11,3,2⟩ = true := by decide +kernel
+theorem grid11x4x1 : Atlas.graphs ⟨11,4,1⟩ = true := by decide +kernel
+theorem grid11x5x1 : Atlas.graphs ⟨11,5,1⟩ = true := by decide +kernel
+theorem grid12x2x2 : Atlas.graphs ⟨12,2,2⟩ = true := by decide +kernel
+theorem grid12x3x1 : Atlas.graphs ⟨12,3,1⟩ = true := by decide +kernel
+theorem grid12x3x2 : Atlas.graphs ⟨12,3,2⟩ = true := by decide +kernel
+theorem grid12x4x1 : Atlas.graphs ⟨12,4,1⟩ = true := by decide +kernel
+theorem grid13x2x2 : Atlas.graphs ⟨13,2,2⟩ = true := by decide +kernel
+theorem grid13x3x1 : Atlas.graphs ⟨13,3,1⟩ = true := by decide +kernel
+theorem grid13x4x1 : Atlas.graphs ⟨13,4,1⟩ = true := by decide +kernel
+theorem grid14x2x2 : Atlas.graphs ⟨14,2,2⟩ = true := by decide +kernel
+theorem grid14x3x1 : Atlas.graphs ⟨14,3,1⟩ = true := by decide +kernel
+theorem grid15x2x2 : Atlas.graphs ⟨15,2,2⟩ = true := by decide +kernel
+theorem grid15x3x1 : Atlas.graphs ⟨15,3,1⟩ = true := by decide +kernel
+theorem grid16x2x2 : Atlas.graphs ⟨16,2,2⟩ = true := by decide +kernel
+theorem grid16x3x1 : Atlas.graphs ⟨16,3,1⟩ = true := by decide +kernel
+theorem grid17x2x2 : Atlas.graphs ⟨17,2,2⟩ = true := by decide +kernel
+theorem grid17x3x1 : Atlas.graphs ⟨17,3,1⟩ = true := by decide +kernel
+theorem grid18x2x2 : Atlas.graphs ⟨18,2,2⟩ = true := by decide +kernel
+theorem grid18x3x1 : Atlas.graphs ⟨18,3,1⟩ = true := by decide +kernel
+
+end Diffraction.Enumeration.Checks

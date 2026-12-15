@@ -111,9 +111,9 @@ $("catalogue").onclick=e=>{
   location.hash="bench";navigate();loadPair(key);
 };
 function navigate(){
-  const want=location.hash.slice(1);
-  currentPage=["bench","flow","decode","recover","atlas"].includes(want)?want:"bench";
-  ["bench","flow","decode","recover","atlas"].forEach(k=>$(k).hidden=k!==currentPage);
+  const pageKey=location.hash.slice(1),want=["mesh","pupil","camera","print","transfer","noise","conductor","wall"].includes(pageKey)?"wafer":pageKey;
+  currentPage=["bench","flow","decode","recover","atlas","inspect","wafer"].includes(want)?want:"bench";
+  ["bench","flow","decode","recover","atlas","inspect","wafer"].forEach(k=>$(k).hidden=k!==currentPage);
   all("nav a").forEach(a=>{
     a.classList.toggle("active",a.hash==="#"+currentPage);
     if(a.hash==="#"+currentPage)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
@@ -122,6 +122,8 @@ function navigate(){
   if(currentPage==="flow")plotFlow();
   if(currentPage==="recover")findEdits();
   if(currentPage==="atlas")catalogue();
+  if(currentPage==="inspect")Inspection.show();
+  if(currentPage==="wafer")Wafer.show(pageKey);else Wafer.pause();
   window.scrollTo({top:0,behavior:"instant"});
 }
 let resizeFrame;

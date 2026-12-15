@@ -35,7 +35,7 @@ Removing the two left contacts $(0,1,1),(0,3,0)$ disconnects $A$. Adding $(0,0,0
 
 \topic{Keeping diagonal corners apart}
 
-Allowing corner contacts immediately turns on the nominally open member of Figure 1. The following replacement makes the construction insensitive to this ambiguity. In dimension $D=2$ or $3$, replace each cell by a block of side $3m$. Inside an occupied block keep the points for which at most one coordinate lies outside $[m,2m-1]$ in block coordinates. Empty blocks remain empty. Write $L_m$ for this operation.
+Corner contacts turn on the open member of Figure 1. To guard against this, replace each site in $D=2$ or $3$ dimensions by a block of side $3m$. In occupied blocks keep just the points with at most one local coordinate outside $[m,2m-1]$. Leave empty blocks empty. Call the result $L_m$.
 
 \pic{tiles}
 \descr{Figure 7.}{The open mask in Figure 1, the local contacts and the three slices of a unit three-dimensional tile.}
@@ -47,15 +47,17 @@ Allowing corner contacts immediately turns on the nominally open member of Figur
 \]
 The addition inequality holds also with a transverse coordinate fixed.
 
-\name{Proof}The mask polynomial now uses variables raised to $3m$ and a common tile factor. Tiles do not overlap. Each occupied electrode site contributes the same centered contact patch. By the vertex version of the max-flow min-cut theorem there are $\wire(A)$ vertex-disjoint coarse paths. Each traversed tile carries $m^{D-1}$ disjoint routes between its two arm faces. Across opposite faces take parallel lines. In a turn, inside the central $m$-square route $(0,j)$ along its row to $(j,j)$ and then to $(j,0)$ for $0\le j<m$. These nested paths are disjoint. Repeat in each slice for $D=3$. Every point of each interface patch is used once, so neighboring bundles join.
+\name{Proof}Substitute $3m$-th powers and multiply by the common tile polynomial. Tiles are disjoint and give centered contact patches. Each patch contains $N=m^{D-1}$ sites. Any two patches of a tile have $N$ disjoint routes between them. Go straight or turn along nested paths $(0,j)\to(j,j)\to(j,0)$ inside each central square, $0\le j<m$.
 
-For the reverse estimate take consecutive originally occupied fine sites on a path, with $k$ originally empty sites in between. Write $d_i$ for their absolute coarse coordinate differences and $t_i$ for the number of the two endpoints outside the central interval in coordinate $i$. Their fine separation per coordinate is at most $k+1$. The offset within the tiles can save at most $(1+t_i)m-1$, so
+Fix a fine cut. In each occupied tile let $r$ be the least number of reachable sites on any patch and $d$ the number deleted. At level $0\le j<N$ block each tile with $r\le j<r+d$. These tiles cut the coarse graph. Indeed, enter a surviving tile with more than $j$ possible arrivals. At most $d$ channels to any chosen exit are hit, so $r+d>j$, whence $r>j$. Starting with all $N$ left entries, a surviving path would reach the right electrode. Each tile is charged at most $d$ times. Summing the $N$ cut inequalities proves the first bound.
+
+For the second bound take consecutive original sites on a fine path, with $k$ empty sites between. Write $d_i$ for their coarse separation in coordinate $i$ and $t_i$ for the number of endpoints outside the central interval in that coordinate. Local offsets save at most $(1+t_i)m-1$ from $3md_i$. Fine separation is at most $k+1$, so
 \[
  3d_i\le\lfloor k/m\rfloor+1+t_i.
 \]
 Sum over at most three coordinates. Since $\sum_i t_i\le2$, integrality gives $\sum_i d_i\le\lfloor k/m\rfloor+1$. A Manhattan route therefore needs at most $\lfloor k/m\rfloor$ intermediate coarse additions. At either end, reaching a block $p$ columns from an electrode costs at least $3mp$ fine sites. A path containing only new sites costs at least $3mw$. Take a simple path and sum. The same construction respects a fixed coordinate.\proofend
 
-\name{Sharpness}For Figure 6 the two bounds give $2m^2$ and $2m$. The left contact patches realize the first. For the second, add $(2,8,0),(8,5,0)$ to $L_1 B$ to obtain a diagonal crossing. Enlarge each site to a cube of side $m$. Any entry and exit sites in a new cube can be joined in at most $m$ sites by simultaneous coordinate steps. This gives the matching upper bound.
+\name{Sharpness}In Figure 6 the left contacts give a cut of size $2m^2$. Add $(2,8,0),(8,5,0)$ to $L_1 B$ for a diagonal crossing. Expand every site to a cube of side $m$. Any entry and exit in a new cube join in at most $m$ sites by simultaneous steps, giving the matching $2m$ additions.
 \newpage
 
 \topic{The missing information is phase}

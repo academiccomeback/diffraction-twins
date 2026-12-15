@@ -1,0 +1,199 @@
+{
+  "seed": 20261214,
+  "trials": 2048,
+  "tilt": {
+    "power_bits": 172575,
+    "bytes_per_numerator": 21574,
+    "sha256": "e6997f43cd108dc3feb794dfa3bba2327116a266b8962da65a7c25c3fc233ea8",
+    "pair": [
+      747,
+      522
+    ],
+    "gap": 2.2852089886379675e-05
+  },
+  "frequencies": [
+    [
+      0.0011582153838913811,
+      0.08223329225628806
+    ],
+    [
+      0.08333333333333333,
+      0.0
+    ],
+    [
+      0.0,
+      0.08333333333333333
+    ],
+    [
+      0.08333333333333333,
+      0.08333333333333333
+    ],
+    [
+      0.08333333333333333,
+      -0.08333333333333333
+    ],
+    [
+      0.1,
+      0.0
+    ],
+    [
+      0.0,
+      0.1
+    ]
+  ],
+  "clean": [
+    94.43626879913745,
+    302.56406460551017,
+    89.78460969082653,
+    65.98076211353316,
+    57.32050807568877,
+    55.869064387914065,
+    11.312392165971698
+  ],
+  "rows": [
+    {
+      "model": "one",
+      "expected_clean_count": null,
+      "edits": 972,
+      "local_correct": 972,
+      "joint_correct": 972,
+      "missed_edits": 0,
+      "weakest_label": 1,
+      "weakest_correct": 1,
+      "clean": 2,
+      "false_alarms": 0
+    },
+    {
+      "model": "one",
+      "expected_clean_count": 1000000,
+      "edits": 1990656,
+      "local_correct": 146486,
+      "joint_correct": 39381,
+      "missed_edits": 1134,
+      "weakest_label": 156,
+      "weakest_correct": 0,
+      "clean": 4096,
+      "false_alarms": 4044
+    },
+    {
+      "model": "one",
+      "expected_clean_count": 10000000,
+      "edits": 1990656,
+      "local_correct": 264996,
+      "joint_correct": 119086,
+      "missed_edits": 1188,
+      "weakest_label": 771,
+      "weakest_correct": 1,
+      "clean": 4096,
+      "false_alarms": 3942
+    },
+    {
+      "model": "one",
+      "expected_clean_count": 100000000,
+      "edits": 1990656,
+      "local_correct": 611714,
+      "joint_correct": 352947,
+      "missed_edits": 1662,
+      "weakest_label": 767,
+      "weakest_correct": 4,
+      "clean": 4096,
+      "false_alarms": 3574
+    },
+    {
+      "model": "four",
+      "expected_clean_count": null,
+      "edits": 972,
+      "local_correct": 972,
+      "joint_correct": 108,
+      "missed_edits": 0,
+      "weakest_label": 2,
+      "weakest_correct": 0,
+      "clean": 2,
+      "false_alarms": 0
+    },
+    {
+      "model": "four",
+      "expected_clean_count": 1000000,
+      "edits": 1990656,
+      "local_correct": 1378362,
+      "joint_correct": 152989,
+      "missed_edits": 0,
+      "weakest_label": 2,
+      "weakest_correct": 0,
+      "clean": 4096,
+      "false_alarms": 6
+    },
+    {
+      "model": "four",
+      "expected_clean_count": 10000000,
+      "edits": 1990656,
+      "local_correct": 1905255,
+      "joint_correct": 211617,
+      "missed_edits": 0,
+      "weakest_label": 2,
+      "weakest_correct": 0,
+      "clean": 4096,
+      "false_alarms": 0
+    },
+    {
+      "model": "four",
+      "expected_clean_count": 100000000,
+      "edits": 1990656,
+      "local_correct": 1986793,
+      "joint_correct": 220759,
+      "missed_edits": 0,
+      "weakest_label": 2,
+      "weakest_correct": 0,
+      "clean": 4096,
+      "false_alarms": 0
+    },
+    {
+      "model": "six",
+      "expected_clean_count": null,
+      "edits": 972,
+      "local_correct": 972,
+      "joint_correct": 972,
+      "missed_edits": 0,
+      "weakest_label": 1,
+      "weakest_correct": 1,
+      "clean": 2,
+      "false_alarms": 0
+    },
+    {
+      "model": "six",
+      "expected_clean_count": 1000000,
+      "edits": 1990656,
+      "local_correct": 1355247,
+      "joint_correct": 996948,
+      "missed_edits": 0,
+      "weakest_label": 783,
+      "weakest_correct": 42,
+      "clean": 4096,
+      "false_alarms": 13
+    },
+    {
+      "model": "six",
+      "expected_clean_count": 10000000,
+      "edits": 1990656,
+      "local_correct": 1926426,
+      "joint_correct": 1796277,
+      "missed_edits": 0,
+      "weakest_label": 464,
+      "weakest_correct": 932,
+      "clean": 4096,
+      "false_alarms": 0
+    },
+    {
+      "model": "six",
+      "expected_clean_count": 100000000,
+      "edits": 1990656,
+      "local_correct": 1989005,
+      "joint_correct": 1988519,
+      "missed_edits": 0,
+      "weakest_label": 788,
+      "weakest_correct": 1947,
+      "clean": 4096,
+      "false_alarms": 0
+    }
+  ]
+}

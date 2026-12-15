@@ -1,0 +1,342 @@
+<section id="wafer" hidden>
+  <div class="lead">
+    <div><div class="eyebrow">07 &nbsp; / &nbsp; Silicon wafer</div>
+      <h1 id="wf-question">What changes inside the ridges?</h1>
+      <p id="wf-lead">Follow one optical cycle in a repeating pattern. Only the ridge material changes.</p>
+    </div>
+    <label class="picker"><span class="eyebrow">Numerical experiment</span>
+      <select id="wf-mode"><option value="wafer">Inside the ridges</option><option value="mesh">Compare solvers</option><option value="pupil">View the light</option><option value="camera">Locate one fault</option><option value="noise">Replay the noise</option><option value="conductor">Test a conductor</option><option value="wall">Look below the surface</option><option value="print">Print the edges</option><option value="transfer">Test a fixed library</option></select>
+    </label>
+  </div>
+  <div id="wf-field">
+    <div class="wf-topline">
+      <span>Layout A &nbsp; / &nbsp; 1.2 µm period</span>
+      <span>Red light &nbsp; / &nbsp; 632.8 nm</span>
+      <span>Horizontal polarization</span>
+    </div>
+    <div class="wf-maps">
+      <figure><figcaption><b>Oxide ridges</b><span>n = 1.46</span></figcaption>
+        <canvas class="wf-ground" id="wf-ox" width="600" height="600" aria-label="Signed horizontal electric field inside the repeating oxide relief"></canvas>
+        <div class="wf-value"><span>At the ring</span><output id="wf-vo"></output></div>
+      </figure>
+      <figure><figcaption><b>Nitride ridges</b><span>n = 2.00</span></figcaption>
+        <canvas class="wf-ground" id="wf-nit" width="600" height="600" aria-label="Signed horizontal electric field in the same layout with nitride ridges"></canvas>
+        <div class="wf-value"><span>At the ring</span><output id="wf-vn"></output></div>
+      </figure>
+      <article class="wf-settings">
+        <span class="eyebrow">One cycle &nbsp; / &nbsp; 2.11 fs</span>
+        <canvas id="wf-waves" width="720" height="340" aria-label="Horizontal field versus time at the ring. The two maxima occur at different times."></canvas>
+        <div class="wf-key"><span>Oxide</span><span>Nitride</span></div>
+        <div class="wf-param"><button id="wf-play" type="button" aria-pressed="false">Play</button><input type="range" id="wf-clock" value="38" min="0" max="360" aria-label="Optical phase in degrees" step="1"><output id="wf-time" for="wf-clock"></output></div>
+        <div class="wf-tip">Drag the ring on either map or use the arrow keys to sample a different point. <button id="wf-home" class="quiet" type="button">Reset point</button></div>
+        <div id="wf-sample" class="wf-small"></div>
+      </article>
+    </div>
+    <div class="wf-scale"><span>−3.2</span><i></i><span>+3.2</span><span>Signed electric field along x &nbsp;·&nbsp; Incident amplitude 1</span></div>
+    <p class="wf-note">The outlines mark the same 27 squares. The colors track the direction and strength of one electric field component. A camera detects a time-averaged power. <a href="#mesh">Compare the reflected powers ↗</a></p>
+    <details class="ix-method"><summary>Where are these values measured in the simulation?</summary>
+      <p>The slice passes through the middle of 80 nm ridges. Below them is 100 nm of silicon dioxide on absorbing silicon. Light arrives normally from air. The field includes the incoming wave, the reflection from the unpatterned layers and scattering from the relief. An optical cycle is about two quadrillionths of a second.</p>
+      <p>Both maps use a 4 nm Yee grid, with the same phase reference at the coating. Each stores the simulated complex horizontal component on a 300 × 300 lattice. Moving in time evaluates the real part of that phasor times exp(−iωt). Positions refer to electric edges. The fields are periodic in both horizontal directions. The material values are assumptions for the model.</p>
+    </details>
+  </div>
+  <div id="wf-mesh" hidden>
+    <div class="wf-form">
+      <label>Ridge material<select id="wf-index"><option value="n">Nitride · n = 2.00</option><option value="s">Oxide · n = 1.46</option></select></label>
+      <label>Reflected order<select id="wf-order"><option value="0">Horizontal (1, 0)</option><option value="1" selected>Vertical (0, 1)</option><option value="2">(1, 1)</option><option value="3">(1, −1)</option><option value="4">(−1, 0)</option><option value="5">(0, −1)</option><option value="6">(−1, −1)</option><option value="7">(−1, 1)</option></select></label>
+      <label>Method<select id="wf-solver"><option value="yee">Time domain · Yee</option><option value="inverse">Fourier · inverse rule</option><option value="direct">Fourier · direct rule</option></select></label>
+    </div>
+    <div class="wf-split">
+      <div class="wf-chart">
+        <div class="wf-head"><span class="eyebrow">Reflected power &nbsp; / &nbsp; ppm</span><div class="wf-key"><span>Amber</span><span>Teal</span></div></div>
+        <svg id="wf-lines" viewBox="0 0 640 330" role="img" aria-label="Reflected order power plotted against resolution. Exact values appear in the table."></svg>
+        <div id="wf-caption" class="wf-small"></div>
+      </div>
+      <div class="wf-values"><table><caption>Parts per million of incident power</caption><thead><tr><th id="wf-units">Step, nm</th><th>Amber</th><th>Teal</th><th>B / A</th></tr></thead><tbody id="wf-records"></tbody></table></div>
+    </div>
+    <p class="wf-note" id="wf-fine"></p>
+    <details class="ix-method"><summary>How can two correct implementations disagree?</summary>
+      <p>Each calculation approximates an infinite periodic problem with a finite representation. The time-domain method places electric and magnetic fields on a staggered grid. The Fourier calculations retain orders from −h to h on each axis, including modes that decay away from the pattern. The inverse rule treats the normal displacement at an interface as continuous. Truncation matters near sharp boundaries.</p>
+      <p>A smaller spatial step or more modes tests resolution. A small change on the last step cannot guarantee a small error. Both methods use the same unpolarized, normal illumination and the same assumed substrate. Agreement cannot validate the materials or the instrument. <a href="#pupil">Move to a finite panel ↗</a></p>
+    </details>
+  </div>
+  <div id="wf-pupil" hidden>
+    <div class="wf-topline"><span>One missing square &nbsp; / &nbsp; Central copy of A</span><span>632.8 nm &nbsp; / &nbsp; NA 0.80</span><span>Focused beam &nbsp; / &nbsp; 10 nm grid</span></div>
+    <div class="wf-film">
+      <figure>
+        <figcaption><b>Light in the pupil</b><span>Log scale</span></figcaption>
+        <canvas id="wf-photo" width="730" height="730" tabindex="0" aria-label="Simulated power arriving at the camera. Select a red photosite or use arrow keys." aria-describedby="wf-at"></canvas>
+        <div class="wf-range"><span>Faint</span><i></i><span>Bright</span></div>
+      </figure>
+      <div class="wf-settings">
+        <div class="wf-form">
+          <label>Photons per exposure<select id="wf-photons"><option value="10000000">10 million</option><option value="100000000">100 million</option><option value="1000000000" selected>1 billion</option></select></label>
+          <label>Central stop<select id="wf-plate"><option value="out">Removed</option><option value="in">Inserted</option></select></label>
+        </div>
+        <p class="wf-small">Click the map or use the arrow keys to move the ring. Coordinates count pixels from the optical axis.</p>
+        <div id="wf-seek"><button data-pos="0,0">Center</button><button data-pos="120,0">First order</button><button data-pos="0,156">Search window</button></div>
+        <div id="wf-at" class="wf-small" aria-live="polite"></div>
+        <div class="wf-meter" aria-hidden="true"><i></i></div>
+        <div class="wf-charge"><output id="wf-e"></output><span>11,121 e⁻ capacity</span></div>
+        <p id="wf-room"></p>
+        <p class="wf-small" id="wf-area"></p>
+        <a class="wf-goto" href="#camera">Which copy changed? ↗</a>
+      </div>
+    </div>
+    <details class="ix-method"><summary>How was the image calculated?</summary>
+      <p>Layout A has a hole at local site (2, 2) in its central copy. For each input polarization the field scattered by the nitride adds coherently to the bare reflection from the oxide and silicon. Average the two powers. An ideal relay maps each direction to an angle in the circular pupil. Inserting a square stop blocks the central beam in both transverse directions.</p>
+      <p>The picture uses four angular samples per pixel and a common log scale at all three exposures. The probe snaps to red sites two pixels apart. For the center reading we use a finer 8 × 8 integral. The other readings and the count of sites over capacity use the picture’s sampling. The camera study uses separate 3 × 3 integrals checked at 5 × 5.</p>
+      <p>The scale shows expected photoelectrons from the optical signal, before clipping, stray light, dark charge or read noise. It assumes 60% transmission and a 44.12% red response. The view omits the Bayer mosaic for clarity. The color image shows equivalent response at every location using the same red sensitivity.</p>
+    </details>
+  </div>
+  <div id="wf-camera" hidden>
+    <div class="wf-form">
+      <label>Simulation<select id="wf-panel"><option value="plane">Plane wave · 5 nm grid</option><option value="flat">Plane wave · 10 nm grid</option><option value="beam">Focused beam · 10 nm</option><option value="move">Shifted beam · 10 nm</option><option value="rough">Rough edges · 10 nm</option><option value="moved">Rough + shifted · 10 nm</option><option value="other">Second rough sample · 10 nm</option><option value="trial">Third sample + shift · 10 nm</option></select></label>
+      <label>Test conditions<select id="wf-fit"><option value="">Matched library</option></select></label>
+      <label><span id="wf-unit">Incident photons</span><select id="wf-budget"><option value="10000000">10 million</option><option value="100000000">100 million</option><option value="1000000000" selected>1 billion</option><option value="10000000000">10 billion</option></select></label>
+      <label>Readout<select id="wf-readout"><option value="summed">Sum each spot</option><option value="pixels">Keep each pixel</option></select></label>
+    </div>
+    <div class="wf-camera">
+      <article>
+        <h2>Pick the actual copy</h2>
+        <div id="wf-copies" class="wf-grid" aria-label="Actual copy"></div>
+        <p id="wf-selected" class="wf-small"></p>
+      </article>
+      <article>
+        <h2>Place the sensors</h2>
+        <div id="wf-options"></div>
+        <svg id="wf-lens" viewBox="0 0 328 246" role="img" aria-label="Pupil with sampled directions"></svg>
+        <div class="wf-small" id="wf-angles"></div>
+      </article>
+      <article>
+        <h2>Where does it guess?</h2>
+        <div class="wf-grid" id="wf-guess"></div>
+        <div class="wf-small" id="wf-summary" role="status"></div>
+      </article>
+    </div>
+    <div id="wf-rates" aria-label="Mean correct across all nine copy locations"></div>
+    <p class="wf-note" id="wf-explain"></p><p class="wf-note"><a href="#noise">Try a single exposure ↗</a> &nbsp; <a href="#print">See what changed at the edges ↗</a> &nbsp; <a href="#transfer">Compare references at equal dose ↗</a></p>
+    <details class="ix-method"><summary>What did we assume about the sample, detector and prior information?</summary>
+      <p>The panel has nine copies of A, each on a 1.2 µm pitch. One filled square at local coordinates (2, 2), counted from zero, is absent. The decoder knows that site and the original motif. It must pick one of nine equally likely copies. The broader 973-answer problem is in <a href="#inspect">Inspection</a>.</p>
+      <p>Each result comes from 8,192 trials at each location on one simulated specimen. Focus uses a 3 µm field radius. A shifted beam moves 150 nm right and 100 nm up. On the third sample it moves 105 nm left and 135 nm down. Roughness uses a correlated threshold perturbation with a nominal 2 nm edge displacement and rounded corners. The unshifted, smooth library can also be corrected by adding the difference between the clean test and clean reference signals. That correction assumes ideal calibration. The before-and-after option instead simulates a separate noisy exposure of the clean sample. The independent option uses a clean control from the other rough sample. Both use a library of changes predicted on a smooth sample. Read the per-view budget twice for those options.</p>
+      <p>An ideal stop blocks the square within ±0.30 on both direction-cosine axes, including the specular beam. The model excludes blooming outside the sampled areas. Each spot contains 25 red photosites. We sample photon counts, dark charge and read noise using an assumed 60% optical throughput and an approximate red sensitivity of 44.12%. The decoder uses a shifted Poisson score. For a plane wave, the budget counts light incident over the panel footprint. For a focused beam, it counts the entire beam, including light outside the panel. The search windows were chosen in a separate thin-screen calculation. Scores are predictions for these inputs, with no hardware measurements.</p>
+    </details>
+  </div>
+  <div id="wf-print" hidden>
+    <div class="wf-form">
+      <label>Mask edges<select id="wf-texture"><option value="rough">Rounded and rough</option><option value="round">Rounded only</option></select></label>
+      <label>Width of each view<select id="wf-scale"><option value="220">220 nm</option><option value="360">360 nm</option><option value="560">560 nm</option></select></label>
+      <label>Overlay<select id="wf-outline"><option value="lost">Outline on difference</option><option value="all">Outline on all</option><option value="none">No outline</option></select></label>
+    </div>
+    <div class="wf-maps wf-prints">
+      <figure>
+        <figcaption><b>Before</b><span>Central copy</span></figcaption>
+        <canvas id="wf-pre" width="440" height="440" aria-label="Simulated original printed surface, zoomed in at the planned deletion"></canvas>
+      </figure>
+      <figure>
+        <figcaption><b>After</b><span>Same edge field</span></figcaption>
+        <canvas id="wf-post" width="440" height="440" aria-label="Analogous surface with the central copy missing one square"></canvas>
+      </figure>
+      <figure>
+        <figcaption><b>Difference</b><span>Material lost</span></figcaption>
+        <canvas id="wf-lost" width="440" height="440" aria-describedby="wf-compare" aria-label="Area removed in the printed sample"></canvas>
+      </figure>
+    </div>
+    <div class="wf-counts">
+      <span>Drawing<b>10,000 nm²</b></span>
+      <span>Simulated print<b id="wf-area-lost"></b></span>
+      <span>Inside the target<b id="wf-on-target"></b></span>
+      <span>Outside the target<b id="wf-side"></b></span>
+    </div>
+    <p id="wf-compare" class="wf-note" role="status"></p>
+    <p class="wf-note">Try turning off roughness. Look closely at the corners. Even if the total comes back to 10,000 nm², the difference can extend beyond the design. <a href="#transfer">Can one set of predictions handle a different print? ↗</a></p>
+    <details class="ix-method"><summary>How did the mask produce these edges?</summary>
+      <p>The drawing contains a central copy with one square removed at site (2, 2) in the edited version. We blur both drawings with an 8 nm Gaussian before deciding which 1 nm squares to fill. A straight boundary gives a blurred value of one half at the original edge. Rounding by itself uses this cutoff everywhere.</p>
+      <p>For rough edges, a displacement field changes the cutoff locally. Shift a straight edge out by u, then use the value at distance u along the blurred profile as the new cutoff. Neighboring shifts are correlated on a 40 nm length scale. The input shifts have a 2 nm root mean square. We use the same field before and after, with seed 1729. The 10 nm wave grid uses averages of this finer picture.</p>
+      <p>In the simulations, both samples are printed from their respective drawings. A physical before and after experiment might introduce other changes. No microscope image or measured process distribution enters this calculation.</p>
+    </details>
+    <p class="wf-note"><a href="#conductor">See how edges affect a conducting film ↗</a></p>
+  </div>
+  <div id="wf-transfer" hidden>
+    <div class="wf-form">
+      <label>Test<select id="wf-exam"><option value="stress">Eight new settings</option><option value="beam">Smooth print · mesh check</option><option value="rough">Rough print · mesh check</option></select></label>
+      <label>Resolution<select id="wf-bank"><option value="">Primary test</option><option value="10">Refine test only</option><option value="20/3">Refine both</option></select></label>
+      <label>Incident photons in total<select id="wf-dose"><option value="1000000000">1 billion</option><option value="10000000000">10 billion</option></select></label>
+      <label>Windows<select id="wf-design"><option value="designed">Six · search</option><option value="tenths">Six · tenths</option><option value="grid">Four orders</option><option value="tilt">One tilt</option></select></label>
+      <label>Readout<select id="wf-bin"><option value="summed">Sum each spot</option><option value="pixels">Keep each pixel</option></select></label>
+    </div>
+    <div class="wf-topline" id="wf-grid-info"></div>
+    <div class="wf-split wf-exams">
+      <article class="wf-chart">
+        <div class="wf-head"><h2>Correct copy</h2><span id="wf-trials" class="eyebrow"></span></div>
+        <div id="wf-scores" role="status"></div>
+        <div class="wf-small" id="wf-chance"></div>
+      </article>
+      <article class="wf-chart">
+        <h2 id="wf-subject">Which specimen?</h2>
+        <div id="wf-pick" role="group" aria-label="Setting"></div>
+        <div id="wf-settings" class="wf-small"></div>
+      </article>
+    </div>
+    <p id="wf-takeaway" class="wf-note"></p>
+    <details class="ix-method"><summary>What can the prediction library see?</summary>
+      <p>Motif A and the missing local square are given. Each percentage uses 8,192 random observations at each of nine possible locations, with equal weight on every location. One test setting describes an entire group of 73,728 observations. A fresh draw of the noise keeps the same geometry.</p>
+      <p>The matched control has the correct mean powers for that setting. In the eight-setting test, the other rows all use the same predictions for a smooth panel under a centered beam. A single view uses the entire dose after the edit. A pair gets half before and half after. The decoder compares the observed difference with the predicted changes, weighting by the nominal variances. Both readings are noisy.</p>
+      <p>For the same specimen we share the edge perturbation. For drift we move the earlier beam by 25 nm. For an independent print we regenerate the clean sample with a different edge pattern under the same optics. Each stress test includes a fixed variation in red-site response and a small independent brightness error per observation. An experiment would also need pristine and unknown defects, repeatability tests and false alarm rates.</p>
+      <p>The stress tests start at 10 nm. Refining the test alone puts the synthetic specimen on a 6⅔ nm grid. Refining both puts the fixed library on this grid too. In the separate mesh checks on the smooth and rough prints, the test moves from 6⅔ to 5 nm while the fixed library moves from 10 to 6⅔ nm. The rough case uses the same edge field across grids. These tests isolate disagreement between grids and counting noise. <a href="#camera">Inspect individual guesses on the original grids ↗</a></p>
+    </details>
+  </div>
+
+  <div id="wf-noise" hidden>
+    <div class="wf-topline"><span>One billion incident photons</span><span>Simulated camera &nbsp; / &nbsp; 10 nm grid</span></div>
+    <div class="wf-split wf-stepper">
+      <div class="wf-values">
+        <div class="wf-head"><h2>One exposure</h2><button id="wf-predict">Reveal the answer</button></div>
+        <p class="wf-small">A square is missing from one of nine copies. Pick a copy to compare its prediction with the six readings.</p>
+        <div id="wf-makepick"></div>
+        <table><caption id="wf-example-caption">Window sums in electrons</caption><thead><tr><th scope="col">Window</th><th scope="col">Reading</th><th scope="col">Model</th><th scope="col">Loss</th></tr></thead>
+        <tbody id="wf-observed"></tbody></table>
+        <p id="wf-tried" class="wf-small" aria-live="polite"></p>
+      </div>
+      <div class="wf-values">
+        <h2>Replay the same light</h2>
+        <p class="wf-small">Keep the original signal counts. Add a uniform background, then electronic noise. Each row uses the same 73,728 simulated exposures.</p>
+        <div class="wf-form">
+          <label>Read each window<select id="wf-retain"><option value="summed">As one sum</option><option value="pixels">Keep 25 sites</option></select></label>
+        </div>
+        <div class="wf-key"><span>Selected six</span><span>Tenths six</span></div>
+        <div id="wf-replays"></div>
+        <p class="wf-small" id="wf-paired-note" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="wf-note">The search used a thin screen and no camera. At the selected offset of (+84, +60) sensor pixels, the full optical model predicts <strong id="wf-weak"></strong> signal electrons on average. Stray light and dark current add 157 more. Knowing their mean leaves the random fluctuations.</p>
+    <details><summary>How the score works</summary>
+      <p>For the single exposure we chose the two extra windows from the thin-screen search. For a predicted mean m and a reading x, use a penalty of m − x + (x + v) log((x + v) / (m + v)). Here v is 25 times the read variance of one red pixel. The library and the simulated camera share the same optical model. This shifted Poisson score approximates the statistics with read noise. The lowest total wins. Scores use unrounded readings.</p>
+      <p>The replay adds the same two sources of noise to each layout. The full camera trial uses a different random stream. Small differences in its rates are expected. <a href="#camera">Compare the main trial ↗</a></p>
+    </details>
+  </div>
+  <div id="wf-conductor" hidden>
+    <div class="wf-form">
+      <label>Pattern<select id="wf-film-edge"><option value="ideal">Original design</option><option value="plus">Grow by 2 nm</option><option value="minus">Erode by 2 nm</option><option value="round">Rounded</option><option value="rough">Rounded and rough</option></select></label>
+      <label>Electrical contacts<select id="wf-electrode"><option value="sheet">Through the film</option><option value="uniform">On top · uniform film</option><option value="graded">On top · graded film</option><option value="fine">On top · finer mesh</option><option value="transfer100">On top · extra resistance</option><option value="resistive">On top · high resistance</option></select></label>
+      <label>Fourier rule<select id="wf-ito-rule"><option value="inverse">Inverse</option><option value="direct">Direct</option></select></label>
+      <label>Wave cutoff<select id="wf-ito-h"><option>7</option><option>9</option><option>11</option><option selected>13</option><option>15</option></select></label>
+    </div>
+    <p class="wf-note"><a href="#wall">What if the bridge is buried? Explore the sidewalls ↗</a></p>
+    <div class="wf-topline wf-layer-select"><span id="wf-depth-label" aria-live="polite">Sheet voltage at every depth</span>
+        <label>Cut through the film<select id="wf-depth" disabled><option value="top">Near the top</option><option value="middle">Near the middle</option><option value="base">Near the bottom</option></select></label>
+    </div>
+    <div class="wf-maps wf-ito">
+      <figure><figcaption><b>Layout A</b><span id="wf-crossA"></span></figcaption>
+        <canvas id="wf-filmA" width="640" height="940" aria-label="Potential in layout A at the selected depth"></canvas>
+      </figure>
+      <figure><figcaption><b>Layout B</b><span id="wf-crossB"></span></figcaption>
+        <canvas id="wf-filmB" width="640" height="940" aria-label="Potential in layout B at the selected depth. A square indicates the magnified area."></canvas>
+      </figure>
+      <figure><figcaption><b>Corner of B</b><span>24 nm</span></figcaption>
+        <canvas id="wf-bridge" width="288" height="288" aria-label="Close view of the diagonal contact in layout B" aria-describedby="wf-zoom"></canvas>
+        <p id="wf-zoom" class="wf-small"></p>
+      </figure>
+    </div>
+    <div class="wf-scale"><b>0</b><i class="wf-ithue"></i><b>1</b><span>Normalized potential · white pads · gray pieces have no contact</span></div>
+    <div class="wf-split">
+      <div class="wf-values">
+        <h2>Same physical footprint</h2>
+        <table><caption id="wf-probe">Simulated resistance and optical response</caption>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">Layout A</th><th scope="col">Layout B</th></tr></thead>
+          <tbody id="wf-filmstats"></tbody></table>
+        <p class="wf-small" id="wf-lead-in" aria-live="polite"></p>
+        <p class="wf-small">Light reflects from a periodic array at 632.8 nm without pads. Power is in the (0, 1) order. Loss is inferred from the reflected power and power entering silicon. Resistance uses an isolated motif with nine pads.</p>
+      </div>
+      <div class="wf-values">
+        <h2>What if the edges vary?</h2>
+        <p class="wf-small">Use 64 shared edge fields at each shift. Count the simulated prints with a left-to-right connection. All 64 connect in A each time.</p>
+        <div id="wf-bridges" aria-label="Counts of conducting prints for layout B"></div>
+        <p class="wf-small">These are synthetic geometry changes. A path only a few nanometers wide might not conduct in a fabricated device.</p>
+      </div>
+    </div>
+    <figure id="wf-depth-figure">
+      <figcaption><b>Where current enters</b><span id="wf-cross-name"></span></figcaption>
+      <canvas id="wf-profile" width="1280" height="202" aria-label="Potential in a vertical section through the first row of layout A" aria-describedby="wf-cross-note"></canvas>
+      <p class="wf-small" id="wf-cross-note"></p>
+    </figure>
+    <details><summary>What is being modeled?</summary>
+      <p>We used the thickness and four-wire resistivity of indium tin oxide on a wafer reported by <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10895603/">Minenkov and coauthors</a>. The optical model interpolates the <a href="https://zenodo.org/records/10790102">graded ITO data by M. Schiek and coauthors</a>, version 1, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We drew the patterns and simulated the light and current. The original samples had different geometry.</p>
+      <p>Left pads are at potential one. Right pads are at zero. Choose a top contact on the original or enlarged masks to examine three distinct depths. The maps sample the indicated layer of the volume calculation every 1 nm. White outlines locate the pads above the cut. Isolated components at a single terminal stay at that terminal’s potential. The sheet model assumes pads passing through the film. The passive optical stack has a 1,009 nm oxide layer over silicon. Its eleven ITO slices interpolate the complex index with depth.</p>
+      <p>For the graded resistor we let the top resistivity exceed the bottom by 50% and keep the same mean conductivity. The extra resistance assumes a 100 nm transfer length. The high contact value is from a <a href="https://doi.org/10.1016/j.tsf.2024.140398">different silver and ITO interface</a>. Applying it to these pads is a sensitivity test. <a href="#print">Examine the printing model ↗</a></p>
+    </details>
+  </div>
+  <div id="wf-wall" hidden>
+    <div class="wf-form">
+      <label>Wall from top to base
+        <select id="wf-slope">
+          <option value="plain">As drawn · 0 to 0 nm</option>
+          <option value="full">Grown · +2 to +2 nm</option>
+          <option value="foot" selected>Wider base · 0 to +2 nm</option>
+          <option value="bottom">Neck below · −2 to +2 nm</option>
+          <option value="cap">Neck above · +2 to −2 nm</option>
+        </select></label>
+      <label>Depth in layout B
+         <select id="wf-layer"></select></label>
+      <label>Optical calculation
+        <select id="wf-wallh"><option>7</option><option selected>9</option><option>11</option></select></label>
+    </div>
+    <div class="wf-maps wf-interior">
+      <figure class="wf-inset">
+        <figcaption><b>One corner of B</b><span id="wf-delta"></span></figcaption>
+        <svg id="wf-joint" role="img" viewBox="0 0 256 256">
+          <rect width="256" height="256" fill="#0b1f2b"/>
+          <path d="M0 64H256 M0 128H256 M0 192H256 M64 0V256 M128 0V256 M192 0V256" stroke="#284050"/>
+          <rect id="wf-nw" fill="#35a895" width="128" height="128"/>
+          <rect id="wf-se" fill="#35a895" x="128" y="128" width="128" height="128"/>
+          <rect id="wf-overlap" fill="#ffc570" x="128" y="128" width="0" height="0"/>
+          <path stroke="#f5faff" stroke-width="1.5" d="M128 0V256" stroke-dasharray="5 5"/>
+        </svg>
+        <div class="wf-param"><label for="wf-height">Top</label>
+          <input type="range" min="0" max="15" value="0" step="1" id="wf-height" aria-label="Select a slice of the film from the top down">
+          <label for="wf-height">Base</label></div>
+        <p class="wf-small" id="wf-joint-note" aria-live="polite"></p>
+      </figure>
+      <figure>
+        <figcaption><b>Across the cut</b><span>Layout B</span></figcaption>
+        <div class="wf-bands" id="wf-bands" aria-label="Net current by depth"></div>
+        <div class="wf-band-axis"><span>0%</span><span>10%</span><span>20%</span></div>
+        <p id="wf-portion" class="wf-small" aria-live="polite"></p>
+      </figure>
+      <div class="wf-values">
+        <h2>Entire film</h2>
+        <table><caption>Graded ITO on silicon</caption>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+          <tbody id="wf-powers"></tbody>
+        </table>
+        <p id="wf-below" class="wf-small" aria-live="polite"></p>
+        <p class="wf-small">The resistance uses ideal top contacts. Both optical rules give reflected power in order (0, 1) in parts per million, with no pads.</p>
+      </div>
+    </div>
+    <p class="wf-note" id="wf-shape-result"></p>
+    <details><summary>How sensitive is B to the grid?</summary>
+      <p>Each layer of the stepped wall can contain one or more electrical cells in depth. Compare the same shape at different lateral spacings. Then change the size of the wall steps in the last three profiles.</p>
+      <table class="wf-variants"><caption>Layout B with graded resistivity and contacts on top</caption>
+        <thead><tr><th>Lateral limit</th><th>Depth cells</th><th>Wall step</th><th>Resistance</th><th>Below 44 nm</th></tr></thead>
+        <tbody id="wf-variants"></tbody></table>
+    </details>
+    <details id="wf-graded-step"><summary>Why can the deeper bridge win?</summary>
+      <p>Compare the last two shapes in layout B. One is the other turned upside down. Keep the same pads on top and put the same amount of material in each device. Change how the film conducts through its thickness.</p>
+      <div class="wf-form">
+        <label>Surface to base resistivity
+          <select id="wf-ratio"><option>2/3</option><option selected>1.0</option><option>1.1</option><option>1.2</option><option>1.3</option><option>1.4</option><option>1.5</option></select>
+        </label>
+        <label>Contact interface
+          <select id="wf-interface"><option value="0">Ideal</option><option value="100">100 nm transfer length</option></select>
+        </label>
+      </div>
+      <div class="wf-bars" id="wf-slide"></div>
+      <p id="wf-closer" class="wf-note" aria-live="polite"></p>
+      <p>Try 1.0 for a uniform material, then 1.5 for the original grading. The depth average of conductivity stays fixed. Each full track represents 400 Ω. The colored part of each bar gives the film’s share of resistance. Gray gives the contribution from the metal interfaces. Only three ratios have a finite-interface calculation. These controls leave the light calculation above unchanged.</p>
+    </details>
+    <details><summary>How to read the corner and the cut</summary>
+      <p>The 16 nm view shows a corner of B between the first and second columns. The direction of growth is normal to each exposed edge, with square corners. Yellow marks overlap. The dashed line is part of a cut through the entire layout. Each bar shows the net current crossing that whole cut in a 5.5 nm band as a share of the terminal current. No current flows through a point alone.</p>
+      <p>Both models use 16 bands, with offsets rounded to the nearest 0.5 nm. We sample the optical index at each midpoint, and use two electrical cells per band. The other conductor experiment uses 11 optical slices and a different electrical mesh. Cutoff 11 here is available for the original and wider-base cases only. These stepped walls are simulations. They assume an unbroken conductor even in the thinnest regions.</p>
+      <p><a href="#conductor">Explore the full voltage maps ↗</a></p>
+    </details>
+  </div>
+</section>

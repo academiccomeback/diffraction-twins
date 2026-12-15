@@ -17,7 +17,7 @@ The first mask loses cells numbered $2,3$ and gains $27,32$. The second gains $2
 \minor{Checking that nothing smaller works}
 Generate every edit set independently for each source, including the empty set. In a box of $n$ cells this gives $\sum_{j=0}^k\binom{n}{j}$ inputs per side. Compare products $MM^*$ at a fixed invertible substitution modulo $2^{61}-1$. A genuine equality always produces the same key. Compare \emph{every} pair in matching buckets by the complete integer displacement counts. There is no assumption that the keys are unique.
 
-As a second check, serialize the sites using the padded displacement map on page 18. Write the forward and reversed masks as integers in radix $2^b>n$. Their product has the entire histogram as its digits, since no coefficient exceeds $n$. This exact comparison gives the same twelve returns. Page 20 checks within-source ambiguity as well.
+As a second check, serialize the sites using the padded displacement map on page 18. Write the forward and reversed masks as integers in radix $2^b>n$. Their product has the entire histogram as its digits, since no coefficient exceeds $n$. This gives the same twelve returns. Lean proves the classification over sets of sites. Page 20 also covers ambiguity within a source.
 
 \aside{The atlas is a warning against generalizing the number four. For the 55-site example, deleting one three-cell tile from both direct sums already restores equality. The pair itself is initially ambiguous at zero edits in every example.}
 \newpage
@@ -54,5 +54,5 @@ For example, remove sites $0,47$ in each mask. The difference $C_A-C_B$ after th
 \minor{A guarantee against arbitrary errors}
 Use the nearest allowed spectrum, treating the two clean inputs as one outcome. A perturbation of RMS norm strictly below half the minimum distance cannot cross a decision boundary by the triangle inequality. Equality is a real obstruction. The midpoint in Figure 10 is compatible with either source at the same error. This is an adversarial bound in reduced power units. It does not assert that a particular camera attains this precision.
 
-\aside{The distance audit uses one entry per opposite pair of lags, counted twice except at zero. It stops a comparison only after its partial sum exceeds every relevant best value. A second implementation enumerates all signed bins, checks nearby pairs with a Euclidean search tree and recomputes the distances with integers.}
+\aside{The audit stores one entry per opposite pair of lags, counted twice except at zero. A second program searches nearby points in all signed bins and recomputes distances with integers. Lean independently proves the table and the strict decoding thresholds.}
 \newpage

@@ -1,0 +1,18 @@
+import Diffraction.Optics.Assignments
+
+/-! Exhaustive two-layer tests. Positions count from zero, rows from one. -/
+set_option autoImplicit false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+namespace Diffraction.Optics.Checks
+
+theorem six85_0_0_0_0_56 : (atRow 85).window 0 0 0 1 6 56 = true := by decide +kernel
+theorem six85_0_0_0_0_57 : (atRow 85).window 0 0 0 1 6 57 = true := by decide +kernel
+theorem six85_0_0_0_0_58 : (atRow 85).window 0 0 0 1 6 58 = true := by decide +kernel
+theorem six85_0_0_0_0_59 : (atRow 85).window 0 0 0 1 6 59 = true := by decide +kernel
+theorem six85_0_0_0_0_60 : (atRow 85).window 0 0 0 1 6 60 = true := by decide +kernel
+theorem six85_0_0_0_0_61 : (atRow 85).window 0 0 0 1 6 61 = true := by decide +kernel
+theorem six85_0_0_0_0_62 : (atRow 85).window 0 0 0 1 6 62 = true := by decide +kernel
+theorem six85_0_0_0_0_63 : (atRow 85).window 0 0 0 1 6 63 = true := by decide +kernel
+
+end Diffraction.Optics.Checks

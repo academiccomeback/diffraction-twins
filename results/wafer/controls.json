@@ -1,0 +1,135 @@
+{
+  "central": {
+    "bare_fraction": 0.0002336309238192241,
+    "bare_mean_electrons": 61846.778153425,
+    "coherent_fraction": 0.00020777377288223306,
+    "coherent_mean_electrons": 55001.87315738473,
+    "full_well": 11121,
+    "max_fraction_change": 2.1955093992831465e-18,
+    "photons_per_frame": 1000000000,
+    "sample": "beam_hole4_10.00000"
+  },
+  "empty": 0.08989824221179436,
+  "film": 0.5725541635933298,
+  "fine": {
+    "candidates": 272,
+    "chosen": 7.942300038474284,
+    "minimum_fixed": 0.00036671136123995416,
+    "pairs": 36856,
+    "selected": [
+      [
+        0,
+        156
+      ],
+      [
+        84,
+        60
+      ]
+    ],
+    "standard": 1.650921023577547
+  },
+  "fractions": {
+    "beam": 0.5926876268602744,
+    "move": 0.5901015411133317,
+    "moved": 0.5901015411133317,
+    "other": 0.5926876268602744,
+    "rough": 0.5926876268602744,
+    "trial": 0.5903597102610367
+  },
+  "incident": {
+    "beam_10.00000": {
+      "incident_fraction": 0.5926876268602744,
+      "max_change": 8.542055951465954e-13,
+      "polarizations": [
+        0.5926876268602743,
+        0.5926876268602745
+      ],
+      "scalar_estimate": 0.5926854351328977
+    },
+    "beam_6.66667": {
+      "incident_fraction": 0.5926870708809334,
+      "max_change": 8.538725282392079e-13,
+      "polarizations": [
+        0.5926870708809335,
+        0.5926870708809333
+      ],
+      "scalar_estimate": 0.5926854351328977
+    },
+    "move_10.00000": {
+      "incident_fraction": 0.5901015411133317,
+      "max_change": 8.503198145604074e-13,
+      "polarizations": [
+        0.5901010036389289,
+        0.5901020785877343
+      ],
+      "scalar_estimate": 0.5900993677499312
+    },
+    "move_6.66667": {
+      "incident_fraction": 0.590100989470677,
+      "max_change": 8.500977699554824e-13,
+      "polarizations": [
+        0.5901004520716839,
+        0.5901015268696701
+      ],
+      "scalar_estimate": 0.5900993677499312
+    }
+  },
+  "larger_stop": {
+    "candidates": 248,
+    "chosen": 7.942300038551137,
+    "minimum_fixed": 0.0003667113612151068,
+    "pairs": 30628,
+    "selected": [
+      [
+        0,
+        156
+      ],
+      [
+        84,
+        60
+      ]
+    ],
+    "standard": 1.6509210235885097
+  },
+  "ports": {
+    "amplitude": 1.3877787807814457e-16,
+    "cases": 240,
+    "flux": 2.6020852139652106e-18,
+    "reflection": 1.7235296186091125e-15
+  },
+  "scalar": {
+    "candidates": 272,
+    "chosen": 7.942300038551137,
+    "minimum_fixed": 0.0003667113612151068,
+    "pairs": 36856,
+    "selected": [
+      [
+        0,
+        156
+      ],
+      [
+        84,
+        60
+      ]
+    ],
+    "standard": 1.6509210235885097
+  },
+  "transfer": {
+    "inverse_0_dilate": 1.349614864309956e-15,
+    "inverse_0_erode": 1.1213252548714081e-14,
+    "inverse_0_normal": 2.4841240175987878e-15,
+    "inverse_0_tilt": 1.4363510381087963e-15,
+    "inverse_109_dilate": 3.816391647148976e-15,
+    "inverse_109_erode": 1.9345636204093353e-14,
+    "inverse_109_normal": 3.277933480205775e-14,
+    "inverse_109_tilt": 3.6637359812630166e-15,
+    "ordinary_0_dilate": 9.853229343548264e-16,
+    "ordinary_0_erode": 1.314226505400029e-14,
+    "ordinary_0_normal": 7.875644580934704e-16,
+    "ordinary_0_tilt": 2.2898349882893854e-15,
+    "ordinary_109_dilate": 1.3013895516778007e-14,
+    "ordinary_109_erode": 6.5780714209040525e-15,
+    "ordinary_109_normal": 1.1102230246251565e-15,
+    "ordinary_109_tilt": 1.5543122344752192e-15
+  }
+}
